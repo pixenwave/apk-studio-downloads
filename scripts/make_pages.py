@@ -10,10 +10,12 @@ from pathlib import Path
 REPO = "pixenwave/apk-studio-downloads"
 TAG = "apk-2026-12-04"
 RELEASE_URL = f"https://github.com/{REPO}/releases/tag/{TAG}"
-DL = f"https://github.com/{REPO}/releases/download/{TAG}/"
+# Assets from every release are used; if a name appears twice, TAG wins.
 
 # slug, name, asset prefix, version filter, one-line description
 APPS = [
+    ("overview", "Pixenwave Overview", "PixenwaveOverview", None,
+     "Icon grid of all pixenwave apps: opens installed ones, links to downloads for missing ones and flags updates."),
     ("hangar", "Hangar", "Hangar", None,
      "Launcher and updater: opens all apps on this page, installs missing ones and updates them from this release."),
     ("playground", "Playground", "Playground", None,
@@ -52,11 +54,17 @@ def vtuple(s):
 
 
 def fetch_assets():
-    url = f"https://api.github.com/repos/{REPO}/releases/tags/{TAG}"
+    """Return {asset name: download url} over all releases."""
+    url = f"https://api.github.com/repos/{REPO}/releases?per_page=100"
     req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json",
                                                "User-Agent": "make-pages"})
     with urllib.request.urlopen(req) as r:
-        return [a["name"] for a in json.load(r)["assets"]]
+        releases = json.load(r)
+    assets = {}
+    for rel in sorted(releases, key=lambda r: r["tag_name"] == TAG):
+        for a in rel["assets"]:
+            assets[a["name"]] = a["browser_download_url"]
+    return assets
 
 
 def versions_for(app, assets):
@@ -70,14 +78,14 @@ def versions_for(app, assets):
         v = vtuple(m.group(2))
         if m.group(1) == prefix and flt and not flt(v):
             continue
-        found.append((v, m.group(2), name))
+        found.append((v, m.group(2), name, assets[name]))
     return sorted(found, reverse=True)
 
 
 def more_apps(current):
     lines = ["## More apps", "",
              "This is one of several Android apps by **pixenwave**. "
-             "See [all apps](../README.md), or get them all at once with [Hangar](hangar.md).", ""]
+             "See [all apps](../README.md), or get them all with [Pixenwave Overview](overview.md) or [Hangar](hangar.md).", ""]
     for slug, name, *_rest in APPS:
         if slug != current:
             lines.append(f"- [{name}]({slug}.md)")
@@ -88,11 +96,11 @@ def page(app, vers):
     slug, name, _, _, desc = app
     out = [f"# {name}", "", desc, ""]
     if vers:
-        _, ver, asset = vers[0]
+        _, ver, asset, url = vers[0]
         out += [f"**Latest version:** {ver}", "",
-                f"**[⬇ Download {asset}]({DL}{asset})**", ""]
+                f"**[⬇ Download {asset}]({url})**", ""]
         if len(vers) > 1:
-            out += ["Older versions: " + ", ".join(f"[{v}]({DL}{a})" for _, v, a in vers[1:]), ""]
+            out += ["Older versions: " + ", ".join(f"[{v}]({u})" for _, v, _, u in vers[1:]), ""]
     else:
         out += ["**Not uploaded yet.** Check the [release page](" + RELEASE_URL + ") later.", ""]
     out += ["## Install", "",
@@ -112,7 +120,7 @@ def readme(table):
     for app, vers in table:
         slug, name, _, _, desc = app
         if vers:
-            ver, dl = vers[0][1], f"[APK]({DL}{vers[0][2]})"
+            ver, dl = vers[0][1], f"[APK]({vers[0][3]})"
         else:
             ver, dl = "–", "coming soon"
         out.append(f"| [{name}](apps/{slug}.md) | {desc} | {ver} | {dl} |")

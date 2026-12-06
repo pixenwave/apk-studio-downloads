@@ -12,8 +12,9 @@ Download the APK on your Android device, open it and allow installing from this 
 
 ## More apps
 
-This is one of several Android apps by **pixenwave**. See [all apps](../README.md), or get them all at once with [Hangar](hangar.md).
+This is one of several Android apps by **pixenwave**. See [all apps](../README.md), or get them all with [Pixenwave Overview](overview.md) or [Hangar](hangar.md).
 
+- [Pixenwave Overview](overview.md)
 - [Hangar](hangar.md)
 - [Playground](playground.md)
 - [Playverse](playverse.md)

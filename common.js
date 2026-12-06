@@ -2,31 +2,31 @@
 const REPO = "pixenwave/apk-studio-downloads";
 const LANGS = { nl: "NL", en: "EN", de: "DE", fr: "FR", es: "ES" };
 const T = {
-  nl: { tagline: "Laatste versie van elke app. Tik op de knop om de APK te downloaden.", reload: "Vernieuwen", loading: "Laden…",
+  nl: { otherGroup: "Overig", olderShort: "ouder", tagline: "Nieuwste versie van elke app.", reload: "Vernieuwen", loading: "Laden…",
         updated: "Bijgewerkt", online: "online", justNow: "net online gezet", older: "Oudere versies", download: "Download",
         none: "Nog geen APK's gevonden.", details: "Meer info", back: "← Alle apps", about: "Over deze app",
         noAbout: "Uitleg volgt nog.", whatsNew: "Wat is nieuw", notFound: "Deze app bestaat niet (meer).", newBadge: "NIEUW",
         limit: "GitHub-limiet bereikt, probeer het over een uur opnieuw", cachedFrom: "Je ziet de lijst van",
         ago: "geleden", u: [["jaar","jaar"],["maand","maanden"],["week","weken"],["dag","dagen"],["uur","uur"],["minuut","minuten"]] },
-  en: { tagline: "Latest version of every app. Tap the button to download the APK.", reload: "Refresh", loading: "Loading…",
+  en: { otherGroup: "Other", olderShort: "older", tagline: "Newest version of every app.", reload: "Refresh", loading: "Loading…",
         updated: "Updated", online: "online", justNow: "just put online", older: "Older versions", download: "Download",
         none: "No APKs found yet.", details: "More info", back: "← All apps", about: "About this app",
         noAbout: "Description coming soon.", whatsNew: "What's new", notFound: "This app doesn't exist (anymore).", newBadge: "NEW",
         limit: "GitHub limit reached, try again in an hour", cachedFrom: "Showing the list from",
         ago: "ago", u: [["year","years"],["month","months"],["week","weeks"],["day","days"],["hour","hours"],["minute","minutes"]] },
-  de: { tagline: "Neueste Version jeder App. Tippe auf den Button, um die APK herunterzuladen.", reload: "Aktualisieren", loading: "Lädt…",
+  de: { otherGroup: "Sonstiges", olderShort: "ältere", tagline: "Neueste Version jeder App.", reload: "Aktualisieren", loading: "Lädt…",
         updated: "Aktualisiert", online: "online", justNow: "gerade online", older: "Ältere Versionen", download: "Download",
         none: "Noch keine APKs gefunden.", details: "Mehr Infos", back: "← Alle Apps", about: "Über diese App",
         noAbout: "Beschreibung folgt.", whatsNew: "Neu", notFound: "Diese App gibt es nicht (mehr).", newBadge: "NEU",
         limit: "GitHub-Limit erreicht, versuche es in einer Stunde erneut", cachedFrom: "Du siehst die Liste von vor",
         ago: "", u: [["Jahr","Jahren"],["Monat","Monaten"],["Woche","Wochen"],["Tag","Tagen"],["Stunde","Stunden"],["Minute","Minuten"]] },
-  fr: { tagline: "Dernière version de chaque app. Touche le bouton pour télécharger l'APK.", reload: "Actualiser", loading: "Chargement…",
+  fr: { otherGroup: "Autres", olderShort: "anciennes", tagline: "Dernière version de chaque app.", reload: "Actualiser", loading: "Chargement…",
         updated: "Mis à jour", online: "en ligne", justNow: "tout juste en ligne", older: "Anciennes versions", download: "Télécharger",
         none: "Aucun APK pour l'instant.", details: "Plus d'infos", back: "← Toutes les apps", about: "À propos",
         noAbout: "Description à venir.", whatsNew: "Nouveautés", notFound: "Cette app n'existe pas (ou plus).", newBadge: "NOUVEAU",
         limit: "Limite GitHub atteinte, réessaie dans une heure", cachedFrom: "Liste datant d'il y a",
         ago: "", u: [["an","ans"],["mois","mois"],["semaine","semaines"],["jour","jours"],["heure","heures"],["minute","minutes"]] },
-  es: { tagline: "Última versión de cada app. Toca el botón para descargar el APK.", reload: "Actualizar", loading: "Cargando…",
+  es: { otherGroup: "Otras", olderShort: "anteriores", tagline: "Última versión de cada app.", reload: "Actualizar", loading: "Cargando…",
         updated: "Actualizado", online: "online", justNow: "recién publicado", older: "Versiones anteriores", download: "Descargar",
         none: "Aún no hay APKs.", details: "Más info", back: "← Todas las apps", about: "Sobre esta app",
         noAbout: "Descripción próximamente.", whatsNew: "Novedades", notFound: "Esta app no existe (ya).", newBadge: "NUEVO",
@@ -69,6 +69,7 @@ function txt(obj) { return obj ? (obj[lang] || obj.en || obj.nl || Object.values
 
 // -> [{ slug, name, about, changes, files: [{name, version, url, size, date}] }] newest first
 function buildApps(releases, meta) {
+  window.META_GROUPS = Object.entries((meta && meta.groups) || {}).map(([key, g]) => ({ key, ...g }));
   const defs = Object.entries((meta && meta.apps) || {}).map(([slug, d]) => ({ slug, ...d, re: d.match ? new RegExp(d.match, "i") : null }));
   const apps = new Map();
   for (const r of releases) {
@@ -79,7 +80,7 @@ function buildApps(releases, meta) {
       const def = defs.find(d => d.re && d.re.test(a.name));
       const slug = def ? def.slug : slugify(p.app);
       if (!apps.has(slug)) apps.set(slug, { slug, name: def ? def.name : prettyApp(p.app),
-        about: def && def.about, pinned: !!(def && def.pinned), label: def && def.label, changes: (def && def.changes) || {}, files: [] });
+        about: def && def.about, short: def && def.short, group: def && def.group, pinned: !!(def && def.pinned), label: def && def.label, changes: (def && def.changes) || {}, files: [] });
       apps.get(slug).files.push({ name: a.name, version: p.version, url: a.browser_download_url, size: a.size,
         date: a.created_at || r.published_at });
     }

@@ -1,5 +1,5 @@
 {
-  "_help": "Per app: name, match (regex on the APK filename), about (short explanation per language), changes (per version, per language). Files that match no app are grouped by their filename (Name-vX.Y.Z.apk). Order = order on the page is by newest upload. Optional: pinned (always on top), label (per language, highlighted line on the card).",
+  "_help": "Per app: name, match (regex on APK filename), group (key from groups), short (one line per language), about (longer, optional), changes (per version: keywords per language), pinned. Files matching no app are grouped by filename (Name-vX.Y.Z.apk).",
   "apps": {
     "archiveroulette": {
       "name": "Archive Roulette",
@@ -12,34 +12,49 @@
         "es": "Gira la ruleta y descubre un archivo al azar de tus propias carpetas. Elige cualquier carpeta, cambia entre 14 estilos, dibuja encima y recorta stickers con el lazo. Se maneja con los botones de volumen."
       },
       "changes": {
+        "0.4.2": {
+          "nl": "critters · update-check",
+          "en": "critters · update check",
+          "de": "Critters · Update-Prüfung",
+          "fr": "critters · vérif. des mises à jour",
+          "es": "critters · comprobación de actualizaciones"
+        },
         "0.4.1": {
-          "nl": "Handboek met woordwolk en zoeken (ook op synoniemen en verwante woorden), tips, sticker verwijderen door lang te drukken.",
-          "en": "Handbook with word cloud and search (including synonyms and related words), tips, delete a sticker with a long press.",
-          "de": "Handbuch mit Wortwolke und Suche (auch nach Synonymen und verwandten Wörtern), Tipps, Sticker per langem Drücken löschen.",
-          "fr": "Manuel avec nuage de mots et recherche (synonymes et mots liés compris), astuces, suppression d'un sticker par appui long.",
-          "es": "Manual con nube de palabras y búsqueda (también sinónimos y palabras relacionadas), consejos, borrar un sticker con una pulsación larga."
+          "nl": "handboek · woordwolk · zoeken · tips · sticker wissen",
+          "en": "handbook · word cloud · search · tips · delete sticker",
+          "de": "Handbuch · Wortwolke · Suche · Tipps · Sticker löschen",
+          "fr": "manuel · nuage de mots · recherche · astuces · supprimer sticker",
+          "es": "manual · nube de palabras · búsqueda · consejos · borrar sticker"
         },
         "0.3.0": {
-          "nl": "Kies elke map op je apparaat met een eigen mappenkiezer, en deel bestanden direct vanuit de app.",
-          "en": "Pick any folder on your device with a built-in folder browser, and share files straight from the app.",
-          "de": "Wähle jeden Ordner auf deinem Gerät mit einem eigenen Ordner-Browser und teile Dateien direkt aus der App.",
-          "fr": "Choisis n'importe quel dossier de ton appareil avec un navigateur de dossiers intégré, et partage des fichiers directement depuis l'app.",
-          "es": "Elige cualquier carpeta de tu dispositivo con un explorador de carpetas propio y comparte archivos directamente desde la app."
+          "nl": "elke map · mappenkiezer · delen",
+          "en": "any folder · folder browser · share",
+          "de": "jeder Ordner · Ordner-Browser · teilen",
+          "fr": "tout dossier · navigateur de dossiers · partager",
+          "es": "cualquier carpeta · explorador · compartir"
         },
         "0.2.0": {
-          "nl": "14 stijlen (verfemmer wisselt), tekenmodus en stickers uitknippen met de lasso.",
-          "en": "14 styles (the paint bucket cycles them), drawing mode and lasso stickers.",
-          "de": "14 Stile (der Farbeimer wechselt sie), Zeichenmodus und Lasso-Sticker.",
-          "fr": "14 styles (le pot de peinture les fait défiler), mode dessin et stickers au lasso.",
-          "es": "14 estilos (el bote de pintura los alterna), modo de dibujo y stickers con lazo."
+          "nl": "14 stijlen · tekenen · lasso-stickers",
+          "en": "14 styles · drawing · lasso stickers",
+          "de": "14 Stile · Zeichnen · Lasso-Sticker",
+          "fr": "14 styles · dessin · stickers lasso",
+          "es": "14 estilos · dibujo · stickers con lazo"
         },
         "0.1.0": {
-          "nl": "Eerste Android-versie.",
-          "en": "First Android version.",
-          "de": "Erste Android-Version.",
-          "fr": "Première version Android.",
-          "es": "Primera versión para Android."
+          "nl": "eerste Android-versie",
+          "en": "first Android version",
+          "de": "erste Android-Version",
+          "fr": "première version Android",
+          "es": "primera versión Android"
         }
+      },
+      "group": "media",
+      "short": {
+        "nl": "Willekeurig bestand uit je mappen, met stijlen, tekenen en stickers.",
+        "en": "Random file from your folders, with styles, drawing and stickers.",
+        "de": "Zufällige Datei aus deinen Ordnern, mit Stilen, Zeichnen und Stickern.",
+        "fr": "Un fichier au hasard de tes dossiers, avec styles, dessin et stickers.",
+        "es": "Archivo al azar de tus carpetas, con estilos, dibujo y stickers."
       }
     },
     "hangar": {
@@ -53,33 +68,327 @@
         "es": "Instala, abre y actualiza todas estas apps. Conviene instalarla primero."
       },
       "pinned": true,
-      "label": {
-        "nl": "Verzamel-app: installeert en updatet alle apps hieronder",
-        "en": "Container app: installs and updates all apps below",
-        "de": "Sammel-App: installiert und aktualisiert alle Apps unten",
-        "fr": "App centrale : installe et met à jour toutes les apps ci-dessous",
-        "es": "App contenedora: instala y actualiza todas las apps de abajo"
+      "short": {
+        "nl": "Installeert, opent en updatet alle Pixenwave-apps, met SHA-256-controle.",
+        "en": "Installs, opens and updates all Pixenwave apps, with SHA-256 check.",
+        "de": "Installiert, öffnet und aktualisiert alle Pixenwave-Apps, mit SHA-256-Prüfung.",
+        "fr": "Installe, ouvre et met à jour toutes les apps Pixenwave, avec vérification SHA-256.",
+        "es": "Instala, abre y actualiza todas las apps de Pixenwave, con verificación SHA-256."
       }
     },
     "fileplayer-next": {
       "name": "FilePlayer Next",
-      "match": "^FilePlayer-v1\\."
+      "match": "^FilePlayer-v1\\.",
+      "group": "media",
+      "short": {
+        "nl": "Simpele mappenbrowser met muziekspeler, snelkoppelingen en fijne volumestappen.",
+        "en": "Simple folder browser with music player, shortcuts and fine volume steps.",
+        "de": "Einfacher Ordner-Browser mit Musikplayer, Verknüpfungen und feinen Lautstärkestufen.",
+        "fr": "Navigateur simple avec lecteur audio, raccourcis et volume fin.",
+        "es": "Explorador sencillo con reproductor de música, accesos directos y volumen fino."
+      }
     },
     "fileplayer2-next": {
       "name": "FilePlayer 2 Next",
-      "match": "^FilePlayer2-"
+      "match": "^FilePlayer2-",
+      "group": "media",
+      "short": {
+        "nl": "Mappenbrowser met mediaspeler en afbeeldingsviewer.",
+        "en": "Folder browser with media player and image viewer.",
+        "de": "Ordner-Browser mit Mediaplayer und Bildbetrachter.",
+        "fr": "Navigateur de dossiers avec lecteur multimédia et visionneuse.",
+        "es": "Explorador de carpetas con reproductor y visor de imágenes."
+      },
+      "changes": {
+        "3.4.0": {
+          "nl": "Telegram-knop · screenshot · mapkop · volledig scherm",
+          "en": "Telegram button · screenshot · folder header · fullscreen",
+          "de": "Telegram-Button · Screenshot · Ordnerkopf · Vollbild",
+          "fr": "bouton Telegram · capture · en-tête dossier · plein écran",
+          "es": "botón Telegram · captura · cabecera · pantalla completa"
+        }
+      }
     },
     "fileplayer2": {
-      "name": "FilePlayer 2 (origineel)",
-      "match": "^FilePlayer-v3\\."
+      "name": "FilePlayer 2 (original)",
+      "match": "^FilePlayer-v3\\.",
+      "group": "media",
+      "short": {
+        "nl": "Het originele FilePlayer 2: browser, speler en viewer.",
+        "en": "The original FilePlayer 2: browser, player and viewer.",
+        "de": "Der originale FilePlayer 2: Browser, Player und Betrachter.",
+        "fr": "Le FilePlayer 2 original : navigateur, lecteur et visionneuse.",
+        "es": "El FilePlayer 2 original: explorador, reproductor y visor."
+      }
     },
     "cropstudio-next": {
       "name": "Crop Studio Next",
-      "match": "^CropStudio-v2\\.([7-9]|\\d\\d)"
+      "match": "^CropStudio-v2\\.([7-9]|\\d\\d)",
+      "group": "image",
+      "short": {
+        "nl": "Afbeeldingen bijsnijden, draaien, rekken en exporteren; naast het origineel te installeren.",
+        "en": "Crop, rotate, stretch and export images; installs next to the original.",
+        "de": "Bilder zuschneiden, drehen, strecken und exportieren; neben dem Original installierbar.",
+        "fr": "Recadrer, pivoter, étirer et exporter des images ; s'installe à côté de l'original.",
+        "es": "Recorta, gira, estira y exporta imágenes; se instala junto al original."
+      },
+      "changes": {
+        "2.8.0": {
+          "nl": "Telegram-knop · screenshot delen",
+          "en": "Telegram button · share screenshot",
+          "de": "Telegram-Button · Screenshot teilen",
+          "fr": "bouton Telegram · partager capture",
+          "es": "botón Telegram · compartir captura"
+        }
+      }
     },
     "cropstudio": {
-      "name": "Crop Studio (origineel)",
-      "match": "^CropStudio-v2\\.[0-6]\\."
+      "name": "Crop Studio (original)",
+      "match": "^CropStudio-v2\\.[0-6]\\.",
+      "group": "image",
+      "short": {
+        "nl": "Het originele Crop Studio: bijsnijden, draaien en exporteren.",
+        "en": "The original Crop Studio: crop, rotate and export.",
+        "de": "Das originale Crop Studio: zuschneiden, drehen und exportieren.",
+        "fr": "Le Crop Studio original : recadrer, pivoter et exporter.",
+        "es": "El Crop Studio original: recortar, girar y exportar."
+      }
+    },
+    "pixenwaveoverview": {
+      "name": "Pixenwave Overview",
+      "match": "^PixenwaveOverview-",
+      "group": "overview",
+      "short": {
+        "nl": "Icoonraster van alle apps met update-badges; updaten via Hangar.",
+        "en": "Icon grid of all apps with update badges; updates via Hangar.",
+        "de": "Icon-Raster aller Apps mit Update-Badges; Updates über Hangar.",
+        "fr": "Grille d'icônes de toutes les apps avec badges de mise à jour ; mises à jour via Hangar.",
+        "es": "Cuadrícula de iconos de todas las apps con avisos de actualización; actualiza vía Hangar."
+      },
+      "changes": {
+        "1.0.0": {
+          "nl": "eerste release",
+          "en": "first release",
+          "de": "erste Version",
+          "fr": "première version",
+          "es": "primera versión"
+        }
+      }
+    },
+    "playground": {
+      "name": "Playground",
+      "match": "^Playground-",
+      "group": "play",
+      "short": {
+        "nl": "Grote speel- en voxelspeeltuin met 416 items, filters en favorieten.",
+        "en": "Big toy and voxel playground with 416 items, filters and favourites.",
+        "de": "Großer Spiel- und Voxel-Spielplatz mit 416 Einträgen, Filtern und Favoriten.",
+        "fr": "Grand terrain de jeu voxel avec 416 éléments, filtres et favoris.",
+        "es": "Gran parque de juegos y vóxeles con 416 elementos, filtros y favoritos."
+      },
+      "changes": {
+        "27.3.0": {
+          "nl": "Village-map · raketkracht · schermschok · één Shuffle · sneller",
+          "en": "Village map · rocket blast size · screen shake · single Shuffle · faster",
+          "de": "Village-Karte · Raketenstärke · Bildschirmwackeln · ein Shuffle · schneller",
+          "fr": "carte Village · puissance fusée · secousse · un seul Shuffle · plus rapide",
+          "es": "mapa Village · potencia cohete · temblor · un solo Shuffle · más rápido"
+        }
+      }
+    },
+    "anvil": {
+      "name": "Anvil",
+      "match": "^Anvil-",
+      "group": "suites",
+      "short": {
+        "nl": "Donkere werkbank met tabs en ⌘K: bestanden, speler, crop, schets, voxels, simulaties.",
+        "en": "Dark workbench with tabs and ⌘K: files, player, crop, sketch, voxels, sims.",
+        "de": "Dunkle Werkbank mit Tabs und ⌘K: Dateien, Player, Zuschnitt, Skizze, Voxel, Simulationen.",
+        "fr": "Établi sombre avec onglets et ⌘K : fichiers, lecteur, recadrage, croquis, voxels, simulations.",
+        "es": "Banco de trabajo oscuro con pestañas y ⌘K: archivos, reproductor, recorte, boceto, vóxeles, simulaciones."
+      },
+      "changes": {
+        "1.0.0": {
+          "nl": "eerste release",
+          "en": "first release",
+          "de": "erste Version",
+          "fr": "première version",
+          "es": "primera versión"
+        }
+      }
+    },
+    "neoncade": {
+      "name": "Neoncade",
+      "match": "^Neoncade-",
+      "group": "suites",
+      "short": {
+        "nl": "Neon-pixelarcade: speeltjes, voxelbouwer, pixel-art, jukebox en crop met retrofilters.",
+        "en": "Neon pixel arcade: toys, voxel builder, pixel art, jukebox and crop with retro filters.",
+        "de": "Neon-Pixel-Arcade: Spielzeuge, Voxel-Baukasten, Pixel-Art, Jukebox und Zuschnitt mit Retro-Filtern.",
+        "fr": "Arcade pixel néon : jouets, voxels, pixel art, jukebox et recadrage à filtres rétro.",
+        "es": "Arcade de píxeles neón: juguetes, vóxeles, pixel art, jukebox y recorte con filtros retro."
+      },
+      "changes": {
+        "1.0.0": {
+          "nl": "eerste release",
+          "en": "first release",
+          "de": "erste Version",
+          "fr": "première version",
+          "es": "primera versión"
+        }
+      }
+    },
+    "linen": {
+      "name": "Linen",
+      "match": "^Linen-",
+      "group": "suites",
+      "short": {
+        "nl": "Rustige papierstijl: tekenen, klei-voxels, stillevens, media en kaders.",
+        "en": "Calm paper style: drawing, clay voxels, still lifes, media and framing.",
+        "de": "Ruhiger Papierstil: Zeichnen, Ton-Voxel, Stillleben, Medien und Zuschnitt.",
+        "fr": "Style papier apaisé : dessin, voxels en argile, natures mortes, médias et cadrage.",
+        "es": "Estilo papel tranquilo: dibujo, vóxeles de arcilla, bodegones, medios y encuadre."
+      },
+      "changes": {
+        "1.0.0": {
+          "nl": "eerste release",
+          "en": "first release",
+          "de": "erste Version",
+          "fr": "première version",
+          "es": "primera versión"
+        }
+      }
+    },
+    "playverse": {
+      "name": "Playverse",
+      "match": "^Playverse-",
+      "group": "play",
+      "short": {
+        "nl": "Opvolger van Playground in modules: voxelwereld, voxelstudio, speeltjes en tools.",
+        "en": "Playground's successor in modules: voxel world, voxel studio, toys and tools.",
+        "de": "Nachfolger von Playground in Modulen: Voxelwelt, Voxelstudio, Spielzeuge und Tools.",
+        "fr": "Successeur de Playground en modules : monde voxel, studio voxel, jouets et outils.",
+        "es": "Sucesor de Playground en módulos: mundo vóxel, estudio vóxel, juguetes y herramientas."
+      },
+      "changes": {
+        "1.1.0": {
+          "nl": "Telegram-knop · screenshot · GL-weergaven · opslaan op achtergrond",
+          "en": "Telegram button · screenshot · GL views · background saving",
+          "de": "Telegram-Button · Screenshot · GL-Ansichten · Speichern im Hintergrund",
+          "fr": "bouton Telegram · capture · vues GL · sauvegarde en arrière-plan",
+          "es": "botón Telegram · captura · vistas GL · guardado en segundo plano"
+        }
+      }
+    },
+    "blockbloom": {
+      "name": "Blockbloom",
+      "match": "^Blockbloom-",
+      "group": "play",
+      "short": {
+        "nl": "Pen-speeltuin: bouwbaar voxeleiland, 3D-boetseren, 12 speeltjes, 4 tools.",
+        "en": "Pen-first playground: buildable voxel island, 3D sculpting, 12 toys, 4 tools.",
+        "de": "Stift-Spielplatz: baubare Voxel-Insel, 3D-Modellieren, 12 Spielzeuge, 4 Tools.",
+        "fr": "Terrain de jeu au stylet : île voxel constructible, sculpture 3D, 12 jouets, 4 outils.",
+        "es": "Parque para lápiz: isla vóxel construible, esculpido 3D, 12 juguetes, 4 herramientas."
+      },
+      "changes": {
+        "1.1.0": {
+          "nl": "Telegram-knop · screenshot · elk scherm",
+          "en": "Telegram button · screenshot · every screen",
+          "de": "Telegram-Button · Screenshot · jeder Bildschirm",
+          "fr": "bouton Telegram · capture · chaque écran",
+          "es": "botón Telegram · captura · cada pantalla"
+        }
+      }
+    },
+    "driftbox": {
+      "name": "Driftbox",
+      "match": "^Driftbox-",
+      "group": "play",
+      "short": {
+        "nl": "Zes levende speeltjes voor vinger en pen: zandloper, vijver, banen, caleidoscoop, luchtharp, zwerm.",
+        "en": "Six living toys for finger and pen: sandglass, pond, orbits, kaleido, air harp, flock.",
+        "de": "Sechs lebendige Spielzeuge für Finger und Stift: Sanduhr, Teich, Orbits, Kaleido, Luftharfe, Schwarm.",
+        "fr": "Six jouets vivants au doigt et au stylet : sablier, étang, orbites, kaléido, harpe d'air, nuée.",
+        "es": "Seis juguetes vivos para dedo y lápiz: reloj de arena, estanque, órbitas, caleido, arpa de aire, bandada."
+      },
+      "changes": {
+        "1.1.0": {
+          "nl": "Telegram-knop · screenshot delen",
+          "en": "Telegram button · share screenshot",
+          "de": "Telegram-Button · Screenshot teilen",
+          "fr": "bouton Telegram · partager capture",
+          "es": "botón Telegram · compartir captura"
+        }
+      }
+    },
+    "movements": {
+      "name": "Movements",
+      "match": "^Movements-",
+      "group": "life",
+      "short": {
+        "nl": "Stemmingsdagboek met een emotieschaal en reflectievragen per stemming.",
+        "en": "Mood journal with an emotion scale and reflective questions per mood.",
+        "de": "Stimmungstagebuch mit Gefühlsskala und Reflexionsfragen je Stimmung.",
+        "fr": "Journal d'humeur avec échelle d'émotions et questions par humeur.",
+        "es": "Diario de ánimo con escala de emociones y preguntas por estado."
+      }
+    }
+  },
+  "groups": {
+    "overview": {
+      "name": {
+        "nl": "Overzicht",
+        "en": "Overview",
+        "de": "Übersicht",
+        "fr": "Vue d'ensemble",
+        "es": "Resumen"
+      }
+    },
+    "suites": {
+      "name": {
+        "nl": "Alles-in-één",
+        "en": "All-in-one",
+        "de": "Alles in einem",
+        "fr": "Tout-en-un",
+        "es": "Todo en uno"
+      }
+    },
+    "play": {
+      "name": {
+        "nl": "Speeltuinen & voxels",
+        "en": "Playgrounds & voxels",
+        "de": "Spielplätze & Voxel",
+        "fr": "Terrains de jeu & voxels",
+        "es": "Juegos & vóxeles"
+      }
+    },
+    "media": {
+      "name": {
+        "nl": "Media & bestanden",
+        "en": "Media & files",
+        "de": "Medien & Dateien",
+        "fr": "Médias & fichiers",
+        "es": "Multimedia y archivos"
+      }
+    },
+    "image": {
+      "name": {
+        "nl": "Afbeeldingen",
+        "en": "Images",
+        "de": "Bilder",
+        "fr": "Images",
+        "es": "Imágenes"
+      }
+    },
+    "life": {
+      "name": {
+        "nl": "Dagboek",
+        "en": "Journal",
+        "de": "Tagebuch",
+        "fr": "Journal",
+        "es": "Diario"
+      }
     }
   }
 }

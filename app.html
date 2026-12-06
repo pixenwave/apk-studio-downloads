@@ -25,7 +25,7 @@ function draw(apps, status, isErr) {
   ({ apps, status, isErr } = last);
   document.getElementById("back").textContent = t("back");
   const msg = document.getElementById("msg");
-  msg.className = isErr ? "err" : ""; msg.textContent = status;
+  msg.className = isErr ? "err" : ""; msg.textContent = isErr || !apps ? status : "";
   const page = document.getElementById("page");
   if (!apps) { page.innerHTML = ""; return; }
   const g = apps.find(a => a.slug === slug);
@@ -37,13 +37,12 @@ function draw(apps, status, isErr) {
   const v = f => f.version ? "v" + esc(f.version) : esc(f.name);
   const change = f => txt(g.changes[f.version]);
   page.innerHTML = `
-    ${g.label ? `<div class="label">${esc(txt(g.label))}</div>` : ""}
-    <div class="meta">${v(l)} · ${onlineText(l.date)} · ${mb(l.size)}</div>
-    <p style="margin:12px 0"><a class="dl" href="${esc(l.url)}" download>${t("download")} ${v(l)}</a></p>
-    <h2>${t("about")}</h2>
-    <p class="about">${esc(txt(g.about) || t("noAbout"))}</p>
+    ${txt(g.short) ? `<p class="about" style="margin:6px 0 0">${esc(txt(g.short))}</p>` : ""}
+    <div class="meta">${v(l)} · ${onlineText(l.date)}</div>
+    <p style="margin:12px 0"><a class="dl" href="${esc(l.url)}" download>↓ ${t("download")} ${v(l)} · ${mb(l.size)}</a></p>
+    ${txt(g.about) ? `<h2>${t("about")}</h2><p class="about">${esc(txt(g.about))}</p>` : ""}
     ${change(l) ? `<h2>${t("whatsNew")} (${v(l)})</h2><p class="changes">${esc(change(l))}</p>` : ""}
-    ${older.length ? `<h2>${t("older")}</h2><details><summary>${t("older")} (${older.length})</summary><ul class="vlist">${older.map(f =>
+    ${older.length ? `<details style="margin-top:20px"><summary>${t("older")} (${older.length})</summary><ul class="vlist">${older.map(f =>
       `<li><div class="vrow"><a href="${esc(f.url)}" download>${v(f)}</a><span>${onlineText(f.date)} · ${mb(f.size)}</span></div>
        ${change(f) ? `<p>${esc(change(f))}</p>` : ""}</li>`).join("")}</ul></details>` : ""}`;
 }

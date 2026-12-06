@@ -181,3 +181,14 @@ function langSwitch(onChange) {
     if (taps.length >= 5) location.href = "/admin";
   });
 })();
+
+// Admin-only switch at the very top: edit mode on/off without logging out.
+if (localStorage.getItem("adminOn")) document.addEventListener("DOMContentLoaded", () => {
+  const on = !localStorage.getItem("editOff");
+  const b = document.createElement("label");
+  b.id = "adm-toggle";
+  b.innerHTML = `<span>Admin</span><input type="checkbox" ${on ? "checked" : ""}><i></i><span>${on ? "Bewerken aan" : "Bewerken uit"}</span>`;
+  b.querySelector("input").onchange = e => { e.target.checked ? localStorage.removeItem("editOff") : localStorage.setItem("editOff", "1"); location.reload(); };
+  document.body.prepend(b);
+  document.body.classList.add("has-adm");
+});

@@ -184,3 +184,9 @@ body.general .stats div { flex:1 1 90px; background:#14161a; padding:10px 14px; 
 body.general .stats b { font:700 22px/1 ui-monospace,Menlo,monospace; color:#fff; }
 body.general .stats div:first-child b { color:#3ddc84; }
 body.general .stats span { font:600 10px/1.2 ui-monospace,Menlo,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+#adm-toggle { position:sticky; top:0; z-index:10; display:flex; align-items:center; justify-content:center; gap:10px; padding:6px 12px; background:#0c0d0f; border-bottom:1px solid #3ddc8455; font:600 12px/1 ui-monospace,Menlo,monospace; color:#9aa0a8; cursor:pointer; user-select:none; }
+#adm-toggle input { position:absolute; opacity:0; pointer-events:none; }
+#adm-toggle i { width:34px; height:20px; border-radius:10px; background:#333; position:relative; transition:background .2s; }
+#adm-toggle i::after { content:""; position:absolute; left:3px; top:3px; width:14px; height:14px; border-radius:50%; background:#fff; transition:transform .2s; }
+#adm-toggle input:checked + i { background:#3ddc84; }
+#adm-toggle input:checked + i::after { transform:translateX(14px); }

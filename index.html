@@ -16,7 +16,7 @@
 <div id="msg" class="foot"></div>
 <script src="/common.js"></script>
 <script>if (window.GENERAL) document.body.classList.add("general");</script>
-<script>if (localStorage.getItem("adminOn")) document.write('<script src="/edit.js"><\/script>');</script>
+<script>if (localStorage.getItem("adminOn") && !localStorage.getItem("editOff")) document.write('<script src="/edit.js"><\/script>');</script>
 <script>
 let last = null;
 function draw(apps, status, isErr) {

@@ -15,7 +15,7 @@
 <div id="msg" class="app"></div>
 <main id="page" class="app"></main>
 <script src="/common.js"></script>
-<script>if (localStorage.getItem("adminOn")) document.write('<script src="/edit.js"><\/script>');</script>
+<script>if (localStorage.getItem("adminOn") && !localStorage.getItem("editOff")) document.write('<script src="/edit.js"><\/script>');</script>
 <script>
 // Slug from /appname (Vercel rewrite) or app.html?app=appname (local testing)
 const slug = (new URLSearchParams(location.search).get("app") ||

@@ -58,7 +58,7 @@
       }
     },
     "hangar": {
-      "name": "ALL PIXENWAVE ANDROID APPS (HANGAR.apk)",
+      "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "about": {
         "nl": "Pixenwave Hangar: een app-cloud met Verrassing, raster- en lijstweergave, en Alles installeren / Alles updaten. Controleert elke download met SHA-256.",
@@ -399,6 +399,12 @@
         "fr": "Journal",
         "es": "Diario"
       }
+    }
+  },
+  "ui": {
+    "en": {
+      "siteTitle": "Studio Pixenwave:",
+      "allInOne": "DIGITAL ART TOOLS & TOYS"
     }
   }
 }

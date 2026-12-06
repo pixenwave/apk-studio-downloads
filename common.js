@@ -2,31 +2,31 @@
 const REPO = "pixenwave/apk-studio-downloads";
 const LANGS = { nl: "NL", en: "EN", de: "DE", fr: "FR", es: "ES" };
 const T = {
-  nl: { lastUpdate: "Laatste update", allInOne: "Update automatisch alle apps met hangar.apk", orSingle: "Of download losse apps", allApps: "Alles", otherGroup: "Overig", olderShort: "ouder", tagline: "Nieuwste versie van elke app.", reload: "Vernieuwen", loading: "Laden…",
+  nl: { siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Laatste update", allInOne: "Update automatisch alle apps met hangar.apk", orSingle: "Of download losse apps", allApps: "Alles", otherGroup: "Overig", olderShort: "ouder", tagline: "Nieuwste versie van elke app.", reload: "Vernieuwen", loading: "Laden…",
         updated: "Bijgewerkt", online: "online", justNow: "net online gezet", older: "Oudere versies", download: "Download",
         none: "Nog geen APK's gevonden.", details: "Meer info", back: "← Alle apps", about: "Over deze app",
         noAbout: "Uitleg volgt nog.", whatsNew: "Wat is nieuw", notFound: "Deze app bestaat niet (meer).", newBadge: "NIEUW",
         limit: "GitHub-limiet bereikt, probeer het over een uur opnieuw", cachedFrom: "Je ziet de lijst van",
         ago: "geleden", u: [["jaar","jaar"],["maand","maanden"],["week","weken"],["dag","dagen"],["uur","uur"],["minuut","minuten"]] },
-  en: { lastUpdate: "Last update", allInOne: "Automatically update all apps with hangar.apk", orSingle: "Or download single apps", allApps: "All", otherGroup: "Other", olderShort: "older", tagline: "Newest version of every app.", reload: "Refresh", loading: "Loading…",
+  en: { siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Last update", allInOne: "Automatically update all apps with hangar.apk", orSingle: "Or download single apps", allApps: "All", otherGroup: "Other", olderShort: "older", tagline: "Newest version of every app.", reload: "Refresh", loading: "Loading…",
         updated: "Updated", online: "online", justNow: "just put online", older: "Older versions", download: "Download",
         none: "No APKs found yet.", details: "More info", back: "← All apps", about: "About this app",
         noAbout: "Description coming soon.", whatsNew: "What's new", notFound: "This app doesn't exist (anymore).", newBadge: "NEW",
         limit: "GitHub limit reached, try again in an hour", cachedFrom: "Showing the list from",
         ago: "ago", u: [["year","years"],["month","months"],["week","weeks"],["day","days"],["hour","hours"],["minute","minutes"]] },
-  de: { lastUpdate: "Letztes Update", allInOne: "Alle Apps automatisch aktualisieren mit hangar.apk", orSingle: "Oder einzelne Apps laden", allApps: "Alle", otherGroup: "Sonstiges", olderShort: "ältere", tagline: "Neueste Version jeder App.", reload: "Aktualisieren", loading: "Lädt…",
+  de: { siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Letztes Update", allInOne: "Alle Apps automatisch aktualisieren mit hangar.apk", orSingle: "Oder einzelne Apps laden", allApps: "Alle", otherGroup: "Sonstiges", olderShort: "ältere", tagline: "Neueste Version jeder App.", reload: "Aktualisieren", loading: "Lädt…",
         updated: "Aktualisiert", online: "online", justNow: "gerade online", older: "Ältere Versionen", download: "Download",
         none: "Noch keine APKs gefunden.", details: "Mehr Infos", back: "← Alle Apps", about: "Über diese App",
         noAbout: "Beschreibung folgt.", whatsNew: "Neu", notFound: "Diese App gibt es nicht (mehr).", newBadge: "NEU",
         limit: "GitHub-Limit erreicht, versuche es in einer Stunde erneut", cachedFrom: "Du siehst die Liste von vor",
         ago: "", u: [["Jahr","Jahren"],["Monat","Monaten"],["Woche","Wochen"],["Tag","Tagen"],["Stunde","Stunden"],["Minute","Minuten"]] },
-  fr: { lastUpdate: "Dernière mise à jour", allInOne: "Mettre à jour toutes les apps automatiquement avec hangar.apk", orSingle: "Ou télécharger une app", allApps: "Tout", otherGroup: "Autres", olderShort: "anciennes", tagline: "Dernière version de chaque app.", reload: "Actualiser", loading: "Chargement…",
+  fr: { siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Dernière mise à jour", allInOne: "Mettre à jour toutes les apps automatiquement avec hangar.apk", orSingle: "Ou télécharger une app", allApps: "Tout", otherGroup: "Autres", olderShort: "anciennes", tagline: "Dernière version de chaque app.", reload: "Actualiser", loading: "Chargement…",
         updated: "Mis à jour", online: "en ligne", justNow: "tout juste en ligne", older: "Anciennes versions", download: "Télécharger",
         none: "Aucun APK pour l'instant.", details: "Plus d'infos", back: "← Toutes les apps", about: "À propos",
         noAbout: "Description à venir.", whatsNew: "Nouveautés", notFound: "Cette app n'existe pas (ou plus).", newBadge: "NOUVEAU",
         limit: "Limite GitHub atteinte, réessaie dans une heure", cachedFrom: "Liste datant d'il y a",
         ago: "", u: [["an","ans"],["mois","mois"],["semaine","semaines"],["jour","jours"],["heure","heures"],["minute","minutes"]] },
-  es: { lastUpdate: "Última actualización", allInOne: "Actualiza todas las apps automáticamente con hangar.apk", orSingle: "O descargar apps sueltas", allApps: "Todo", otherGroup: "Otras", olderShort: "anteriores", tagline: "Última versión de cada app.", reload: "Actualizar", loading: "Cargando…",
+  es: { siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Última actualización", allInOne: "Actualiza todas las apps automáticamente con hangar.apk", orSingle: "O descargar apps sueltas", allApps: "Todo", otherGroup: "Otras", olderShort: "anteriores", tagline: "Última versión de cada app.", reload: "Actualizar", loading: "Cargando…",
         updated: "Actualizado", online: "online", justNow: "recién publicado", older: "Versiones anteriores", download: "Descargar",
         none: "Aún no hay APKs.", details: "Más info", back: "← Todas las apps", about: "Sobre esta app",
         noAbout: "Descripción próximamente.", whatsNew: "Novedades", notFound: "Esta app no existe (ya).", newBadge: "NUEVO",
@@ -36,7 +36,13 @@ const T = {
 
 let lang = localStorage.getItem("lang") ||
   (Object.keys(LANGS).find(l => (navigator.language || "").toLowerCase().startsWith(l)) || "en");
-const t = k => T[lang][k];
+// UI texts: built-in defaults, overridden per language by apps.json "ui" (editable in admin mode)
+const t = k => { const o = (window.UI_OVERRIDE || {})[lang]; return (o && o[k] != null && o[k] !== "") ? o[k] : T[lang][k]; };
+// same text wrapped so edit mode can change it in place
+const tt = k => `<span data-edit="!ui|${k}|${lang}">${esc(t(k))}</span>`;
+function applySiteTitle() {
+  document.querySelectorAll("h1.site").forEach(h => h.innerHTML = tt("siteTitle"));
+}
 function setLang(l) { lang = l; localStorage.setItem("lang", l); document.documentElement.lang = l; }
 document.documentElement.lang = lang;
 
@@ -69,6 +75,7 @@ function txt(obj) { return obj ? (obj[lang] || obj.en || obj.nl || Object.values
 
 // -> [{ slug, name, about, changes, files: [{name, version, url, size, date}] }] newest first
 function buildApps(releases, meta) {
+  window.UI_OVERRIDE = (meta && meta.ui) || {};
   window.META_GROUPS = Object.entries((meta && meta.groups) || {}).map(([key, g]) => ({ key, ...g }));
   const defs = Object.entries((meta && meta.apps) || {}).map(([slug, d]) => ({ slug, ...d, re: d.match ? new RegExp(d.match, "i") : null }));
   const apps = new Map();

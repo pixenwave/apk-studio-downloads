@@ -9,7 +9,7 @@
 </head>
 <body>
 <header>
-  <div class="bar"><h1>Claude Roulette - android apps by Studio Pixenwave</h1><span id="langs"></span></div>
+  <div class="bar"><h1 class="site">Claude Roulette - android apps by Studio Pixenwave</h1><span id="langs"></span></div>
   
 </header>
 <main id="grid"></main>
@@ -23,6 +23,7 @@ function draw(apps, status, isErr) {
   ({ apps, status, isErr } = last);
   const msg = document.getElementById("msg");
   msg.className = isErr ? "err" : ""; msg.textContent = status;
+  applySiteTitle(); document.title = t("siteTitle");
   const grid = document.getElementById("grid");
   if (!apps) { grid.innerHTML = ""; return; }
   if (!apps.length) { msg.textContent = t("none"); grid.innerHTML = ""; return; }
@@ -52,12 +53,12 @@ function draw(apps, status, isErr) {
   if (other.length) all.push({ key: "_other", title: groups.length ? t("otherGroup") : "", apps: other });
   const sel = decodeURIComponent(location.hash.slice(1));
   const shown = all.filter(sec => !sel || sec.key === sel);
-  const chips = all.length > 1 ? `<nav class="chips">${[["", t("allApps")], ...all.map(sec => [sec.key, sec.title])].map(([k, n]) =>
-    `<a href="#${encodeURIComponent(k)}" class="${k === sel ? "on" : ""}" data-gedit="${k}">${esc(n)}</a>`).join("")}</nav>` : "";
+  const chips = all.length > 1 ? `<nav class="chips">${[["", null], ...all.map(sec => [sec.key, sec.title])].map(([k, n]) =>
+    `<a href="#${encodeURIComponent(k)}" class="${k === sel ? "on" : ""}" ${k ? `data-gedit="${k}"` : ""}>${n === null ? tt("allApps") : esc(n)}</a>`).join("")}</nav>` : "";
   // interleave categories so the cloud mixes them; chips filter
   const pool = shown.flatMap(sec => sec.apps).sort((p, q) => rnd(p.slug, 7) - rnd(q.slug, 7));
   const pinned = apps.filter(g => g.pinned);
-  grid.innerHTML = (pinned.length ? `<h2 class="sect">${t("allInOne")}</h2>` + pinned.map(card).join("") + `<h2 class="sect">${t("orSingle")}</h2>` : "")
+  grid.innerHTML = (pinned.length ? `<h2 class="sect">${tt("allInOne")}</h2>` + pinned.map(card).join("") + `<h2 class="sect">${tt("orSingle")}</h2>` : "")
     + chips + `<div class="cloud">${pool.map(card).join("")}</div>`;
   if (window.EDIT) window.EDIT.decorate();
 }

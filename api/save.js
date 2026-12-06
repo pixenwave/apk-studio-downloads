@@ -36,6 +36,12 @@ module.exports = async (req, res) => {
     for (const [key, val] of body.edits) {
       const [slug, field, l] = String(key).split("|");
       if (!slug || !field) continue;
+      if (slug === "!ui") { // site-wide UI text: "!ui|key|lang"
+        if (!/^[A-Za-z]+$/.test(field) || !/^[a-z]{2}$/.test(l || "")) continue;
+        data.ui = data.ui || {}; const u = data.ui[l] = data.ui[l] || {};
+        if (val) u[field] = String(val); else delete u[field];
+        continue;
+      }
       if (slug.startsWith("@")) { // category name: "@key|name|lang"
         const gk = slug.slice(1).replace(/[^a-z0-9-]/g, ""); if (!gk || field !== "name") continue;
         data.groups = data.groups || {}; const g = data.groups[gk] = data.groups[gk] || { name: {} };

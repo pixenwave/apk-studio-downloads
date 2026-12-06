@@ -24,14 +24,14 @@ let last = null;
 function draw(apps, status, isErr) {
   if (apps !== undefined) last = { apps, status, isErr };
   ({ apps, status, isErr } = last);
-  document.getElementById("back").textContent = t("back");
+  document.getElementById("back").innerHTML = tt("back");
   const msg = document.getElementById("msg");
   msg.className = isErr ? "err" : ""; msg.textContent = isErr ? status : "";
   const page = document.getElementById("page");
   if (!apps) { page.innerHTML = ""; return; }
   const g = apps.find(a => a.slug === slug);
   if (!g) { document.getElementById("title").textContent = ""; page.innerHTML = `<p>${t("notFound")}</p>`; return; }
-  document.title = g.name + " · Claude Roulette - android apps by Studio Pixenwave";
+  document.title = g.name + " · " + t("siteTitle");
   document.getElementById("title").textContent = g.name;
   document.getElementById("title").dataset.edit = g.slug + "|name";
   const ic = document.getElementById("icon"); ic.onerror = () => ic.hidden = true; ic.onload = () => ic.hidden = false; ic.src = "/icons/" + g.slug + ".svg";
@@ -41,11 +41,11 @@ function draw(apps, status, isErr) {
   page.innerHTML = `
     ${txt(g.short) || window.EDIT ? `<p class="about" style="margin:6px 0 0" data-edit="${g.slug}|short|${lang}">${esc(txt(g.short))}</p>` : ""}
     <div class="meta">${v(l)} · ${onlineText(l.date)}</div>
-    <p style="margin:12px 0"><a class="dl" href="${esc(l.url)}" download>↓ ${t("download")} ${v(l)} · ${mb(l.size)}</a></p>
-    ${txt(g.about) || window.EDIT ? `<h2>${t("about")}</h2><p class="about" data-edit="${g.slug}|about|${lang}">${esc(txt(g.about))}</p>` : ""}
+    <p style="margin:12px 0"><a class="dl" href="${esc(l.url)}" download>↓ ${tt("download")} ${v(l)} · ${mb(l.size)}</a></p>
+    ${txt(g.about) || window.EDIT ? `<h2>${tt("about")}</h2><p class="about" data-edit="${g.slug}|about|${lang}">${esc(txt(g.about))}</p>` : ""}
     <div id="shots" class="shots"></div>
-    ${change(l) || window.EDIT ? `<h2>${t("whatsNew")} (${v(l)})</h2><p class="changes" data-edit="${g.slug}|changes:${l.version}|${lang}">${esc(change(l))}</p>` : ""}
-    ${older.length ? `<details style="margin-top:20px"><summary>${t("older")} (${older.length})</summary><ul class="vlist">${older.map(f =>
+    ${change(l) || window.EDIT ? `<h2>${tt("whatsNew")} (${v(l)})</h2><p class="changes" data-edit="${g.slug}|changes:${l.version}|${lang}">${esc(change(l))}</p>` : ""}
+    ${older.length ? `<details style="margin-top:20px"><summary>${tt("older")} (${older.length})</summary><ul class="vlist">${older.map(f =>
       `<li><div class="vrow"><a href="${esc(f.url)}" download>${v(f)}</a><span>${onlineText(f.date)} · ${mb(f.size)}</span></div>
        ${change(f) ? `<p>${esc(change(f))}</p>` : ""}</li>`).join("")}</ul></details>` : ""}`;
 }

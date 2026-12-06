@@ -86,6 +86,8 @@ function buildApps(releases, meta) {
   }
   const list = [...apps.values()];
   for (const g of list) g.files.sort((p, q) => cmpVer(q.version, p.version) || new Date(q.date) - new Date(p.date));
+  // same version uploaded twice (several releases) -> show it once, newest upload wins
+  for (const g of list) g.files = g.files.filter((f, i, a) => !f.version || a.findIndex(x => x.version === f.version) === i);
   return list.sort((p, q) => (q.pinned - p.pinned) || new Date(q.files[0].date) - new Date(p.files[0].date));
 }
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Claude Roulette - android and mac apps by Studio Pixenwave</title>
+<title>Claude Roulette - android apps by Studio Pixenwave</title>
 <meta name="theme-color" content="#111214">
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -31,7 +31,7 @@ function draw(apps, status, isErr) {
   if (!apps) { page.innerHTML = ""; return; }
   const g = apps.find(a => a.slug === slug);
   if (!g) { document.getElementById("title").textContent = ""; page.innerHTML = `<p>${t("notFound")}</p>`; return; }
-  document.title = g.name + " · Claude Roulette - android and mac apps by Studio Pixenwave";
+  document.title = g.name + " · Claude Roulette - android apps by Studio Pixenwave";
   document.getElementById("title").textContent = g.name;
   document.getElementById("title").dataset.edit = g.slug + "|name";
   const ic = document.getElementById("icon"); ic.onerror = () => ic.hidden = true; ic.onload = () => ic.hidden = false; ic.src = "/icons/" + g.slug + ".svg";

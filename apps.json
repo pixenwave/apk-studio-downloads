@@ -386,15 +386,6 @@
     }
   },
   "groups": {
-    "overview": {
-      "name": {
-        "nl": "Overzicht",
-        "en": "Overview",
-        "de": "Übersicht",
-        "fr": "Vue d'ensemble",
-        "es": "Resumen"
-      }
-    },
     "suites": {
       "name": {
         "nl": "Alles-in-één",
@@ -439,12 +430,122 @@
         "fr": "Journal",
         "es": "Diario"
       }
+    },
+    "overview": {
+      "name": {
+        "nl": "Overzicht",
+        "en": "Overview",
+        "de": "Übersicht",
+        "fr": "Vue d'ensemble",
+        "es": "Resumen"
+      }
     }
   },
   "ui": {
     "en": {
       "siteTitle": "Studio Pixenwave:",
       "allInOne": "DIGITAL ART TOOLS & TOYS"
+    }
+  },
+  "layout": {
+    "order": [
+      "t:allInOne",
+      "hangar",
+      "t:orSingle",
+      "anvil",
+      "clauderoulette",
+      "movements",
+      "movements2",
+      "cropstudio-next",
+      "linen",
+      "neoncade",
+      "blockbloom",
+      "driftbox",
+      "fileplayer-next",
+      "fileplayer2-next",
+      "playverse",
+      "archiveroulette",
+      "playground",
+      "cropstudio",
+      "fileplayer2"
+    ],
+    "size": {
+      "t:allInOne": [
+        1,
+        2
+      ],
+      "hangar": [
+        2,
+        2
+      ],
+      "t:orSingle": [
+        99,
+        1
+      ],
+      "anvil": [
+        1,
+        2
+      ],
+      "clauderoulette": [
+        1,
+        2
+      ],
+      "movements": [
+        1,
+        2
+      ],
+      "movements2": [
+        1,
+        2
+      ],
+      "cropstudio-next": [
+        1,
+        2
+      ],
+      "linen": [
+        1,
+        2
+      ],
+      "neoncade": [
+        1,
+        2
+      ],
+      "blockbloom": [
+        1,
+        2
+      ],
+      "driftbox": [
+        1,
+        2
+      ],
+      "fileplayer-next": [
+        1,
+        2
+      ],
+      "fileplayer2-next": [
+        1,
+        2
+      ],
+      "playverse": [
+        1,
+        2
+      ],
+      "archiveroulette": [
+        1,
+        2
+      ],
+      "playground": [
+        1,
+        2
+      ],
+      "cropstudio": [
+        1,
+        2
+      ],
+      "fileplayer2": [
+        1,
+        2
+      ]
     }
   }
 }

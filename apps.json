@@ -61,19 +61,28 @@
       "name": "ALL PIXENWAVE ANDROID APPS (HANGAR.apk)",
       "match": "^Hangar-",
       "about": {
-        "nl": "Installeert, opent en updatet al deze apps. Handig om als eerste te installeren.",
-        "en": "Installs, opens and updates all of these apps. Handy to install first.",
-        "de": "Installiert, öffnet und aktualisiert alle diese Apps. Am besten zuerst installieren.",
-        "fr": "Installe, ouvre et met à jour toutes ces apps. Pratique à installer en premier.",
-        "es": "Instala, abre y actualiza todas estas apps. Conviene instalarla primero."
+        "nl": "Pixenwave Hangar: een app-cloud met Verrassing, raster- en lijstweergave, en Alles installeren / Alles updaten. Controleert elke download met SHA-256.",
+        "en": "Pixenwave Hangar: an app cloud with Surprise, grid and list views, and Install all / Update all. Checks every download with SHA-256.",
+        "de": "Pixenwave Hangar: eine App-Wolke mit Überraschung, Raster- und Listenansicht sowie Alle installieren / Alle aktualisieren. Prüft jeden Download per SHA-256.",
+        "fr": "Pixenwave Hangar : un nuage d'apps avec Surprise, vues grille et liste, et Tout installer / Tout mettre à jour. Vérifie chaque téléchargement en SHA-256.",
+        "es": "Pixenwave Hangar: una nube de apps con Sorpresa, vista de cuadrícula y lista, e Instalar todo / Actualizar todo. Verifica cada descarga con SHA-256."
       },
       "pinned": true,
       "short": {
-        "nl": "Installeert en updatet al je apps.",
-        "en": "Installs and updates all apps.",
-        "de": "Installiert und aktualisiert alle Apps.",
-        "fr": "Installe et met à jour tout.",
-        "es": "Instala y actualiza todas las apps."
+        "nl": "Alle apps installeren, updaten en ontdekken.",
+        "en": "Install, update and discover all apps.",
+        "de": "Alle Apps installieren, aktualisieren, entdecken.",
+        "fr": "Installer, mettre à jour, découvrir.",
+        "es": "Instala, actualiza y descubre todas las apps."
+      },
+      "changes": {
+        "1.1.0": {
+          "nl": "app-cloud · Verrassing · raster · lijst · alles updaten",
+          "en": "app cloud · Surprise · grid · list · update all",
+          "de": "App-Wolke · Überraschung · Raster · Liste · alle aktualisieren",
+          "fr": "nuage d'apps · Surprise · grille · liste · tout mettre à jour",
+          "es": "nube de apps · Sorpresa · cuadrícula · lista · actualizar todo"
+        }
       }
     },
     "fileplayer-next": {
@@ -173,7 +182,8 @@
           "fr": "première version",
           "es": "primera versión"
         }
-      }
+      },
+      "hidden": true
     },
     "playground": {
       "name": "Playground",

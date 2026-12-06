@@ -136,8 +136,12 @@ async function fetchReleases() {
 }
 async function fetchMeta() {
   // Live copy on GitHub first (admin edits show up without a redeploy), then the deployed copy
-  for (const u of (location.hostname === "localhost" ? [] : [`https://raw.githubusercontent.com/${REPO}/main/apps.json?t=${Math.floor(Date.now() / 60000)}`]).concat("/apps.json")) {
-    try { const r = await fetch(u, { cache: "no-cache" }); if (r.ok) return await r.json(); } catch (e) {}
+  // Admins read through the GitHub API (no CDN cache), so saved edits show right away after a reload.
+  const admin = localStorage.getItem("adminOn") && !localStorage.getItem("editOff");
+  const live = [`https://raw.githubusercontent.com/${REPO}/main/apps.json?t=${Math.floor(Date.now() / 60000)}`];
+  if (admin) live.unshift(`https://api.github.com/repos/${REPO}/contents/apps.json?ref=main&t=${Date.now()}`);
+  for (const u of (location.hostname === "localhost" ? [] : live).concat("/apps.json")) {
+    try { const r = await fetch(u, { cache: "no-store", headers: u.includes("api.github") ? { Accept: "application/vnd.github.raw+json" } : {} }); if (r.ok) return await r.json(); } catch (e) {}
   }
   return {};
 }

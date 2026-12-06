@@ -1,11 +1,12 @@
 // Inline edit mode, loaded only after unlocking with the admin password (see /admin).
-// Click a text to edit it; "Opslaan" sends the changes to /api/save, which checks the password and commits apps.json.
+// Click a text to edit it; changes save automatically ~1.5 s after the last edit ("Opslaan" forces it). They go to /api/save, which checks the password and commits apps.json.
 (function () {
   const edits = new Map(); // "slug|field|lang" -> text
 
   const bar = document.createElement("div");
   bar.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;background:#1b1d21;border:2px solid #3ddc84;border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center;font-size:14px;box-shadow:0 6px 24px #0008";
   bar.innerHTML = `<b style="color:#3ddc84">✎ Bewerken</b><span id="ed-n" style="color:#9aa0a8">klik tekst · sleep blok · hoek = groter/kleiner</span>
+    ${window.GENERAL ? `<button id="ed-web" type="button">+ Web-app</button>` : ""}
     <button id="ed-save" type="button" style="background:#3ddc84;color:#0b2414;border:0;font-weight:700">Opslaan</button>
     <button id="ed-off" type="button">Uitloggen</button>`;
   document.addEventListener("DOMContentLoaded", () => document.body.appendChild(bar));
@@ -131,7 +132,25 @@
     } else saveLayout();
   });
 
-  function count() { document.getElementById("ed-n").textContent = edits.size ? `${edits.size} wijziging(en)` : "klik tekst · sleep blok · hoek = groter/kleiner"; }
+  let timer = null, busy = false;
+  function count() {
+    document.getElementById("ed-n").textContent = edits.size ? `${edits.size} wijziging(en)…` : "klik tekst · sleep blok · hoek = groter/kleiner · × = weg";
+    clearTimeout(timer); if (edits.size) timer = setTimeout(save, 2500);
+  }
+  async function save() {
+    if (!edits.size) return;
+    if (busy) { clearTimeout(timer); timer = setTimeout(save, 800); return; }
+    busy = true; const batch = [...edits]; edits.clear();
+    const n = document.getElementById("ed-n"); n.textContent = "opslaan…";
+    try {
+      const p = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ edits: batch }) });
+      if (p.status === 401) { localStorage.removeItem("adminOn"); location.href = "/admin"; return; }
+      if (!p.ok) throw new Error((await p.json().catch(() => ({}))).error || ("fout " + p.status));
+      if (!edits.size) n.textContent = "✓ opgeslagen";
+    } catch (err) { for (const [k, v] of batch) if (!edits.has(k)) edits.set(k, v); n.textContent = "✗ " + err.message + " · klik Opslaan"; }
+    finally { busy = false; }
+  }
+  window.addEventListener("beforeunload", ev => { if (edits.size || busy) { ev.preventDefault(); ev.returnValue = ""; } });
 
   document.addEventListener("click", async e => {
     const del = e.target.closest(".blk .del");
@@ -145,13 +164,13 @@
       edits.set("!hide|" + site, JSON.stringify(ids)); count(); return;
     }
     if (e.target.id === "ed-off") { localStorage.removeItem("adminOn"); fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ logout: true }) }).finally(() => location.reload()); }
-    if (e.target.id !== "ed-save" || !edits.size) return;
-    const n = document.getElementById("ed-n"); n.textContent = "opslaan…";
-    try {
-      const p = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ edits: [...edits] }) });
-      if (p.status === 401) { localStorage.removeItem("adminOn"); location.href = "/admin"; return; }
-      if (!p.ok) throw new Error((await p.json().catch(() => ({}))).error || ("fout " + p.status));
-      edits.clear(); n.textContent = "✓ opgeslagen, binnen ~5 min live voor iedereen";
-    } catch (err) { n.textContent = "✗ " + err.message; }
+    if (e.target.id === "ed-save") { clearTimeout(timer); save(); }
+    if (e.target.id === "ed-web") {
+      const name = (prompt("Naam van de web-app") || "").trim(); if (!name) return;
+      const url = (prompt("Link (https://…)") || "").trim(); if (!/^https:\/\/\S+$/.test(url)) { alert("Link moet met https:// beginnen"); return; }
+      const slug = slugify(name);
+      edits.set("~web|" + slug + "|name", name); edits.set("~web|" + slug + "|url", url);
+      await save(); location.reload();
+    }
   });
 })();

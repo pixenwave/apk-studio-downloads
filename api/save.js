@@ -74,6 +74,13 @@ module.exports = async (req, res) => {
         data.hide = data.hide || {}; data.hide[field] = arr.map(String).filter(x => /^[a-z0-9:A-Z-]+$/.test(x));
         continue;
       }
+      if (slug === "~web") { // HTML apps: "~web|slug|name" / "~web|slug|url" / "~web|slug|short|lang"
+        const ws = String(field).replace(/[^a-z0-9-]/g, ""), wf = l; if (!ws) continue;
+        const w = ((data.web = data.web || {})[ws] = data.web[ws] || {});
+        if (wf === "name") w.name = String(val).slice(0, 80);
+        else if (wf === "url" && /^https:\/\/\S+$/.test(String(val))) { w.url = String(val); w.date = w.date || new Date().toISOString(); }
+        continue;
+      }
       if (slug === "!order") { // drag & drop: "!order|apps" / "!order|groups", value = JSON array of keys
         let arr; try { arr = JSON.parse(val); } catch (e) { continue; }
         if (!Array.isArray(arr)) continue;
@@ -97,6 +104,12 @@ module.exports = async (req, res) => {
         data.groups = data.groups || {}; const g = data.groups[gk] = data.groups[gk] || { name: {} };
         if (val) g.name[l] = String(val); else delete g.name[l];
         if (!Object.keys(g.name).length) delete data.groups[gk];
+        continue;
+      }
+      if (/-html$/.test(slug) && data.web && data.web[slug.slice(0, -5)]) { // edits on a web-app block go to its "web" entry
+        const w = data.web[slug.slice(0, -5)];
+        if (field === "name" || field === "group") { if (val) w[field] = String(val); else delete w[field]; }
+        else if (["short", "about"].includes(field) && /^[a-z]{2}$/.test(l || "")) { w[field] = w[field] || {}; if (val) w[field][l] = String(val); else delete w[field][l]; }
         continue;
       }
       if (field === "group") { const a = data.apps[slug] = data.apps[slug] || {}; if (val) a.group = String(val); else delete a.group; continue; }

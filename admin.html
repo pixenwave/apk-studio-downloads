@@ -25,7 +25,7 @@ document.getElementById("f").onsubmit = async e => {
   const pw = document.getElementById("pw").value, m = document.getElementById("m");
   m.textContent = "…";
   const r = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw }) });
-  if (r.ok) { sessionStorage.setItem("adminPw", pw); location.href = "/"; }
+  if (r.ok) { localStorage.setItem("adminOn", "1"); location.href = "/"; }
   else m.textContent = r.status === 401 ? "✗" : ((await r.json().catch(() => ({}))).error || "fout " + r.status);
 };
 </script>

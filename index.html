@@ -15,7 +15,7 @@
 <main id="grid"></main>
 <div id="msg" class="foot"></div>
 <script src="/common.js"></script>
-<script>if (sessionStorage.getItem("adminPw")) document.write('<script src="/edit.js"><\/script>');</script>
+<script>if (localStorage.getItem("adminOn")) document.write('<script src="/edit.js"><\/script>');</script>
 <script>
 let last = null;
 function draw(apps, status, isErr) {

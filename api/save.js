@@ -12,6 +12,19 @@ function same(a, b) {
   return crypto.timingSafeEqual(x, y);
 }
 
+// Login cookie: "<expiry>.<hmac>", HttpOnly + SameSite=Strict, valid 30 days. No password is kept in the browser.
+const DAYS = 30;
+const sign = (exp, key) => crypto.createHmac("sha256", key + "|cookie").update(String(exp)).digest("hex");
+function cookieOk(req, key) {
+  const m = /(?:^|;\s*)cr_admin=(\d+)\.([a-f0-9]{64})/.exec(req.headers.cookie || "");
+  if (!m || Number(m[1]) < Date.now()) return false;
+  return same(m[2], sign(m[1], key));
+}
+function setCookie(res, key) {
+  const exp = Date.now() + DAYS * 86400000;
+  res.setHeader("Set-Cookie", `cr_admin=${exp}.${sign(exp, key)}; Path=/api; HttpOnly; Secure; SameSite=Strict; Max-Age=${DAYS * 86400}`);
+}
+
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
@@ -19,10 +32,17 @@ module.exports = async (req, res) => {
   if (!ADMIN_PASSWORD) return res.status(500).json({ error: "ADMIN_PASSWORD not set in Vercel" });
   let body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch (e) { body = {}; } }
-  if (!body || !same(body.password || "", ADMIN_PASSWORD)) {
-    await new Promise(r => setTimeout(r, 1500)); // slow down guessing
-    return res.status(401).json({ error: "wrong password" });
+  body = body || {};
+  if (body.logout) {
+    res.setHeader("Set-Cookie", "cr_admin=; Path=/api; HttpOnly; Secure; SameSite=Strict; Max-Age=0");
+    return res.status(200).json({ ok: true });
   }
+  const byPassword = body.password != null && same(body.password, ADMIN_PASSWORD);
+  if (!byPassword && !cookieOk(req, ADMIN_PASSWORD)) {
+    if (body.password != null) await new Promise(r => setTimeout(r, 1500)); // slow down guessing
+    return res.status(401).json({ error: body.password != null ? "wrong password" : "not logged in" });
+  }
+  if (byPassword) setCookie(res, ADMIN_PASSWORD); // log in / renew 30 days
   if (!body.data && !body.edits) return res.status(200).json({ ok: true });
   if (!GITHUB_TOKEN) return res.status(500).json({ error: "GITHUB_TOKEN not set in Vercel" });
 

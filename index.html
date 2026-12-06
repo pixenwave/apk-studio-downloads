@@ -61,7 +61,7 @@ function draw(apps, status, isErr) {
                                  { id: "t:orSingle", kind: "text", w: 99, h: 1 });
   blocks.push(...rest.map(g => ({ id: g.slug, kind: "app", g, w: 1, h: 2 })));
   const ord = L.order || window.APP_ORDER || [];
-  const pos = (b, i) => { const k = ord.indexOf(b.id); return k < 0 ? 1e4 + i : k; };
+  const pos = (b, i) => { if (b.kind === "app" && !isPin(b.g)) return 1e4 + i; const k = ord.indexOf(b.id); return k < 0 ? 1e4 + i : k; }; // apps always A–Z
   blocks.forEach((b, i) => { b.p = pos(b, i); const sz = sizes[b.id]; if (sz) { b.w = sz[0]; b.h = sz[1]; } });
   blocks.sort((x, y) => x.p - y.p);
   if (!window.EDIT) for (let i = blocks.length - 1; i >= 0; i--) if (HIDE.has(blocks[i].id)) blocks.splice(i, 1);

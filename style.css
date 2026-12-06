@@ -120,3 +120,9 @@ h1 { font-size:clamp(16px, 2.2vw, 24px); }
 html { -webkit-text-size-adjust:100%; }
 a, button { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
 .bubble .dl, .bubble .dl[class] { top:calc(var(--pt) - 8px); right:auto; left:calc(50% + var(--s) * var(--k) / 2 - 18px); }
+#langs { position:relative; }
+#langs .globe { padding:8px 12px; font-size:14px; }
+.lmenu { position:absolute; right:0; top:calc(100% + 6px); z-index:5; display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:6px; min-width:150px; box-shadow:0 8px 24px #0008; }
+.lmenu[hidden] { display:none; }
+.lmenu button { border:0; text-align:left; padding:10px 12px; font-size:15px; color:var(--text); margin:0 !important; }
+.lmenu button.on { color:var(--accent); font-weight:700; }

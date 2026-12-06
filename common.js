@@ -129,11 +129,20 @@ async function loadData(draw) {
   }
 }
 
+// One globe button; the language is picked from the system by default
 function langSwitch(onChange) {
   const el = document.getElementById("langs");
-  el.innerHTML = Object.entries(LANGS).map(([k, v]) =>
-    `<button type="button" data-l="${k}" class="${k === lang ? "on" : ""}">${v}</button>`).join("");
-  el.onclick = e => { const l = e.target.dataset.l; if (l) { setLang(l); langSwitch(onChange); onChange(); } };
+  const names = { nl: "Nederlands", en: "English", de: "Deutsch", fr: "Français", es: "Español" };
+  el.innerHTML = `<button type="button" class="globe" aria-label="Language">🌐 ${LANGS[lang]}</button>
+    <span class="lmenu" hidden>${Object.keys(LANGS).map(k =>
+      `<button type="button" data-l="${k}" class="${k === lang ? "on" : ""}">${names[k]}</button>`).join("")}</span>`;
+  const menu = el.querySelector(".lmenu");
+  el.onclick = e => {
+    e.stopPropagation();
+    if (e.target.closest(".globe")) { menu.hidden = !menu.hidden; return; }
+    const l = e.target.dataset.l; if (l) { setLang(l); langSwitch(onChange); onChange(); }
+  };
+  if (!window._lmClose) { window._lmClose = true; document.addEventListener("click", () => document.querySelectorAll(".lmenu").forEach(m => m.hidden = true)); }
 }
 
 // Easter egg: tap the page title 5 times quickly -> admin page

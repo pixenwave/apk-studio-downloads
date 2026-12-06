@@ -1,5 +1,5 @@
 {
-  "_help": "Per app: name, match (regex on APK filename), group (key from groups), short (one line per language), about (longer, optional), changes (per version: keywords per language), pinned. Files matching no app are grouped by filename (Name-vX.Y.Z.apk).",
+  "_help": "Per app: name, match (regex on APK filename), group (key from groups), short (one line per language), about (longer, optional), changes (per version: keywords per language), pinned. Files matching no app are grouped by filename (Name-vX.Y.Z.apk). hidden: true = not shown on the site (APK stays on GitHub).",
   "apps": {
     "archiveroulette": {
       "name": "Archive Roulette",
@@ -332,7 +332,8 @@
         "de": "Stimmungstagebuch mit Gefühlsskala und Reflexionsfragen je Stimmung.",
         "fr": "Journal d'humeur avec échelle d'émotions et questions par humeur.",
         "es": "Diario de ánimo con escala de emociones y preguntas por estado."
-      }
+      },
+      "hidden": true
     }
   },
   "groups": {

@@ -78,6 +78,7 @@ function buildApps(releases, meta) {
       if (!/\.apk$/i.test(a.name)) continue;
       const p = parseName(a.name);
       const def = defs.find(d => d.re && d.re.test(a.name));
+      if (def && def.hidden) continue;
       const slug = def ? def.slug : slugify(p.app);
       if (!apps.has(slug)) apps.set(slug, { slug, name: def ? def.name : prettyApp(p.app),
         about: def && def.about, short: def && def.short, group: def && def.group, pinned: !!(def && def.pinned), label: def && def.label, changes: (def && def.changes) || {}, files: [] });

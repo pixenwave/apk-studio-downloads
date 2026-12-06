@@ -68,6 +68,12 @@ module.exports = async (req, res) => {
         }
         continue;
       }
+      if (slug === "!hide") { // removed blocks per site: "!hide|cr" / "!hide|gen" = JSON array of block ids
+        let arr; try { arr = JSON.parse(val); } catch (e) { continue; }
+        if (!Array.isArray(arr) || !["cr", "gen"].includes(field)) continue;
+        data.hide = data.hide || {}; data.hide[field] = arr.map(String).filter(x => /^[a-z0-9:A-Z-]+$/.test(x));
+        continue;
+      }
       if (slug === "!order") { // drag & drop: "!order|apps" / "!order|groups", value = JSON array of keys
         let arr; try { arr = JSON.parse(val); } catch (e) { continue; }
         if (!Array.isArray(arr)) continue;

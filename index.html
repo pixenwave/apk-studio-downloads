@@ -26,6 +26,8 @@ function draw(apps, status, isErr) {
   msg.className = isErr ? "err" : ""; msg.textContent = status;
   if (window.GENERAL) { document.querySelectorAll("h1.site").forEach(h => h.innerHTML = `<span class="logo">◆</span> ${tt("genTitle")}<small>${tt("genTag")}</small>`); document.title = t("genTitle"); }
   else { applySiteTitle(); document.title = t("siteTitle"); }
+  const SITE = window.GENERAL ? "gen" : "cr", HIDE = new Set(((window.HIDE || {})[SITE]) || []);
+  if (apps && !window.EDIT) apps = apps.filter(g => !HIDE.has(g.slug));
   const grid = document.getElementById("grid");
   if (!apps) { grid.innerHTML = ""; return; }
   if (!apps.length) { msg.textContent = t("none"); grid.innerHTML = ""; return; }
@@ -62,14 +64,15 @@ function draw(apps, status, isErr) {
   const pos = (b, i) => { const k = ord.indexOf(b.id); return k < 0 ? 1e4 + i : k; };
   blocks.forEach((b, i) => { b.p = pos(b, i); const sz = sizes[b.id]; if (sz) { b.w = sz[0]; b.h = sz[1]; } });
   blocks.sort((x, y) => x.p - y.p);
+  if (!window.EDIT) for (let i = blocks.length - 1; i >= 0; i--) if (HIDE.has(blocks[i].id)) blocks.splice(i, 1);
 
   const block = b => {
     const span = `grid-column:span min(${b.w}, var(--cols));grid-row:span ${b.h}`;
     const pfOff = window.GENERAL && sel && sel !== "apk" ? " filtered" : "";
-    if (b.kind === "text") return `<div class="blk txt${pfOff}" data-bid="${b.id}" style="${span}"><h2 class="sect">${tt(b.id.slice(2))}</h2></div>`;
+    if (b.kind === "text") return `<div class="blk txt${pfOff}${HIDE.has(b.id) ? " gone" : ""}" data-bid="${b.id}" style="${span}"><h2 class="sect">${tt(b.id.slice(2))}</h2></div>`;
     const g = b.g, l = g.files[0], news = txt(g.changes[l.version]);
     const hidden = (isPin(g) ? pfOff : !shownSlugs.has(g.slug) ? " filtered" : "");
-    return `<div class="blk app${isPin(g) ? " pinned" : ""}${hidden}" data-bid="${g.slug}" data-slug="${g.slug}" style="${span}">
+    return `<div class="blk app${isPin(g) ? " pinned" : ""}${hidden}${HIDE.has(g.slug) ? " gone" : ""}" data-bid="${g.slug}" data-slug="${g.slug}" style="${span}">
       <a class="tlink" href="/${g.slug}" draggable="false"><img class="icon" src="/icons/${g.base || g.slug}.svg" alt="" draggable="false" onerror="this.style.visibility='hidden'">
         <span class="tx"><span class="name" data-edit="${g.slug}|name">${esc(g.name)}</span>
         ${txt(g.short) ? `<span class="short">${esc(txt(g.short))}</span>` : ""}

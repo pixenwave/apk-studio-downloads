@@ -84,6 +84,7 @@ function buildApps(releases, meta) {
   window.UI_OVERRIDE = (meta && meta.ui) || {};
   window.APP_ORDER = (meta && meta.appOrder) || [];
   window.LAYOUT = (meta && meta.layout) || {};
+  window.HIDE = (meta && meta.hide) || {};
   window.META_GROUPS = Object.entries((meta && meta.groups) || {}).map(([key, g]) => ({ key, ...g }));
   const defs = Object.entries((meta && meta.apps) || {}).map(([slug, d]) => ({ slug, ...d, re: d.match ? new RegExp(d.match, "i") : null }));
   const apps = new Map();

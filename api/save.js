@@ -36,6 +36,14 @@ module.exports = async (req, res) => {
     for (const [key, val] of body.edits) {
       const [slug, field, l] = String(key).split("|");
       if (!slug || !field) continue;
+      if (slug.startsWith("@")) { // category name: "@key|name|lang"
+        const gk = slug.slice(1).replace(/[^a-z0-9-]/g, ""); if (!gk || field !== "name") continue;
+        data.groups = data.groups || {}; const g = data.groups[gk] = data.groups[gk] || { name: {} };
+        if (val) g.name[l] = String(val); else delete g.name[l];
+        if (!Object.keys(g.name).length) delete data.groups[gk];
+        continue;
+      }
+      if (field === "group") { const a = data.apps[slug] = data.apps[slug] || {}; if (val) a.group = String(val); else delete a.group; continue; }
       const a = data.apps[slug] = data.apps[slug] || {};
       if (field === "name") { a.name = String(val); continue; }
       let obj;

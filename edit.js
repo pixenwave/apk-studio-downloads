@@ -16,6 +16,34 @@
 
   window.EDIT = {
     decorate() {
+      // category per app (tiles on the home page) + rename categories (chips/headings)
+      const groups = window.META_GROUPS || [];
+      document.querySelectorAll(".tile[data-slug]").forEach(tile => {
+        if (tile.querySelector(".gsel")) return;
+        const slug = tile.dataset.slug, k = slug + "|group";
+        const curApp = (window.LAST_APPS || []).find(a => a.slug === slug) || {};
+        const cur = edits.has(k) ? edits.get(k) : (curApp.group || "");
+        const sel = document.createElement("select"); sel.className = "gsel";
+        sel.style.cssText = "margin-top:6px;max-width:100%;font-size:11px;background:#0c0d0f;color:#ddd;border:1px solid #333;border-radius:6px";
+        sel.innerHTML = `<option value="">—</option>` + groups.map(g => `<option value="${g.key}" ${g.key === cur ? "selected" : ""}>${esc(txt(g.name))}</option>`).join("") + `<option value="+">+ nieuwe categorie…</option>`;
+        sel.onclick = e => e.stopPropagation();
+        sel.onchange = () => {
+          let v = sel.value;
+          if (v === "+") {
+            const name = (prompt("Naam van de nieuwe categorie") || "").trim();
+            if (!name) { sel.value = cur; return; }
+            v = slugify(name) || ("cat" + Date.now());
+            edits.set("@" + v + "|name|" + lang, name);
+            const o = document.createElement("option"); o.value = v; o.textContent = name; sel.insertBefore(o, sel.lastChild); sel.value = v;
+          }
+          edits.set(k, v); count();
+        };
+        tile.appendChild(sel);
+      });
+      document.querySelectorAll("[data-gedit]").forEach(el => {
+        const key = el.dataset.gedit; if (!key || key === "_other") return;
+        el.dataset.edit = "@" + key + "|name|" + lang;
+      });
       document.querySelectorAll("[data-edit]").forEach(el => {
         el.contentEditable = "plaintext-only";
         if (edits.has(el.dataset.edit)) el.textContent = edits.get(el.dataset.edit);

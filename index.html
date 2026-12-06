@@ -36,7 +36,7 @@ function draw(apps, status, isErr) {
         <a class="name" href="/${g.slug}">${esc(g.name)}</a>
         ${txt(g.short) ? `<div class="short">${esc(txt(g.short))}</div>` : ""}
         <div class="meta">${l.version ? "v" + esc(l.version) + " · " : ""}${onlineText(l.date)}${older.length ? ` · <a href="/${g.slug}">+${older.length} ${t("olderShort")}</a>` : ""}</div>
-        ${news ? `<div class="news"><b>${t("whatsNew")}:</b> ${esc(news)}</div>` : ""}
+        ${news ? `<div class="news"><span class="nl">${t("whatsNew")}</span>${news.split(/\s*·\s*/).map(k => `<span class="kw">${esc(k)}</span>`).join("")}</div>` : ""}
       </div>
       <a class="dl" href="${esc(l.url)}" download title="${esc(l.name)}">↓ ${mb(l.size)}</a>
     </section>`;

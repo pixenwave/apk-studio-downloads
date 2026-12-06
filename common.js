@@ -2,31 +2,31 @@
 const REPO = "pixenwave/apk-studio-downloads";
 const LANGS = { nl: "NL", en: "EN", de: "DE", fr: "FR", es: "ES" };
 const T = {
-  nl: { genTitle: "Pixenwave", genTag: "Kleine, eigenzinnige apps voor maken en spelen.", pfapk: "Android (APK)", pfhtml: "Web (HTML)", pfmac: "Mac", open: "Openen", siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Laatste update", allInOne: "Update automatisch alle apps met hangar.apk", orSingle: "Of download losse apps", allApps: "Alles", otherGroup: "Overig", olderShort: "ouder", tagline: "Nieuwste versie van elke app.", reload: "Vernieuwen", loading: "Laden…",
+  nl: { vers: "versies", genTitle: "Pixenwave", genTag: "Kleine, eigenzinnige apps voor maken en spelen.", pfapk: "Android (APK)", pfhtml: "Web (HTML)", pfmac: "Mac", open: "Openen", siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Laatste update", allInOne: "Update automatisch alle apps met hangar.apk", orSingle: "Of download losse apps", allApps: "Alles", otherGroup: "Overig", olderShort: "ouder", tagline: "Nieuwste versie van elke app.", reload: "Vernieuwen", loading: "Laden…",
         updated: "Bijgewerkt", online: "online", justNow: "net online gezet", older: "Oudere versies", download: "Download",
         none: "Nog geen APK's gevonden.", details: "Meer info", back: "← Alle apps", about: "Over deze app",
         noAbout: "Uitleg volgt nog.", whatsNew: "Wat is nieuw", notFound: "Deze app bestaat niet (meer).", newBadge: "NIEUW",
         limit: "GitHub-limiet bereikt, probeer het over een uur opnieuw", cachedFrom: "Je ziet de lijst van",
         ago: "geleden", u: [["jaar","jaar"],["maand","maanden"],["week","weken"],["dag","dagen"],["uur","uur"],["minuut","minuten"]] },
-  en: { genTitle: "Pixenwave", genTag: "Small, opinionated apps for making and playing.", pfapk: "Android (APK)", pfhtml: "Web (HTML)", pfmac: "Mac", open: "Open", siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Last update", allInOne: "Automatically update all apps with hangar.apk", orSingle: "Or download single apps", allApps: "All", otherGroup: "Other", olderShort: "older", tagline: "Newest version of every app.", reload: "Refresh", loading: "Loading…",
+  en: { vers: "versions", genTitle: "Pixenwave", genTag: "Small, opinionated apps for making and playing.", pfapk: "Android (APK)", pfhtml: "Web (HTML)", pfmac: "Mac", open: "Open", siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Last update", allInOne: "Automatically update all apps with hangar.apk", orSingle: "Or download single apps", allApps: "All", otherGroup: "Other", olderShort: "older", tagline: "Newest version of every app.", reload: "Refresh", loading: "Loading…",
         updated: "Updated", online: "online", justNow: "just put online", older: "Older versions", download: "Download",
         none: "No APKs found yet.", details: "More info", back: "← All apps", about: "About this app",
         noAbout: "Description coming soon.", whatsNew: "What's new", notFound: "This app doesn't exist (anymore).", newBadge: "NEW",
         limit: "GitHub limit reached, try again in an hour", cachedFrom: "Showing the list from",
         ago: "ago", u: [["year","years"],["month","months"],["week","weeks"],["day","days"],["hour","hours"],["minute","minutes"]] },
-  de: { genTitle: "Pixenwave", genTag: "Kleine, eigenwillige Apps zum Machen und Spielen.", pfapk: "Android (APK)", pfhtml: "Web (HTML)", pfmac: "Mac", open: "Öffnen", siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Letztes Update", allInOne: "Alle Apps automatisch aktualisieren mit hangar.apk", orSingle: "Oder einzelne Apps laden", allApps: "Alle", otherGroup: "Sonstiges", olderShort: "ältere", tagline: "Neueste Version jeder App.", reload: "Aktualisieren", loading: "Lädt…",
+  de: { vers: "Versionen", genTitle: "Pixenwave", genTag: "Kleine, eigenwillige Apps zum Machen und Spielen.", pfapk: "Android (APK)", pfhtml: "Web (HTML)", pfmac: "Mac", open: "Öffnen", siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Letztes Update", allInOne: "Alle Apps automatisch aktualisieren mit hangar.apk", orSingle: "Oder einzelne Apps laden", allApps: "Alle", otherGroup: "Sonstiges", olderShort: "ältere", tagline: "Neueste Version jeder App.", reload: "Aktualisieren", loading: "Lädt…",
         updated: "Aktualisiert", online: "online", justNow: "gerade online", older: "Ältere Versionen", download: "Download",
         none: "Noch keine APKs gefunden.", details: "Mehr Infos", back: "← Alle Apps", about: "Über diese App",
         noAbout: "Beschreibung folgt.", whatsNew: "Neu", notFound: "Diese App gibt es nicht (mehr).", newBadge: "NEU",
         limit: "GitHub-Limit erreicht, versuche es in einer Stunde erneut", cachedFrom: "Du siehst die Liste von vor",
         ago: "", u: [["Jahr","Jahren"],["Monat","Monaten"],["Woche","Wochen"],["Tag","Tagen"],["Stunde","Stunden"],["Minute","Minuten"]] },
-  fr: { genTitle: "Pixenwave", genTag: "Petites apps singulières pour créer et jouer.", pfapk: "Android (APK)", pfhtml: "Web (HTML)", pfmac: "Mac", open: "Ouvrir", siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Dernière mise à jour", allInOne: "Mettre à jour toutes les apps automatiquement avec hangar.apk", orSingle: "Ou télécharger une app", allApps: "Tout", otherGroup: "Autres", olderShort: "anciennes", tagline: "Dernière version de chaque app.", reload: "Actualiser", loading: "Chargement…",
+  fr: { vers: "versions", genTitle: "Pixenwave", genTag: "Petites apps singulières pour créer et jouer.", pfapk: "Android (APK)", pfhtml: "Web (HTML)", pfmac: "Mac", open: "Ouvrir", siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Dernière mise à jour", allInOne: "Mettre à jour toutes les apps automatiquement avec hangar.apk", orSingle: "Ou télécharger une app", allApps: "Tout", otherGroup: "Autres", olderShort: "anciennes", tagline: "Dernière version de chaque app.", reload: "Actualiser", loading: "Chargement…",
         updated: "Mis à jour", online: "en ligne", justNow: "tout juste en ligne", older: "Anciennes versions", download: "Télécharger",
         none: "Aucun APK pour l'instant.", details: "Plus d'infos", back: "← Toutes les apps", about: "À propos",
         noAbout: "Description à venir.", whatsNew: "Nouveautés", notFound: "Cette app n'existe pas (ou plus).", newBadge: "NOUVEAU",
         limit: "Limite GitHub atteinte, réessaie dans une heure", cachedFrom: "Liste datant d'il y a",
         ago: "", u: [["an","ans"],["mois","mois"],["semaine","semaines"],["jour","jours"],["heure","heures"],["minute","minutes"]] },
-  es: { genTitle: "Pixenwave", genTag: "Apps pequeñas y con carácter para crear y jugar.", pfapk: "Android (APK)", pfhtml: "Web (HTML)", pfmac: "Mac", open: "Abrir", siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Última actualización", allInOne: "Actualiza todas las apps automáticamente con hangar.apk", orSingle: "O descargar apps sueltas", allApps: "Todo", otherGroup: "Otras", olderShort: "anteriores", tagline: "Última versión de cada app.", reload: "Actualizar", loading: "Cargando…",
+  es: { vers: "versiones", genTitle: "Pixenwave", genTag: "Apps pequeñas y con carácter para crear y jugar.", pfapk: "Android (APK)", pfhtml: "Web (HTML)", pfmac: "Mac", open: "Abrir", siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Última actualización", allInOne: "Actualiza todas las apps automáticamente con hangar.apk", orSingle: "O descargar apps sueltas", allApps: "Todo", otherGroup: "Otras", olderShort: "anteriores", tagline: "Última versión de cada app.", reload: "Actualizar", loading: "Cargando…",
         updated: "Actualizado", online: "online", justNow: "recién publicado", older: "Versiones anteriores", download: "Descargar",
         none: "Aún no hay APKs.", details: "Más info", back: "← Todas las apps", about: "Sobre esta app",
         noAbout: "Descripción próximamente.", whatsNew: "Novedades", notFound: "Esta app no existe (ya).", newBadge: "NUEVO",
@@ -123,11 +123,11 @@ async function fetchReleases() {
   if (location.hostname !== "localhost") {
     try { const r = await fetch("/api/releases"); if (r.ok) return await r.json(); } catch (e) {}
   }
-  const out = [];
-  for (let page = 1; page <= 10; page++) {
-    const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100&page=${page}`,
+  const out = [], extra = ((await fetchMeta().catch(() => ({}))).repos || []);
+  for (const repo of [REPO, ...extra]) for (let page = 1; page <= 10; page++) {
+    const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100&page=${page}`,
                             { headers: { Accept: "application/vnd.github+json" } });
-    if (!res.ok) throw new Error(res.status === 403 ? t("limit") : "GitHub " + res.status);
+    if (!res.ok) { if (repo !== REPO) break; throw new Error(res.status === 403 ? t("limit") : "GitHub " + res.status); }
     const batch = await res.json();
     out.push(...batch);
     if (batch.length < 100) break;

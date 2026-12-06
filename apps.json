@@ -383,6 +383,18 @@
         "fr": "Journal d'humeur, deuxième version.",
         "es": "Diario de ánimo, segunda versión."
       }
+    },
+    "baobapp": {
+      "name": "XAIV's BAOBAPP",
+      "match": "^XAIVs-BAOBAPP-",
+      "group": "image",
+      "short": {
+        "nl": "Beelden kiezen, croppen, naar stream sturen",
+        "en": "Pick, crop, send images to a stream",
+        "de": "Bilder wählen, zuschneiden, streamen",
+        "fr": "Choisir, recadrer, envoyer des images",
+        "es": "Elige, recorta y envía imágenes"
+      }
     }
   },
   "groups": {
@@ -547,5 +559,8 @@
         2
       ]
     }
-  }
+  },
+  "repos": [
+    "pixenwave/xaivs-baobapp-android"
+  ]
 }

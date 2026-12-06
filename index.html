@@ -51,7 +51,7 @@ function draw(apps, status, isErr) {
   const vers = apps.reduce((n, g) => n + g.files.length, 0);
   const latest = apps.reduce((m, g) => g.files[0].date > m ? g.files[0].date : m, "");
   const stats = window.GENERAL ? `<div class="stats">${PF.map(k => [pfCount(k), k.toUpperCase().replace("HTML", "WEB")]).filter(x => x[0]).map(([n, k]) =>
-    `<div><b>${n}</b><span>${k}</span></div>`).join("")}<div><b>${vers}</b><span>builds</span></div>${latest ? `<div><b>${esc(span(latest) || "0m")}</b><span>${esc(t("lastUpdate"))}</span></div>` : ""}</div>` : "";
+    `<div><b>${n}</b><span>${k}</span></div>`).join("")}<div><b>${vers}</b><span>${esc(t("vers"))}</span></div>${latest ? `<div><b>${esc(span(latest) || "0m")}</b><span>${esc(t("lastUpdate"))}</span></div>` : ""}</div>` : "";
   // ---- blocks (bento grid). Sizes in grid units: w = columns, h = half-rows. Layout from apps.json "layout". ----
   const L = window.LAYOUT || {}, sizes = L.size || {};
   const isPin = g => g.pinned && !window.GENERAL;

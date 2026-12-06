@@ -79,14 +79,14 @@ function buildApps(releases, meta) {
       const def = defs.find(d => d.re && d.re.test(a.name));
       const slug = def ? def.slug : slugify(p.app);
       if (!apps.has(slug)) apps.set(slug, { slug, name: def ? def.name : prettyApp(p.app),
-        about: def && def.about, changes: (def && def.changes) || {}, files: [] });
+        about: def && def.about, pinned: !!(def && def.pinned), label: def && def.label, changes: (def && def.changes) || {}, files: [] });
       apps.get(slug).files.push({ name: a.name, version: p.version, url: a.browser_download_url, size: a.size,
         date: a.created_at || r.published_at });
     }
   }
   const list = [...apps.values()];
   for (const g of list) g.files.sort((p, q) => cmpVer(q.version, p.version) || new Date(q.date) - new Date(p.date));
-  return list.sort((p, q) => new Date(q.files[0].date) - new Date(p.files[0].date));
+  return list.sort((p, q) => (q.pinned - p.pinned) || new Date(q.files[0].date) - new Date(p.files[0].date));
 }
 
 async function fetchReleases() {

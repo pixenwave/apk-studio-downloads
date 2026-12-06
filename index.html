@@ -32,9 +32,10 @@ function draw(apps, status, isErr) {
     const l = g.files[0], older = g.files.slice(1);
     const isNew = (Date.now() - new Date(l.date)) / 86400000 < NEW_DAYS;
     const v = l.version ? " v" + esc(l.version) : "";
-    return `<section class="card">
+    return `<section class="card${g.pinned ? " pinned" : ""}">
       <div class="top"><a class="name" href="/${g.slug}">${esc(g.name)}</a>${isNew ? `<span class="badge">${t("newBadge")}</span>` : ""}
         <span class="ver" style="margin-left:auto">${v}</span></div>
+      ${g.label ? `<div class="label">${esc(txt(g.label))}</div>` : ""}
       <div class="meta">${onlineText(l.date)} · ${mb(l.size)}</div>
       <a class="dl" href="${esc(l.url)}" download>${t("download")}${v}</a>
       <a class="more" href="/${g.slug}">${t("details")}${older.length ? ` · ${t("older")} (${older.length})` : ""} →</a>

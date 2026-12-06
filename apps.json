@@ -1,5 +1,5 @@
 {
-  "_help": "Per app: name, match (regex on the APK filename), about (short explanation per language), changes (per version, per language). Files that match no app are grouped by their filename (Name-vX.Y.Z.apk). Order = order on the page is by newest upload.",
+  "_help": "Per app: name, match (regex on the APK filename), about (short explanation per language), changes (per version, per language). Files that match no app are grouped by their filename (Name-vX.Y.Z.apk). Order = order on the page is by newest upload. Optional: pinned (always on top), label (per language, highlighted line on the card).",
   "apps": {
     "archiveroulette": {
       "name": "Archive Roulette",
@@ -51,12 +51,35 @@
         "de": "Installiert, öffnet und aktualisiert alle diese Apps. Am besten zuerst installieren.",
         "fr": "Installe, ouvre et met à jour toutes ces apps. Pratique à installer en premier.",
         "es": "Instala, abre y actualiza todas estas apps. Conviene instalarla primero."
+      },
+      "pinned": true,
+      "label": {
+        "nl": "Verzamel-app: installeert en updatet alle apps hieronder",
+        "en": "Container app: installs and updates all apps below",
+        "de": "Sammel-App: installiert und aktualisiert alle Apps unten",
+        "fr": "App centrale : installe et met à jour toutes les apps ci-dessous",
+        "es": "App contenedora: instala y actualiza todas las apps de abajo"
       }
     },
-    "fileplayer-next": { "name": "FilePlayer Next", "match": "^FilePlayer-v1\\." },
-    "fileplayer2-next": { "name": "FilePlayer 2 Next", "match": "^FilePlayer2-" },
-    "fileplayer2": { "name": "FilePlayer 2 (origineel)", "match": "^FilePlayer-v3\\." },
-    "cropstudio-next": { "name": "Crop Studio Next", "match": "^CropStudio-v2\\.([7-9]|\\d\\d)" },
-    "cropstudio": { "name": "Crop Studio (origineel)", "match": "^CropStudio-v2\\.[0-6]\\." }
+    "fileplayer-next": {
+      "name": "FilePlayer Next",
+      "match": "^FilePlayer-v1\\."
+    },
+    "fileplayer2-next": {
+      "name": "FilePlayer 2 Next",
+      "match": "^FilePlayer2-"
+    },
+    "fileplayer2": {
+      "name": "FilePlayer 2 (origineel)",
+      "match": "^FilePlayer-v3\\."
+    },
+    "cropstudio-next": {
+      "name": "Crop Studio Next",
+      "match": "^CropStudio-v2\\.([7-9]|\\d\\d)"
+    },
+    "cropstudio": {
+      "name": "Crop Studio (origineel)",
+      "match": "^CropStudio-v2\\.[0-6]\\."
+    }
   }
 }

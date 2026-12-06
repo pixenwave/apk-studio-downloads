@@ -32,3 +32,5 @@ summary { cursor:pointer; padding:4px 0; }
 .app { max-width:640px; }
 .app h2 { font-size:15px; color:var(--muted); margin:20px 0 6px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
 .about { font-size:17px; margin:0; }
+.card.pinned { grid-column:1/-1; border:2px solid var(--accent); }
+.label { color:var(--accent); font-weight:700; font-size:15px; }

@@ -36,6 +36,7 @@ function draw(apps, status, isErr) {
   const v = f => f.version ? "v" + esc(f.version) : esc(f.name);
   const change = f => txt(g.changes[f.version]);
   page.innerHTML = `
+    ${g.label ? `<div class="label">${esc(txt(g.label))}</div>` : ""}
     <div class="meta">${v(l)} · ${onlineText(l.date)} · ${mb(l.size)}</div>
     <p style="margin:12px 0"><a class="dl" href="${esc(l.url)}" download>${t("download")} ${v(l)}</a></p>
     <h2>${t("about")}</h2>

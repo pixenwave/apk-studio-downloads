@@ -12,7 +12,6 @@
   <div class="bar"><h1>Claude Roulette - android and mac apps by Studio Pixenwave</h1><span id="langs"></span></div>
   
 </header>
-<nav id="chips" class="chips"></nav>
 <div id="msg"></div>
 <main id="grid"></main>
 <script src="/common.js"></script>
@@ -34,7 +33,7 @@ function draw(apps, status, isErr) {
     if (g.pinned) return `<section class="tile pinned" data-slug="${g.slug}">
       <a class="tlink" href="/${g.slug}"><img class="icon" src="/icons/${g.slug}.svg" alt="" onerror="this.style.visibility='hidden'">
         <span class="tx"><span class="name" data-edit="${g.slug}|name">${esc(g.name)}</span>
-        ${txt(g.short) ? `<span class="short">${esc(txt(g.short))}</span>` : ""}</span></a>
+</span></a>
       <a class="dl" href="${esc(l.url)}" download title="${esc(l.name)}">↓ ${mb(l.size)}</a></section>`;
     const age = (Date.now() - new Date(l.date)) / 86400000;
     const size = Math.round(60 + 34 * rnd(g.slug, 1) + (age < 3 ? 12 : 0));
@@ -53,11 +52,13 @@ function draw(apps, status, isErr) {
   if (other.length) all.push({ key: "_other", title: groups.length ? t("otherGroup") : "", apps: other });
   const sel = decodeURIComponent(location.hash.slice(1));
   const shown = all.filter(sec => !sel || sec.key === sel);
-  document.getElementById("chips").innerHTML = all.length > 1 ? [["", t("allApps")], ...all.map(sec => [sec.key, sec.title])].map(([k, n]) =>
-    `<a href="#${encodeURIComponent(k)}" class="${k === sel ? "on" : ""}" data-gedit="${k}">${esc(n)}</a>`).join("") : "";
+  const chips = all.length > 1 ? `<nav class="chips">${[["", t("allApps")], ...all.map(sec => [sec.key, sec.title])].map(([k, n]) =>
+    `<a href="#${encodeURIComponent(k)}" class="${k === sel ? "on" : ""}" data-gedit="${k}">${esc(n)}</a>`).join("")}</nav>` : "";
   // interleave categories so the cloud mixes them; chips filter
   const pool = shown.flatMap(sec => sec.apps).sort((p, q) => rnd(p.slug, 7) - rnd(q.slug, 7));
-  grid.innerHTML = apps.filter(g => g.pinned).map(card).join("") + `<div class="cloud">${pool.map(card).join("")}</div>`;
+  const pinned = apps.filter(g => g.pinned);
+  grid.innerHTML = (pinned.length ? `<h2 class="sect">${t("allInOne")}</h2>` + pinned.map(card).join("") + `<h2 class="sect">${t("orSingle")}</h2>` : "")
+    + chips + `<div class="cloud">${pool.map(card).join("")}</div>`;
   if (window.EDIT) window.EDIT.decorate();
 }
 langSwitch(() => draw());

@@ -34,3 +34,8 @@ summary { cursor:pointer; padding:4px 0; }
 .about { font-size:17px; margin:0; }
 .card.pinned { grid-column:1/-1; border:2px solid var(--accent); }
 .label { color:var(--accent); font-weight:700; font-size:15px; }
+.top { align-items:center; }
+.icon { width:48px; height:48px; border-radius:12px; flex:none; }
+.icon.big { width:72px; height:72px; border-radius:18px; }
+.apphead { display:flex; align-items:center; gap:14px; margin-top:12px; }
+.apphead h1 { margin:0; }

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Claude Roulette · APK downloads</title>
+<title>Claude Roulette - android and mac apps by Studio Pixenwave</title>
 <meta name="theme-color" content="#111214">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header>
-  <div class="bar"><h1>Claude Roulette</h1><span id="langs"></span></div>
+  <div class="bar"><h1>Claude Roulette - android and mac apps by Studio Pixenwave</h1><span id="langs"></span></div>
   <div class="sub"><span id="tagline"></span> <button id="reload" type="button"></button></div>
 </header>
 <div id="msg"></div>
@@ -33,7 +33,7 @@ function draw(apps, status, isErr) {
     const isNew = (Date.now() - new Date(l.date)) / 86400000 < NEW_DAYS;
     const v = l.version ? " v" + esc(l.version) : "";
     return `<section class="card${g.pinned ? " pinned" : ""}">
-      <div class="top"><a class="name" href="/${g.slug}">${esc(g.name)}</a>${isNew ? `<span class="badge">${t("newBadge")}</span>` : ""}
+      <div class="top"><img class="icon" src="/icons/${g.slug}.svg" alt="" onerror="this.remove()"><a class="name" href="/${g.slug}">${esc(g.name)}</a>${isNew ? `<span class="badge">${t("newBadge")}</span>` : ""}
         <span class="ver" style="margin-left:auto">${v}</span></div>
       ${g.label ? `<div class="label">${esc(txt(g.label))}</div>` : ""}
       <div class="meta">${onlineText(l.date)} · ${mb(l.size)}</div>

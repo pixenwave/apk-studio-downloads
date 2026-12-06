@@ -2,31 +2,31 @@
 const REPO = "pixenwave/apk-studio-downloads";
 const LANGS = { nl: "NL", en: "EN", de: "DE", fr: "FR", es: "ES" };
 const T = {
-  nl: { allInOne: "Alle apps installeren en updaten", orSingle: "Of download losse apps", allApps: "Alles", otherGroup: "Overig", olderShort: "ouder", tagline: "Nieuwste versie van elke app.", reload: "Vernieuwen", loading: "Laden…",
+  nl: { lastUpdate: "Laatste update", allInOne: "Alle apps installeren en updaten", orSingle: "Of download losse apps", allApps: "Alles", otherGroup: "Overig", olderShort: "ouder", tagline: "Nieuwste versie van elke app.", reload: "Vernieuwen", loading: "Laden…",
         updated: "Bijgewerkt", online: "online", justNow: "net online gezet", older: "Oudere versies", download: "Download",
         none: "Nog geen APK's gevonden.", details: "Meer info", back: "← Alle apps", about: "Over deze app",
         noAbout: "Uitleg volgt nog.", whatsNew: "Wat is nieuw", notFound: "Deze app bestaat niet (meer).", newBadge: "NIEUW",
         limit: "GitHub-limiet bereikt, probeer het over een uur opnieuw", cachedFrom: "Je ziet de lijst van",
         ago: "geleden", u: [["jaar","jaar"],["maand","maanden"],["week","weken"],["dag","dagen"],["uur","uur"],["minuut","minuten"]] },
-  en: { allInOne: "Install & update all apps", orSingle: "Or download single apps", allApps: "All", otherGroup: "Other", olderShort: "older", tagline: "Newest version of every app.", reload: "Refresh", loading: "Loading…",
+  en: { lastUpdate: "Last update", allInOne: "Install & update all apps", orSingle: "Or download single apps", allApps: "All", otherGroup: "Other", olderShort: "older", tagline: "Newest version of every app.", reload: "Refresh", loading: "Loading…",
         updated: "Updated", online: "online", justNow: "just put online", older: "Older versions", download: "Download",
         none: "No APKs found yet.", details: "More info", back: "← All apps", about: "About this app",
         noAbout: "Description coming soon.", whatsNew: "What's new", notFound: "This app doesn't exist (anymore).", newBadge: "NEW",
         limit: "GitHub limit reached, try again in an hour", cachedFrom: "Showing the list from",
         ago: "ago", u: [["year","years"],["month","months"],["week","weeks"],["day","days"],["hour","hours"],["minute","minutes"]] },
-  de: { allInOne: "Alle Apps installieren & aktualisieren", orSingle: "Oder einzelne Apps laden", allApps: "Alle", otherGroup: "Sonstiges", olderShort: "ältere", tagline: "Neueste Version jeder App.", reload: "Aktualisieren", loading: "Lädt…",
+  de: { lastUpdate: "Letztes Update", allInOne: "Alle Apps installieren & aktualisieren", orSingle: "Oder einzelne Apps laden", allApps: "Alle", otherGroup: "Sonstiges", olderShort: "ältere", tagline: "Neueste Version jeder App.", reload: "Aktualisieren", loading: "Lädt…",
         updated: "Aktualisiert", online: "online", justNow: "gerade online", older: "Ältere Versionen", download: "Download",
         none: "Noch keine APKs gefunden.", details: "Mehr Infos", back: "← Alle Apps", about: "Über diese App",
         noAbout: "Beschreibung folgt.", whatsNew: "Neu", notFound: "Diese App gibt es nicht (mehr).", newBadge: "NEU",
         limit: "GitHub-Limit erreicht, versuche es in einer Stunde erneut", cachedFrom: "Du siehst die Liste von vor",
         ago: "", u: [["Jahr","Jahren"],["Monat","Monaten"],["Woche","Wochen"],["Tag","Tagen"],["Stunde","Stunden"],["Minute","Minuten"]] },
-  fr: { allInOne: "Installer et mettre à jour toutes les apps", orSingle: "Ou télécharger une app", allApps: "Tout", otherGroup: "Autres", olderShort: "anciennes", tagline: "Dernière version de chaque app.", reload: "Actualiser", loading: "Chargement…",
+  fr: { lastUpdate: "Dernière mise à jour", allInOne: "Installer et mettre à jour toutes les apps", orSingle: "Ou télécharger une app", allApps: "Tout", otherGroup: "Autres", olderShort: "anciennes", tagline: "Dernière version de chaque app.", reload: "Actualiser", loading: "Chargement…",
         updated: "Mis à jour", online: "en ligne", justNow: "tout juste en ligne", older: "Anciennes versions", download: "Télécharger",
         none: "Aucun APK pour l'instant.", details: "Plus d'infos", back: "← Toutes les apps", about: "À propos",
         noAbout: "Description à venir.", whatsNew: "Nouveautés", notFound: "Cette app n'existe pas (ou plus).", newBadge: "NOUVEAU",
         limit: "Limite GitHub atteinte, réessaie dans une heure", cachedFrom: "Liste datant d'il y a",
         ago: "", u: [["an","ans"],["mois","mois"],["semaine","semaines"],["jour","jours"],["heure","heures"],["minute","minutes"]] },
-  es: { allInOne: "Instalar y actualizar todas las apps", orSingle: "O descargar apps sueltas", allApps: "Todo", otherGroup: "Otras", olderShort: "anteriores", tagline: "Última versión de cada app.", reload: "Actualizar", loading: "Cargando…",
+  es: { lastUpdate: "Última actualización", allInOne: "Instalar y actualizar todas las apps", orSingle: "O descargar apps sueltas", allApps: "Todo", otherGroup: "Otras", olderShort: "anteriores", tagline: "Última versión de cada app.", reload: "Actualizar", loading: "Cargando…",
         updated: "Actualizado", online: "online", justNow: "recién publicado", older: "Versiones anteriores", download: "Descargar",
         none: "Aún no hay APKs.", details: "Más info", back: "← Todas las apps", about: "Sobre esta app",
         noAbout: "Descripción próximamente.", whatsNew: "Novedades", notFound: "Esta app no existe (ya).", newBadge: "NUEVO",
@@ -95,6 +95,10 @@ function buildApps(releases, meta) {
 }
 
 async function fetchReleases() {
+  // Cached copy on our own domain first (no GitHub rate limit per visitor), GitHub directly as fallback
+  if (location.hostname !== "localhost") {
+    try { const r = await fetch("/api/releases"); if (r.ok) return await r.json(); } catch (e) {}
+  }
   const out = [];
   for (let page = 1; page <= 10; page++) {
     const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100&page=${page}`,
@@ -118,14 +122,14 @@ async function fetchMeta() {
 async function loadData(draw) {
   const KEY = "apk-cache-v2";
   const cached = JSON.parse(localStorage.getItem(KEY) || "null");
-  if (cached) draw(buildApps(cached.rel, cached.meta), t("loading"), false);
+  const stamp = apps => apps && apps.length ? `${t("lastUpdate")}: ${span(apps.reduce((m, g) => g.files[0].date > m ? g.files[0].date : m, "")) || t("justNow")} ${t("ago")}`.trim() : "";
+  if (cached) { const a = buildApps(cached.rel, cached.meta); draw(a, stamp(a), false); }
   try {
     const [rel, meta] = await Promise.all([fetchReleases(), fetchMeta()]);
     localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), rel, meta }));
-    draw(buildApps(rel, meta), t("updated") + " " + new Date().toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" }), false);
+    const a = buildApps(rel, meta); draw(a, stamp(a), false);
   } catch (e) {
-    const note = cached ? `${e.message}. ${t("cachedFrom")} ${span(new Date(cached.t).toISOString())} ${t("ago")}.` : e.message + ".";
-    draw(cached ? buildApps(cached.rel, cached.meta) : null, note, true);
+    if (!cached) draw(null, e.message + ".", true); // only show an error when there is nothing to show
   }
 }
 

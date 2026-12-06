@@ -12,8 +12,8 @@
   <div class="bar"><h1>Claude Roulette - android and mac apps by Studio Pixenwave</h1><span id="langs"></span></div>
   
 </header>
-<div id="msg"></div>
 <main id="grid"></main>
+<div id="msg" class="foot"></div>
 <script src="/common.js"></script>
 <script>if (sessionStorage.getItem("adminPw")) document.write('<script src="/edit.js"><\/script>');</script>
 <script>
@@ -22,7 +22,7 @@ function draw(apps, status, isErr) {
   if (apps !== undefined) last = { apps, status, isErr };
   ({ apps, status, isErr } = last);
   const msg = document.getElementById("msg");
-  msg.className = isErr ? "err" : ""; msg.textContent = isErr || !apps ? status : "";
+  msg.className = isErr ? "err" : ""; msg.textContent = status;
   const grid = document.getElementById("grid");
   if (!apps) { grid.innerHTML = ""; return; }
   if (!apps.length) { msg.textContent = t("none"); grid.innerHTML = ""; return; }

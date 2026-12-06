@@ -26,7 +26,7 @@ function draw(apps, status, isErr) {
   ({ apps, status, isErr } = last);
   document.getElementById("back").textContent = t("back");
   const msg = document.getElementById("msg");
-  msg.className = isErr ? "err" : ""; msg.textContent = isErr || !apps ? status : "";
+  msg.className = isErr ? "err" : ""; msg.textContent = isErr ? status : "";
   const page = document.getElementById("page");
   if (!apps) { page.innerHTML = ""; return; }
   const g = apps.find(a => a.slug === slug);

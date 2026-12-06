@@ -1,0 +1,54 @@
+// POST /api/save  { password, data? | edits? }
+// Checks the password against ADMIN_PASSWORD (Vercel env var). With data, commits it as
+// apps.json to GitHub using GITHUB_TOKEN (Vercel env var, fine-grained, contents:write on this repo only).
+// Without data it only checks the password (used to unlock edit mode).
+const crypto = require("crypto");
+const REPO = "pixenwave/apk-studio-downloads";
+const API = `https://api.github.com/repos/${REPO}/contents/apps.json`;
+
+function same(a, b) {
+  const x = crypto.createHash("sha256").update(String(a)).digest();
+  const y = crypto.createHash("sha256").update(String(b)).digest();
+  return crypto.timingSafeEqual(x, y);
+}
+
+module.exports = async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
+  const { ADMIN_PASSWORD, GITHUB_TOKEN } = process.env;
+  if (!ADMIN_PASSWORD) return res.status(500).json({ error: "ADMIN_PASSWORD not set in Vercel" });
+  let body = req.body;
+  if (typeof body === "string") { try { body = JSON.parse(body); } catch (e) { body = {}; } }
+  if (!body || !same(body.password || "", ADMIN_PASSWORD)) {
+    await new Promise(r => setTimeout(r, 1500)); // slow down guessing
+    return res.status(401).json({ error: "wrong password" });
+  }
+  if (!body.data && !body.edits) return res.status(200).json({ ok: true });
+  if (!GITHUB_TOKEN) return res.status(500).json({ error: "GITHUB_TOKEN not set in Vercel" });
+
+  const headers = { Accept: "application/vnd.github+json", Authorization: `Bearer ${GITHUB_TOKEN}`, "User-Agent": "clauderoulette-admin" };
+  const cur = await fetch(`${API}?ref=main`, { headers });
+  if (!cur.ok) return res.status(502).json({ error: "GitHub read " + cur.status });
+  const cj = await cur.json(), sha = cj.sha;
+  let data = body.data;
+  if (body.edits) { // [["slug|field|lang", "text"], ...] applied to the current file
+    data = JSON.parse(Buffer.from(cj.content, "base64").toString("utf8"));
+    for (const [key, val] of body.edits) {
+      const [slug, field, l] = String(key).split("|");
+      if (!slug || !field) continue;
+      const a = data.apps[slug] = data.apps[slug] || {};
+      if (field === "name") { a.name = String(val); continue; }
+      let obj;
+      if (field.startsWith("changes:")) { a.changes = a.changes || {}; const v = field.slice(8); obj = a.changes[v] = a.changes[v] || {}; }
+      else if (["short", "about"].includes(field)) obj = a[field] = a[field] || {};
+      else continue;
+      if (val) obj[l] = String(val); else delete obj[l];
+    }
+  }
+  if (!data || typeof data !== "object" || !data.apps) return res.status(400).json({ error: "invalid data" });
+  const content = Buffer.from(JSON.stringify(data, null, 2) + "\n", "utf8").toString("base64");
+  const put = await fetch(API, { method: "PUT", headers: { ...headers, "Content-Type": "application/json" },
+    body: JSON.stringify({ message: "Edit site texts via admin", content, sha, branch: "main" }) });
+  if (!put.ok) return res.status(502).json({ error: "GitHub write " + put.status });
+  return res.status(200).json({ ok: true });
+};

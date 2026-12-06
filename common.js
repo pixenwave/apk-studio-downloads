@@ -106,7 +106,10 @@ async function fetchReleases() {
   return out;
 }
 async function fetchMeta() {
-  try { const r = await fetch("apps.json", { cache: "no-cache" }); if (r.ok) return await r.json(); } catch (e) {}
+  // Live copy on GitHub first (admin edits show up without a redeploy), then the deployed copy
+  for (const u of (location.hostname === "localhost" ? [] : [`https://raw.githubusercontent.com/${REPO}/main/apps.json?t=${Math.floor(Date.now() / 60000)}`]).concat("/apps.json")) {
+    try { const r = await fetch(u, { cache: "no-cache" }); if (r.ok) return await r.json(); } catch (e) {}
+  }
   return {};
 }
 
@@ -131,3 +134,13 @@ function langSwitch(onChange) {
     `<button type="button" data-l="${k}" class="${k === lang ? "on" : ""}">${v}</button>`).join("");
   el.onclick = e => { const l = e.target.dataset.l; if (l) { setLang(l); langSwitch(onChange); onChange(); } };
 }
+
+// Easter egg: tap the page title 5 times quickly -> admin page
+(function () {
+  let taps = [];
+  document.addEventListener("click", e => {
+    if (!e.target.closest("h1")) return;
+    const now = Date.now(); taps = taps.filter(x => now - x < 2000); taps.push(now);
+    if (taps.length >= 5) location.href = "/admin";
+  });
+})();

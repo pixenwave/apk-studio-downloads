@@ -10,18 +10,17 @@
 <body>
 <header>
   <div class="bar"><h1>Claude Roulette - android and mac apps by Studio Pixenwave</h1><span id="langs"></span></div>
-  <div class="sub"><span id="tagline"></span> <button id="reload" type="button"></button></div>
+  
 </header>
 <div id="msg"></div>
 <main id="grid"></main>
 <script src="/common.js"></script>
+<script>if (sessionStorage.getItem("adminPw")) document.write('<script src="/edit.js"><\/script>');</script>
 <script>
 let last = null;
 function draw(apps, status, isErr) {
   if (apps !== undefined) last = { apps, status, isErr };
   ({ apps, status, isErr } = last);
-  document.getElementById("tagline").textContent = t("tagline");
-  document.getElementById("reload").textContent = t("reload");
   const msg = document.getElementById("msg");
   msg.className = isErr ? "err" : ""; msg.textContent = isErr || !apps ? status : "";
   const grid = document.getElementById("grid");
@@ -33,10 +32,10 @@ function draw(apps, status, isErr) {
     return `<section class="card${g.pinned ? " pinned" : ""}">
       <a href="/${g.slug}"><img class="icon" src="/icons/${g.slug}.svg" alt="" onerror="this.style.visibility='hidden'"></a>
       <div class="body">
-        <a class="name" href="/${g.slug}">${esc(g.name)}</a>
-        ${txt(g.short) ? `<div class="short">${esc(txt(g.short))}</div>` : ""}
-        <div class="meta">${l.version ? "v" + esc(l.version) + " · " : ""}${onlineText(l.date)}${older.length ? ` · <a href="/${g.slug}">+${older.length} ${t("olderShort")}</a>` : ""}</div>
-        ${news ? `<div class="news"><span class="nl">${t("whatsNew")}</span>${news.split(/\s*·\s*/).map(k => `<span class="kw">${esc(k)}</span>`).join("")}</div>` : ""}
+        <a class="name" href="/${g.slug}" data-edit="${g.slug}|name">${esc(g.name)}</a>
+        ${txt(g.short) || window.EDIT ? `<div class="short" data-edit="${g.slug}|short|${lang}">${esc(txt(g.short))}</div>` : ""}
+        <div class="meta">${l.version ? "v" + esc(l.version) + " · " : ""}${span(l.date) || t("justNow")}</div>
+        ${window.EDIT ? `<div class="news"><span class="nl">${t("whatsNew")} v${esc(l.version)}</span><span class="kw" data-edit="${g.slug}|changes:${l.version}|${lang}">${esc(news)}</span></div>` : news ? `<div class="news"><span class="nl">${t("whatsNew")}</span>${news.split(/\s*·\s*/).map(k => `<span class="kw">${esc(k)}</span>`).join("")}</div>` : ""}
       </div>
       <a class="dl" href="${esc(l.url)}" download title="${esc(l.name)}">↓ ${mb(l.size)}</a>
     </section>`;
@@ -48,9 +47,9 @@ function draw(apps, status, isErr) {
   sections.push({ title: groups.length ? t("otherGroup") : "", apps: apps.filter(g => !g.pinned && !groups.some(gr => gr.key === g.group)) });
   grid.innerHTML = sections.filter(sec => sec.apps.length).map(sec =>
     (sec.title ? `<h2 class="group">${esc(sec.title)}</h2>` : "") + sec.apps.map(card).join("")).join("");
+  if (window.EDIT) window.EDIT.decorate();
 }
 langSwitch(() => draw());
-document.getElementById("reload").onclick = () => loadData(draw);
 draw(null, t("loading"), false);
 loadData(draw);
 </script>

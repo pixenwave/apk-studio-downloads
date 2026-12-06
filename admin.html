@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>…</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  main { max-width: 420px; margin-top: 15vh; }
+  input { width:100%; background:#0c0d0f; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:12px; font:inherit; }
+  .btn { margin-top:10px; width:100%; background:var(--accent); color:var(--accent-text); border:0; font-weight:700; padding:12px; border-radius:10px; font-size:16px; }
+  #m { margin-top:10px; min-height:20px; font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <form id="f"><input id="pw" type="password" autocomplete="current-password" placeholder="•••••••" autofocus>
+  <button class="btn" type="submit">→</button></form>
+  <div id="m" class="sub"></div>
+</main>
+<script>
+document.getElementById("f").onsubmit = async e => {
+  e.preventDefault();
+  const pw = document.getElementById("pw").value, m = document.getElementById("m");
+  m.textContent = "…";
+  const r = await fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw }) });
+  if (r.ok) { sessionStorage.setItem("adminPw", pw); location.href = "/"; }
+  else m.textContent = r.status === 401 ? "✗" : ((await r.json().catch(() => ({}))).error || "fout " + r.status);
+};
+</script>
+</body>
+</html>

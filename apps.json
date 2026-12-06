@@ -50,11 +50,11 @@
       },
       "group": "media",
       "short": {
-        "nl": "Willekeurig bestand uit je mappen, met stijlen, tekenen en stickers.",
-        "en": "Random file from your folders, with styles, drawing and stickers.",
-        "de": "Zufällige Datei aus deinen Ordnern, mit Stilen, Zeichnen und Stickern.",
-        "fr": "Un fichier au hasard de tes dossiers, avec styles, dessin et stickers.",
-        "es": "Archivo al azar de tus carpetas, con estilos, dibujo y stickers."
+        "nl": "Draai het rad: willekeurig bestand.",
+        "en": "Spin the wheel: random file.",
+        "de": "Dreh das Rad: Zufallsdatei.",
+        "fr": "Tourne la roue : fichier au hasard.",
+        "es": "Gira la ruleta: archivo al azar."
       }
     },
     "hangar": {
@@ -69,11 +69,11 @@
       },
       "pinned": true,
       "short": {
-        "nl": "Installeert, opent en updatet alle Pixenwave-apps, met SHA-256-controle.",
-        "en": "Installs, opens and updates all Pixenwave apps, with SHA-256 check.",
-        "de": "Installiert, öffnet und aktualisiert alle Pixenwave-Apps, mit SHA-256-Prüfung.",
-        "fr": "Installe, ouvre et met à jour toutes les apps Pixenwave, avec vérification SHA-256.",
-        "es": "Instala, abre y actualiza todas las apps de Pixenwave, con verificación SHA-256."
+        "nl": "Installeert en updatet al je apps.",
+        "en": "Installs and updates all apps.",
+        "de": "Installiert und aktualisiert alle Apps.",
+        "fr": "Installe et met à jour tout.",
+        "es": "Instala y actualiza todas las apps."
       }
     },
     "fileplayer-next": {
@@ -81,11 +81,11 @@
       "match": "^FilePlayer-v1\\.",
       "group": "media",
       "short": {
-        "nl": "Simpele mappenbrowser met muziekspeler, snelkoppelingen en fijne volumestappen.",
-        "en": "Simple folder browser with music player, shortcuts and fine volume steps.",
-        "de": "Einfacher Ordner-Browser mit Musikplayer, Verknüpfungen und feinen Lautstärkestufen.",
-        "fr": "Navigateur simple avec lecteur audio, raccourcis et volume fin.",
-        "es": "Explorador sencillo con reproductor de música, accesos directos y volumen fino."
+        "nl": "Simpele mappen-muziekspeler.",
+        "en": "Simple folder music player.",
+        "de": "Einfacher Ordner-Musikplayer.",
+        "fr": "Lecteur audio simple par dossier.",
+        "es": "Reproductor de música por carpetas."
       }
     },
     "fileplayer2-next": {
@@ -93,11 +93,11 @@
       "match": "^FilePlayer2-",
       "group": "media",
       "short": {
-        "nl": "Mappenbrowser met mediaspeler en afbeeldingsviewer.",
-        "en": "Folder browser with media player and image viewer.",
-        "de": "Ordner-Browser mit Mediaplayer und Bildbetrachter.",
-        "fr": "Navigateur de dossiers avec lecteur multimédia et visionneuse.",
-        "es": "Explorador de carpetas con reproductor y visor de imágenes."
+        "nl": "Mappen, muziek, video en foto's.",
+        "en": "Folders, music, video and photos.",
+        "de": "Ordner, Musik, Video und Fotos.",
+        "fr": "Dossiers, musique, vidéo, photos.",
+        "es": "Carpetas, música, vídeo y fotos."
       },
       "changes": {
         "3.4.0": {
@@ -114,11 +114,11 @@
       "match": "^FilePlayer-v3\\.",
       "group": "media",
       "short": {
-        "nl": "Het originele FilePlayer 2: browser, speler en viewer.",
-        "en": "The original FilePlayer 2: browser, player and viewer.",
-        "de": "Der originale FilePlayer 2: Browser, Player und Betrachter.",
-        "fr": "Le FilePlayer 2 original : navigateur, lecteur et visionneuse.",
-        "es": "El FilePlayer 2 original: explorador, reproductor y visor."
+        "nl": "Het originele FilePlayer 2.",
+        "en": "The original FilePlayer 2.",
+        "de": "Der originale FilePlayer 2.",
+        "fr": "Le FilePlayer 2 original.",
+        "es": "El FilePlayer 2 original."
       }
     },
     "cropstudio-next": {
@@ -126,11 +126,11 @@
       "match": "^CropStudio-v2\\.([7-9]|\\d\\d)",
       "group": "image",
       "short": {
-        "nl": "Afbeeldingen bijsnijden, draaien, rekken en exporteren; naast het origineel te installeren.",
-        "en": "Crop, rotate, stretch and export images; installs next to the original.",
-        "de": "Bilder zuschneiden, drehen, strecken und exportieren; neben dem Original installierbar.",
-        "fr": "Recadrer, pivoter, étirer et exporter des images ; s'installe à côté de l'original.",
-        "es": "Recorta, gira, estira y exporta imágenes; se instala junto al original."
+        "nl": "Bijsnijden, draaien, exporteren.",
+        "en": "Crop, rotate, export.",
+        "de": "Zuschneiden, drehen, exportieren.",
+        "fr": "Recadrer, pivoter, exporter.",
+        "es": "Recortar, girar, exportar."
       },
       "changes": {
         "2.8.0": {
@@ -147,11 +147,11 @@
       "match": "^CropStudio-v2\\.[0-6]\\.",
       "group": "image",
       "short": {
-        "nl": "Het originele Crop Studio: bijsnijden, draaien en exporteren.",
-        "en": "The original Crop Studio: crop, rotate and export.",
-        "de": "Das originale Crop Studio: zuschneiden, drehen und exportieren.",
-        "fr": "Le Crop Studio original : recadrer, pivoter et exporter.",
-        "es": "El Crop Studio original: recortar, girar y exportar."
+        "nl": "Het originele Crop Studio.",
+        "en": "The original Crop Studio.",
+        "de": "Das originale Crop Studio.",
+        "fr": "Le Crop Studio original.",
+        "es": "El Crop Studio original."
       }
     },
     "pixenwaveoverview": {
@@ -159,11 +159,11 @@
       "match": "^PixenwaveOverview-",
       "group": "overview",
       "short": {
-        "nl": "Icoonraster van alle apps met update-badges; updaten via Hangar.",
-        "en": "Icon grid of all apps with update badges; updates via Hangar.",
-        "de": "Icon-Raster aller Apps mit Update-Badges; Updates über Hangar.",
-        "fr": "Grille d'icônes de toutes les apps avec badges de mise à jour ; mises à jour via Hangar.",
-        "es": "Cuadrícula de iconos de todas las apps con avisos de actualización; actualiza vía Hangar."
+        "nl": "Al je apps in één raster.",
+        "en": "All apps in one grid.",
+        "de": "Alle Apps in einem Raster.",
+        "fr": "Toutes les apps en grille.",
+        "es": "Todas las apps en una cuadrícula."
       },
       "changes": {
         "1.0.0": {
@@ -180,11 +180,11 @@
       "match": "^Playground-",
       "group": "play",
       "short": {
-        "nl": "Grote speel- en voxelspeeltuin met 416 items, filters en favorieten.",
-        "en": "Big toy and voxel playground with 416 items, filters and favourites.",
-        "de": "Großer Spiel- und Voxel-Spielplatz mit 416 Einträgen, Filtern und Favoriten.",
-        "fr": "Grand terrain de jeu voxel avec 416 éléments, filtres et favoris.",
-        "es": "Gran parque de juegos y vóxeles con 416 elementos, filtros y favoritos."
+        "nl": "416 speeltjes en voxels.",
+        "en": "416 toys and voxels.",
+        "de": "416 Spielzeuge und Voxel.",
+        "fr": "416 jouets et voxels.",
+        "es": "416 juguetes y vóxeles."
       },
       "changes": {
         "27.3.0": {
@@ -201,11 +201,11 @@
       "match": "^Anvil-",
       "group": "suites",
       "short": {
-        "nl": "Donkere werkbank met tabs en ⌘K: bestanden, speler, crop, schets, voxels, simulaties.",
-        "en": "Dark workbench with tabs and ⌘K: files, player, crop, sketch, voxels, sims.",
-        "de": "Dunkle Werkbank mit Tabs und ⌘K: Dateien, Player, Zuschnitt, Skizze, Voxel, Simulationen.",
-        "fr": "Établi sombre avec onglets et ⌘K : fichiers, lecteur, recadrage, croquis, voxels, simulations.",
-        "es": "Banco de trabajo oscuro con pestañas y ⌘K: archivos, reproductor, recorte, boceto, vóxeles, simulaciones."
+        "nl": "Donkere werkbank met alle tools.",
+        "en": "Dark workbench with every tool.",
+        "de": "Dunkle Werkbank mit allen Tools.",
+        "fr": "Établi sombre, tous les outils.",
+        "es": "Banco oscuro con todas las herramientas."
       },
       "changes": {
         "1.0.0": {
@@ -222,11 +222,11 @@
       "match": "^Neoncade-",
       "group": "suites",
       "short": {
-        "nl": "Neon-pixelarcade: speeltjes, voxelbouwer, pixel-art, jukebox en crop met retrofilters.",
-        "en": "Neon pixel arcade: toys, voxel builder, pixel art, jukebox and crop with retro filters.",
-        "de": "Neon-Pixel-Arcade: Spielzeuge, Voxel-Baukasten, Pixel-Art, Jukebox und Zuschnitt mit Retro-Filtern.",
-        "fr": "Arcade pixel néon : jouets, voxels, pixel art, jukebox et recadrage à filtres rétro.",
-        "es": "Arcade de píxeles neón: juguetes, vóxeles, pixel art, jukebox y recorte con filtros retro."
+        "nl": "Neon-pixelarcade: spelen en maken.",
+        "en": "Neon pixel arcade: play and make.",
+        "de": "Neon-Pixel-Arcade: spielen und bauen.",
+        "fr": "Arcade néon : jouer et créer.",
+        "es": "Arcade neón: jugar y crear."
       },
       "changes": {
         "1.0.0": {
@@ -243,11 +243,11 @@
       "match": "^Linen-",
       "group": "suites",
       "short": {
-        "nl": "Rustige papierstijl: tekenen, klei-voxels, stillevens, media en kaders.",
-        "en": "Calm paper style: drawing, clay voxels, still lifes, media and framing.",
-        "de": "Ruhiger Papierstil: Zeichnen, Ton-Voxel, Stillleben, Medien und Zuschnitt.",
-        "fr": "Style papier apaisé : dessin, voxels en argile, natures mortes, médias et cadrage.",
-        "es": "Estilo papel tranquilo: dibujo, vóxeles de arcilla, bodegones, medios y encuadre."
+        "nl": "Rustige papierstijl: tekenen en boetseren.",
+        "en": "Calm paper style: draw and sculpt.",
+        "de": "Ruhiger Papierstil: zeichnen, modellieren.",
+        "fr": "Style papier : dessiner, modeler.",
+        "es": "Estilo papel: dibujar y modelar."
       },
       "changes": {
         "1.0.0": {
@@ -264,11 +264,11 @@
       "match": "^Playverse-",
       "group": "play",
       "short": {
-        "nl": "Opvolger van Playground in modules: voxelwereld, voxelstudio, speeltjes en tools.",
-        "en": "Playground's successor in modules: voxel world, voxel studio, toys and tools.",
-        "de": "Nachfolger von Playground in Modulen: Voxelwelt, Voxelstudio, Spielzeuge und Tools.",
-        "fr": "Successeur de Playground en modules : monde voxel, studio voxel, jouets et outils.",
-        "es": "Sucesor de Playground en módulos: mundo vóxel, estudio vóxel, juguetes y herramientas."
+        "nl": "Voxelwereld, studio en speeltjes.",
+        "en": "Voxel world, studio and toys.",
+        "de": "Voxelwelt, Studio und Spielzeuge.",
+        "fr": "Monde voxel, studio et jouets.",
+        "es": "Mundo vóxel, estudio y juguetes."
       },
       "changes": {
         "1.1.0": {
@@ -285,11 +285,11 @@
       "match": "^Blockbloom-",
       "group": "play",
       "short": {
-        "nl": "Pen-speeltuin: bouwbaar voxeleiland, 3D-boetseren, 12 speeltjes, 4 tools.",
-        "en": "Pen-first playground: buildable voxel island, 3D sculpting, 12 toys, 4 tools.",
-        "de": "Stift-Spielplatz: baubare Voxel-Insel, 3D-Modellieren, 12 Spielzeuge, 4 Tools.",
-        "fr": "Terrain de jeu au stylet : île voxel constructible, sculpture 3D, 12 jouets, 4 outils.",
-        "es": "Parque para lápiz: isla vóxel construible, esculpido 3D, 12 juguetes, 4 herramientas."
+        "nl": "Bouw een voxeleiland met je pen.",
+        "en": "Build a voxel island with pen.",
+        "de": "Bau eine Voxel-Insel mit Stift.",
+        "fr": "Construis une île voxel au stylet.",
+        "es": "Construye una isla vóxel con lápiz."
       },
       "changes": {
         "1.1.0": {
@@ -306,11 +306,11 @@
       "match": "^Driftbox-",
       "group": "play",
       "short": {
-        "nl": "Zes levende speeltjes voor vinger en pen: zandloper, vijver, banen, caleidoscoop, luchtharp, zwerm.",
-        "en": "Six living toys for finger and pen: sandglass, pond, orbits, kaleido, air harp, flock.",
-        "de": "Sechs lebendige Spielzeuge für Finger und Stift: Sanduhr, Teich, Orbits, Kaleido, Luftharfe, Schwarm.",
-        "fr": "Six jouets vivants au doigt et au stylet : sablier, étang, orbites, kaléido, harpe d'air, nuée.",
-        "es": "Seis juguetes vivos para dedo y lápiz: reloj de arena, estanque, órbitas, caleido, arpa de aire, bandada."
+        "nl": "Zes levende speeltjes voor vinger en pen.",
+        "en": "Six living toys, finger or pen.",
+        "de": "Sechs lebendige Spielzeuge, Finger oder Stift.",
+        "fr": "Six jouets vivants, doigt ou stylet.",
+        "es": "Seis juguetes vivos, dedo o lápiz."
       },
       "changes": {
         "1.1.0": {
@@ -327,11 +327,11 @@
       "match": "^Movements-",
       "group": "life",
       "short": {
-        "nl": "Stemmingsdagboek met een emotieschaal en reflectievragen per stemming.",
-        "en": "Mood journal with an emotion scale and reflective questions per mood.",
-        "de": "Stimmungstagebuch mit Gefühlsskala und Reflexionsfragen je Stimmung.",
-        "fr": "Journal d'humeur avec échelle d'émotions et questions par humeur.",
-        "es": "Diario de ánimo con escala de emociones y preguntas por estado."
+        "nl": "Stemmingsdagboek met reflectievragen.",
+        "en": "Mood journal with reflective questions.",
+        "de": "Stimmungstagebuch mit Reflexionsfragen.",
+        "fr": "Journal d'humeur avec questions.",
+        "es": "Diario de ánimo con preguntas."
       }
     }
   },

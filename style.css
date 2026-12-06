@@ -130,3 +130,39 @@ a, button { -webkit-tap-highlight-color:transparent; touch-action:manipulation; 
 .sect:first-child { margin-top:4px; }
 #grid > .chips { margin:0 0 4px; max-width:none; }
 .foot { text-align:center; font-size:12px; color:#6b717a; margin-top:8px; }
+
+/* ---- bento blocks ---- */
+.bento { --cols:3; display:grid; grid-template-columns:repeat(var(--cols), 1fr); grid-auto-rows:var(--row, 50px); grid-auto-flow:row; gap:10px; margin-top:8px; }
+@media (min-width:600px) { .bento { --cols:6; } }
+@media (min-width:960px) { .bento { --cols:8; } }
+@media (min-width:1400px) { .bento { --cols:10; } }
+.blk { position:relative; min-width:0; min-height:0; container-type:size; }
+.blk.filtered { display:none; }
+.blk.txt { display:flex; align-items:flex-end; }
+.blk.txt .sect { margin:0; }
+.blk.app { background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+.blk.app.pinned { border:2px solid var(--accent); }
+.blk .tlink { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:10px; text-decoration:none; text-align:center; }
+.blk .icon { width:min(58cqw, 46cqh); height:min(58cqw, 46cqh); border-radius:22%; flex:none; outline:1px solid #ffffff14; outline-offset:-1px; }
+.blk .tx { display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; max-width:100%; }
+.blk .name { font-size:clamp(11px, 9cqw, 16px); font-weight:800; color:#fff; line-height:1.15; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; white-space:normal; }
+.blk .short, .blk .news { display:none; }
+.blk .dl { position:absolute; top:8px; right:8px; z-index:1; min-width:32px; height:32px; padding:0 9px; border-radius:16px; font-size:15px; line-height:32px; text-align:center; }
+.blk .sz { display:none; }
+/* wider blocks: icon left, text right */
+@container (min-width: 260px) {
+  .blk .tlink { flex-direction:row; justify-content:flex-start; text-align:left; gap:14px; padding:14px 16px; }
+  .blk .icon { width:min(70cqh, 96px); height:min(70cqh, 96px); }
+  .blk .tx { align-items:flex-start; }
+  .blk .name { font-size:clamp(14px, 6cqw, 22px); }
+  .blk .short { display:block; font-size:13px; color:var(--muted); }
+  .blk .sz { display:inline; }
+}
+/* tall + wide blocks also show what's new */
+@container (min-width: 260px) and (min-height: 170px) { .blk .news { display:flex; flex-wrap:wrap; gap:4px; } }
+/* big square blocks: big icon on top */
+@container (max-width: 259px) and (min-height: 230px) { .blk .short { display:block; font-size:12px; color:var(--muted); } }
+@media (pointer:coarse) { .blk .dl { min-width:40px; height:40px; line-height:40px; border-radius:20px; } }
+@container (max-width: 140px) { .blk .dl { top:5px; right:5px; min-width:28px; height:28px; line-height:28px; font-size:13px; padding:0; } .blk .icon { width:min(52cqw, 44cqh); height:min(52cqw, 44cqh); } }
+@media (min-width:430px) and (max-width:599px) { .bento { --cols:4; } }
+@container (min-width: 260px) { .blk .tx { padding-right:84px; } }

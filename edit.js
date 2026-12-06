@@ -5,16 +5,22 @@
 
   const bar = document.createElement("div");
   bar.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;background:#1b1d21;border:2px solid #3ddc84;border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center;font-size:14px;box-shadow:0 6px 24px #0008";
-  bar.innerHTML = `<b style="color:#3ddc84">✎ Bewerken</b><span id="ed-n" style="color:#9aa0a8">klik op een tekst</span>
+  bar.innerHTML = `<b style="color:#3ddc84">✎ Bewerken</b><span id="ed-n" style="color:#9aa0a8">klik tekst · sleep blok · hoek = groter/kleiner</span>
     <button id="ed-save" type="button" style="background:#3ddc84;color:#0b2414;border:0;font-weight:700">Opslaan</button>
     <button id="ed-off" type="button">Uitloggen</button>`;
   document.addEventListener("DOMContentLoaded", () => document.body.appendChild(bar));
   const st = document.createElement("style");
-  st.textContent = "[data-edit]{outline:1px dashed #3ddc8466;outline-offset:2px;border-radius:4px;min-width:40px;display:inline-block}[data-edit]:focus{outline:2px solid #3ddc84;background:#0c0d0f}.short[data-edit]{display:block}.short[data-edit]:empty:before{content:'+ korte uitleg';color:#555}.kw[data-edit]:empty:before{content:'+ kernwoorden';color:#555}";
+  st.textContent = "[data-edit]{outline:1px dashed #3ddc8466;outline-offset:2px;border-radius:4px;min-width:40px;display:inline-block}[data-edit]:focus{outline:2px solid #3ddc84;background:#0c0d0f}.short[data-edit]{display:block}.short[data-edit]:empty:before{content:'+ korte uitleg';color:#555}.kw[data-edit]:empty:before{content:'+ kernwoorden';color:#555}"
+    + ".bento .blk,.chips a{touch-action:none;cursor:grab}.blk.dragging{opacity:.55;outline:2px dashed #3ddc84;z-index:3}.bento{outline:1px dashed #3ddc8433;background-image:linear-gradient(#ffffff06 1px,transparent 1px)}"
+    + ".rs{position:absolute;right:0;bottom:0;width:30px;height:30px;z-index:4;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#3ddc84 50%);border-bottom-right-radius:16px}"
+    + ".chips a.drop-on{background:#3ddc84;color:#0b2414;transform:scale(1.15)}body.is-dragging{user-select:none;-webkit-user-select:none}";
   document.head.appendChild(st);
 
   window.EDIT = {
     decorate() {
+      document.querySelectorAll(".bento .blk").forEach(b => {
+        if (!b.querySelector(".rs")) { const h = document.createElement("span"); h.className = "rs"; h.title = "resize"; b.appendChild(h); }
+      });
       // category per app (tiles on the home page) + rename categories (chips/headings)
       const groups = window.META_GROUPS || [];
       document.querySelectorAll(".tile[data-slug]").forEach(tile => {
@@ -52,7 +58,76 @@
       });
     }
   };
-  function count() { document.getElementById("ed-n").textContent = edits.size ? `${edits.size} wijziging(en)` : "klik op een tekst"; }
+  // ---- blocks: drag to reorder (snaps into the grid), drag the corner to resize, drop an app on a category chip to move it.
+  // Pointer events, so mouse, touch and pen all work.
+  document.addEventListener("dragstart", ev => ev.preventDefault());
+  let drag = null;
+  const bento = () => document.querySelector(".bento");
+  const cell = () => { const el = bento(), cs = getComputedStyle(el), cols = parseInt(cs.getPropertyValue("--cols")) || 6;
+    return { cols, cw: (el.clientWidth - 10 * (cols - 1)) / cols + 10, rh: parseFloat(cs.gridAutoRows) + 10 }; };
+  const span = el => { const m = /span min\((\d+)/.exec(el.style.gridColumn) || /span (\d+)/.exec(el.style.gridColumn);
+    const r = /span (\d+)/.exec(el.style.gridRow); return [m ? +m[1] : 1, r ? +r[1] : 2]; };
+  function saveLayout() {
+    const blks = [...document.querySelectorAll(".bento .blk")];
+    edits.set("!layout|order", JSON.stringify(blks.map(x => x.dataset.bid)));
+    const size = {}; blks.forEach(x => size[x.dataset.bid] = span(x));
+    edits.set("!layout|size", JSON.stringify(size)); count();
+  }
+  document.addEventListener("pointerdown", ev => {
+    if (ev.target.closest("[contenteditable]:focus, select")) return;
+    const rs = ev.target.closest(".rs");
+    const item = rs ? rs.parentNode : ev.target.closest(".bento .blk, .chips a[data-gedit]");
+    if (!item) return;
+    drag = { item, home: [item.parentNode, item.nextSibling], x: ev.clientX, y: ev.clientY, on: false, start: item.classList.contains("blk") ? span(item) : null,
+      kind: rs ? "resize" : item.classList.contains("blk") ? "block" : "chip" };
+    if (rs) ev.preventDefault();
+  });
+  document.addEventListener("pointermove", ev => {
+    if (!drag) return;
+    if (!drag.on) {
+      if (Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) < 8) return;
+      drag.on = true; drag.item.classList.add("dragging"); document.body.classList.add("is-dragging");
+    }
+    ev.preventDefault();
+    if (drag.kind === "resize") {
+      const c = cell(), w = Math.max(1, Math.min(c.cols, drag.start[0] + Math.round((ev.clientX - drag.x) / c.cw)));
+      const h = Math.max(1, drag.start[1] + Math.round((ev.clientY - drag.y) / c.rh));
+      drag.item.style.gridColumn = `span min(${w}, var(--cols))`; drag.item.style.gridRow = `span ${h}`;
+      return;
+    }
+    drag.item.style.pointerEvents = "none";
+    const under = document.elementFromPoint(ev.clientX, ev.clientY);
+    drag.item.style.pointerEvents = "";
+    document.querySelectorAll(".drop-on").forEach(x => x.classList.remove("drop-on"));
+    const chip = under && under.closest(".chips a[data-gedit]");
+    drag.target = null;
+    if (drag.kind === "block" && chip && drag.item.dataset.slug) { chip.classList.add("drop-on"); drag.target = chip; return; }
+    const other = under && under.closest(drag.kind === "block" ? ".bento .blk" : ".chips a[data-gedit]");
+    if (other && other !== drag.item && other.parentNode === drag.item.parentNode) {
+      const r = other.getBoundingClientRect();
+      const before = drag.kind === "chip" || r.height < 2 * r.width ? ev.clientX < r.left + r.width / 2 : ev.clientY < r.top + r.height / 2;
+      other.parentNode.insertBefore(drag.item, before ? other : other.nextSibling);
+    }
+  }, { passive: false });
+  document.addEventListener("pointerup", () => {
+    if (!drag) return;
+    const d = drag; drag = null;
+    if (!d.on) return;
+    d.item.classList.remove("dragging"); document.body.classList.remove("is-dragging");
+    document.querySelectorAll(".drop-on").forEach(x => x.classList.remove("drop-on"));
+    document.addEventListener("click", x => { x.preventDefault(); x.stopPropagation(); }, { capture: true, once: true });
+    if (d.kind === "block" && d.target) {
+      d.home[0].insertBefore(d.item, d.home[1]); // dropped on a category: keep its place in the grid
+      edits.set(d.item.dataset.slug + "|group", d.target.dataset.gedit);
+      const a = (window.LAST_APPS || []).find(x => x.slug === d.item.dataset.slug); if (a) a.group = d.target.dataset.gedit;
+      d.item.style.outline = "2px solid #3ddc84"; count();
+    } else if (d.kind === "chip") {
+      edits.set("!order|groups", JSON.stringify([...document.querySelectorAll(".chips a[data-gedit]")].map(x => x.dataset.gedit).filter(k => k !== "_other")));
+      count();
+    } else saveLayout();
+  });
+
+  function count() { document.getElementById("ed-n").textContent = edits.size ? `${edits.size} wijziging(en)` : "klik tekst · sleep blok · hoek = groter/kleiner"; }
 
   document.addEventListener("click", async e => {
     if (e.target.id === "ed-off") { localStorage.removeItem("adminOn"); fetch("/api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ logout: true }) }).finally(() => location.reload()); }

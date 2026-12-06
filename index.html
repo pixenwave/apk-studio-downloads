@@ -27,41 +27,54 @@ function draw(apps, status, isErr) {
   const grid = document.getElementById("grid");
   if (!apps) { grid.innerHTML = ""; return; }
   if (!apps.length) { msg.textContent = t("none"); grid.innerHTML = ""; return; }
-  // stable pseudo-random per app, so the cloud looks organic but doesn't jump around
   const rnd = (str, n) => { let h = 0; for (const ch of str + n) h = (h * 31 + ch.charCodeAt(0)) | 0; return (h >>> 0) % 1000 / 1000; };
-  const card = g => {
-    const l = g.files[0];
-    if (g.pinned) return `<section class="tile pinned" data-slug="${g.slug}">
-      <a class="tlink" href="/${g.slug}"><img class="icon" src="/icons/${g.slug}.svg" alt="" onerror="this.style.visibility='hidden'">
-        <span class="tx"><span class="name" data-edit="${g.slug}|name">${esc(g.name)}</span>
-</span></a>
-      <a class="dl" href="${esc(l.url)}" download title="${esc(l.name)}">↓ ${mb(l.size)}</a></section>`;
-    const age = (Date.now() - new Date(l.date)) / 86400000;
-    const size = Math.round(60 + 34 * rnd(g.slug, 1) + (age < 3 ? 12 : 0));
-    return `<div class="bubble" data-slug="${g.slug}" style="--s:${size}px;--d:${(rnd(g.slug, 2) * -6).toFixed(2)}s;--y:${(4 + rnd(g.slug, 3) * 8).toFixed(1)}px;--pt:${Math.round(6 + rnd(g.slug, 4) * 16)}px;padding:var(--pt) ${Math.round(8 + rnd(g.slug, 5) * 12)}px">
-      <a class="tlink" href="/${g.slug}" title="${esc(txt(g.short))}"><img class="icon" src="/icons/${g.slug}.svg" alt="" onerror="this.style.visibility='hidden'">
-        <span class="name" data-edit="${g.slug}|name">${esc(g.name)}</span></a>
-      <a class="dl" href="${esc(l.url)}" download title="${esc(l.name)} · ${mb(l.size)}">↓</a></div>`;
-  };
-
-
-  // pinned on top, then categories from apps.json (dynamic), uncategorised last; chips filter by category
+  // ---- categories (chips filter) ----
   const groups = (window.META_GROUPS || []);
   const used = groups.filter(gr => apps.some(g => !g.pinned && g.group === gr.key));
   const other = apps.filter(g => !g.pinned && !groups.some(gr => gr.key === g.group));
   const all = used.map(gr => ({ key: gr.key, title: txt(gr.name), apps: apps.filter(g => !g.pinned && g.group === gr.key) }));
   if (other.length) all.push({ key: "_other", title: groups.length ? t("otherGroup") : "", apps: other });
   const sel = decodeURIComponent(location.hash.slice(1));
-  const shown = all.filter(sec => !sel || sec.key === sel);
+  const shownSlugs = new Set(all.filter(sec => !sel || sec.key === sel).flatMap(sec => sec.apps.map(g => g.slug)));
   const chips = all.length > 1 ? `<nav class="chips">${[["", null], ...all.map(sec => [sec.key, sec.title])].map(([k, n]) =>
-    `<a href="#${encodeURIComponent(k)}" class="${k === sel ? "on" : ""}" ${k ? `data-gedit="${k}"` : ""}>${n === null ? tt("allApps") : esc(n)}</a>`).join("")}</nav>` : "";
-  // interleave categories so the cloud mixes them; chips filter
-  const pool = shown.flatMap(sec => sec.apps).sort((p, q) => rnd(p.slug, 7) - rnd(q.slug, 7));
-  const pinned = apps.filter(g => g.pinned);
-  grid.innerHTML = (pinned.length ? `<h2 class="sect">${tt("allInOne")}</h2>` + pinned.map(card).join("") + `<h2 class="sect">${tt("orSingle")}</h2>` : "")
-    + chips + `<div class="cloud">${pool.map(card).join("")}</div>`;
+    `<a href="#${encodeURIComponent(k)}" class="${k === sel ? "on" : ""}" ${k ? `data-gedit="${k}"` : ""} draggable="false">${n === null ? tt("allApps") : esc(n)}</a>`).join("")}</nav>` : "";
+
+  // ---- blocks (bento grid). Sizes in grid units: w = columns, h = half-rows. Layout from apps.json "layout". ----
+  const L = window.LAYOUT || {}, sizes = L.size || {};
+  const pinned = apps.filter(g => g.pinned), rest = apps.filter(g => !g.pinned);
+  const blocks = [];
+  if (pinned.length) blocks.push({ id: "t:allInOne", kind: "text", w: 99, h: 1 }, ...pinned.map(g => ({ id: g.slug, kind: "app", g, w: 4, h: 2 })),
+                                 { id: "t:orSingle", kind: "text", w: 99, h: 1 });
+  blocks.push(...rest.map(g => ({ id: g.slug, kind: "app", g, w: 1, h: 2 })));
+  const ord = L.order || window.APP_ORDER || [];
+  const pos = (b, i) => { const k = ord.indexOf(b.id); return k < 0 ? 1e4 + i : k; };
+  blocks.forEach((b, i) => { b.p = pos(b, i); const sz = sizes[b.id]; if (sz) { b.w = sz[0]; b.h = sz[1]; } });
+  blocks.sort((x, y) => x.p - y.p);
+
+  const block = b => {
+    const span = `grid-column:span min(${b.w}, var(--cols));grid-row:span ${b.h}`;
+    if (b.kind === "text") return `<div class="blk txt" data-bid="${b.id}" style="${span}"><h2 class="sect">${tt(b.id.slice(2))}</h2></div>`;
+    const g = b.g, l = g.files[0], news = txt(g.changes[l.version]);
+    const hidden = !g.pinned && !shownSlugs.has(g.slug) ? " filtered" : "";
+    return `<div class="blk app${g.pinned ? " pinned" : ""}${hidden}" data-bid="${g.slug}" data-slug="${g.slug}" style="${span}">
+      <a class="tlink" href="/${g.slug}" draggable="false"><img class="icon" src="/icons/${g.slug}.svg" alt="" draggable="false" onerror="this.style.visibility='hidden'">
+        <span class="tx"><span class="name" data-edit="${g.slug}|name">${esc(g.name)}</span>
+        ${txt(g.short) ? `<span class="short">${esc(txt(g.short))}</span>` : ""}
+        ${news ? `<span class="news">${news.split(/\s*·\s*/).map(k => `<span class="kw">${esc(k)}</span>`).join("")}</span>` : ""}</span></a>
+      <a class="dl" href="${esc(l.url)}" download draggable="false" title="${esc(l.name)} · ${mb(l.size)}">↓<span class="sz"> ${mb(l.size)}</span></a></div>`;
+  };
+  grid.innerHTML = chips + `<div class="bento">${blocks.map(block).join("")}</div>`;
+  fitBento();
   if (window.EDIT) window.EDIT.decorate();
 }
+// square-ish cells: row height follows column width (h is in half-rows)
+function fitBento() {
+  const el = document.querySelector(".bento"); if (!el) return;
+  const cols = parseInt(getComputedStyle(el).getPropertyValue("--cols")) || 6, gap = 10;
+  const cw = (el.clientWidth - gap * (cols - 1)) / cols;
+  el.style.setProperty("--row", Math.max(40, (cw - gap) / 2) + "px");
+}
+window.addEventListener("resize", fitBento);
 langSwitch(() => draw());
 window.addEventListener("hashchange", () => draw());
 draw(null, t("loading"), false);

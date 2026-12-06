@@ -56,6 +56,30 @@ module.exports = async (req, res) => {
     for (const [key, val] of body.edits) {
       const [slug, field, l] = String(key).split("|");
       if (!slug || !field) continue;
+      if (slug === "!layout") { // bento: "!layout|order" = [block ids], "!layout|size" = {id: [w, h]}
+        let v; try { v = JSON.parse(val); } catch (e) { continue; }
+        data.layout = data.layout || {};
+        if (field === "order" && Array.isArray(v)) data.layout.order = v.map(String).filter(x => /^[a-z0-9:A-Z-]+$/.test(x));
+        if (field === "size" && v && typeof v === "object") {
+          const out = {};
+          for (const [k, s] of Object.entries(v)) if (/^[a-z0-9:A-Z-]+$/.test(k) && Array.isArray(s))
+            out[k] = [Math.max(1, Math.min(99, s[0] | 0)), Math.max(1, Math.min(12, s[1] | 0))];
+          data.layout.size = out;
+        }
+        continue;
+      }
+      if (slug === "!order") { // drag & drop: "!order|apps" / "!order|groups", value = JSON array of keys
+        let arr; try { arr = JSON.parse(val); } catch (e) { continue; }
+        if (!Array.isArray(arr)) continue;
+        arr = arr.map(String).filter(x => /^[a-z0-9-]+$/.test(x));
+        if (field === "apps") data.appOrder = arr;
+        if (field === "groups" && data.groups) {
+          const g = {}; for (const k of arr) if (data.groups[k]) g[k] = data.groups[k];
+          for (const k of Object.keys(data.groups)) if (!g[k]) g[k] = data.groups[k];
+          data.groups = g;
+        }
+        continue;
+      }
       if (slug === "!ui") { // site-wide UI text: "!ui|key|lang"
         if (!/^[A-Za-z]+$/.test(field) || !/^[a-z]{2}$/.test(l || "")) continue;
         data.ui = data.ui || {}; const u = data.ui[l] = data.ui[l] || {};

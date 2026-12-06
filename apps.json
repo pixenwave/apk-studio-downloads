@@ -1,0 +1,62 @@
+{
+  "_help": "Per app: name, match (regex on the APK filename), about (short explanation per language), changes (per version, per language). Files that match no app are grouped by their filename (Name-vX.Y.Z.apk). Order = order on the page is by newest upload.",
+  "apps": {
+    "archiveroulette": {
+      "name": "Archive Roulette",
+      "match": "^ArchiveRoulette-",
+      "about": {
+        "nl": "Draai aan het rad en krijg een willekeurig bestand uit je eigen mappen te zien. Kies elke map, wissel tussen 14 stijlen, teken erop en knip stickers uit met de lasso. Bedienbaar met de volumeknoppen.",
+        "en": "Spin the wheel and get a random file from your own folders. Pick any folder, switch between 14 styles, draw on top and cut out stickers with the lasso. Works with the volume buttons.",
+        "de": "Dreh am Rad und sieh dir eine zufällige Datei aus deinen eigenen Ordnern an. Wähle jeden Ordner, wechsle zwischen 14 Stilen, zeichne darauf und schneide Sticker mit dem Lasso aus. Mit den Lautstärketasten bedienbar.",
+        "fr": "Fais tourner la roue et découvre un fichier au hasard dans tes propres dossiers. Choisis n'importe quel dossier, passe d'un des 14 styles à l'autre, dessine par-dessus et découpe des stickers au lasso. Se pilote avec les boutons de volume.",
+        "es": "Gira la ruleta y descubre un archivo al azar de tus propias carpetas. Elige cualquier carpeta, cambia entre 14 estilos, dibuja encima y recorta stickers con el lazo. Se maneja con los botones de volumen."
+      },
+      "changes": {
+        "0.4.1": {
+          "nl": "Handboek met woordwolk en zoeken (ook op synoniemen en verwante woorden), tips, sticker verwijderen door lang te drukken.",
+          "en": "Handbook with word cloud and search (including synonyms and related words), tips, delete a sticker with a long press.",
+          "de": "Handbuch mit Wortwolke und Suche (auch nach Synonymen und verwandten Wörtern), Tipps, Sticker per langem Drücken löschen.",
+          "fr": "Manuel avec nuage de mots et recherche (synonymes et mots liés compris), astuces, suppression d'un sticker par appui long.",
+          "es": "Manual con nube de palabras y búsqueda (también sinónimos y palabras relacionadas), consejos, borrar un sticker con una pulsación larga."
+        },
+        "0.3.0": {
+          "nl": "Kies elke map op je apparaat met een eigen mappenkiezer, en deel bestanden direct vanuit de app.",
+          "en": "Pick any folder on your device with a built-in folder browser, and share files straight from the app.",
+          "de": "Wähle jeden Ordner auf deinem Gerät mit einem eigenen Ordner-Browser und teile Dateien direkt aus der App.",
+          "fr": "Choisis n'importe quel dossier de ton appareil avec un navigateur de dossiers intégré, et partage des fichiers directement depuis l'app.",
+          "es": "Elige cualquier carpeta de tu dispositivo con un explorador de carpetas propio y comparte archivos directamente desde la app."
+        },
+        "0.2.0": {
+          "nl": "14 stijlen (verfemmer wisselt), tekenmodus en stickers uitknippen met de lasso.",
+          "en": "14 styles (the paint bucket cycles them), drawing mode and lasso stickers.",
+          "de": "14 Stile (der Farbeimer wechselt sie), Zeichenmodus und Lasso-Sticker.",
+          "fr": "14 styles (le pot de peinture les fait défiler), mode dessin et stickers au lasso.",
+          "es": "14 estilos (el bote de pintura los alterna), modo de dibujo y stickers con lazo."
+        },
+        "0.1.0": {
+          "nl": "Eerste Android-versie.",
+          "en": "First Android version.",
+          "de": "Erste Android-Version.",
+          "fr": "Première version Android.",
+          "es": "Primera versión para Android."
+        }
+      }
+    },
+    "hangar": {
+      "name": "Hangar",
+      "match": "^Hangar-",
+      "about": {
+        "nl": "Installeert, opent en updatet al deze apps. Handig om als eerste te installeren.",
+        "en": "Installs, opens and updates all of these apps. Handy to install first.",
+        "de": "Installiert, öffnet und aktualisiert alle diese Apps. Am besten zuerst installieren.",
+        "fr": "Installe, ouvre et met à jour toutes ces apps. Pratique à installer en premier.",
+        "es": "Instala, abre y actualiza todas estas apps. Conviene instalarla primero."
+      }
+    },
+    "fileplayer-next": { "name": "FilePlayer Next", "match": "^FilePlayer-v1\\." },
+    "fileplayer2-next": { "name": "FilePlayer 2 Next", "match": "^FilePlayer2-" },
+    "fileplayer2": { "name": "FilePlayer 2 (origineel)", "match": "^FilePlayer-v3\\." },
+    "cropstudio-next": { "name": "Crop Studio Next", "match": "^CropStudio-v2\\.([7-9]|\\d\\d)" },
+    "cropstudio": { "name": "Crop Studio (origineel)", "match": "^CropStudio-v2\\.[0-6]\\." }
+  }
+}

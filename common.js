@@ -1,0 +1,129 @@
+// Shared by index.html and app.html. Reads GitHub releases live + apps.json (texts per app).
+const REPO = "pixenwave/apk-studio-downloads";
+const LANGS = { nl: "NL", en: "EN", de: "DE", fr: "FR", es: "ES" };
+const T = {
+  nl: { tagline: "Laatste versie van elke app. Tik op de knop om de APK te downloaden.", reload: "Vernieuwen", loading: "Laden…",
+        updated: "Bijgewerkt", online: "online", justNow: "net online gezet", older: "Oudere versies", download: "Download",
+        none: "Nog geen APK's gevonden.", details: "Meer info", back: "← Alle apps", about: "Over deze app",
+        noAbout: "Uitleg volgt nog.", whatsNew: "Wat is nieuw", notFound: "Deze app bestaat niet (meer).", newBadge: "NIEUW",
+        limit: "GitHub-limiet bereikt, probeer het over een uur opnieuw", cachedFrom: "Je ziet de lijst van",
+        ago: "geleden", u: [["jaar","jaar"],["maand","maanden"],["week","weken"],["dag","dagen"],["uur","uur"],["minuut","minuten"]] },
+  en: { tagline: "Latest version of every app. Tap the button to download the APK.", reload: "Refresh", loading: "Loading…",
+        updated: "Updated", online: "online", justNow: "just put online", older: "Older versions", download: "Download",
+        none: "No APKs found yet.", details: "More info", back: "← All apps", about: "About this app",
+        noAbout: "Description coming soon.", whatsNew: "What's new", notFound: "This app doesn't exist (anymore).", newBadge: "NEW",
+        limit: "GitHub limit reached, try again in an hour", cachedFrom: "Showing the list from",
+        ago: "ago", u: [["year","years"],["month","months"],["week","weeks"],["day","days"],["hour","hours"],["minute","minutes"]] },
+  de: { tagline: "Neueste Version jeder App. Tippe auf den Button, um die APK herunterzuladen.", reload: "Aktualisieren", loading: "Lädt…",
+        updated: "Aktualisiert", online: "online", justNow: "gerade online", older: "Ältere Versionen", download: "Download",
+        none: "Noch keine APKs gefunden.", details: "Mehr Infos", back: "← Alle Apps", about: "Über diese App",
+        noAbout: "Beschreibung folgt.", whatsNew: "Neu", notFound: "Diese App gibt es nicht (mehr).", newBadge: "NEU",
+        limit: "GitHub-Limit erreicht, versuche es in einer Stunde erneut", cachedFrom: "Du siehst die Liste von vor",
+        ago: "", u: [["Jahr","Jahren"],["Monat","Monaten"],["Woche","Wochen"],["Tag","Tagen"],["Stunde","Stunden"],["Minute","Minuten"]] },
+  fr: { tagline: "Dernière version de chaque app. Touche le bouton pour télécharger l'APK.", reload: "Actualiser", loading: "Chargement…",
+        updated: "Mis à jour", online: "en ligne", justNow: "tout juste en ligne", older: "Anciennes versions", download: "Télécharger",
+        none: "Aucun APK pour l'instant.", details: "Plus d'infos", back: "← Toutes les apps", about: "À propos",
+        noAbout: "Description à venir.", whatsNew: "Nouveautés", notFound: "Cette app n'existe pas (ou plus).", newBadge: "NOUVEAU",
+        limit: "Limite GitHub atteinte, réessaie dans une heure", cachedFrom: "Liste datant d'il y a",
+        ago: "", u: [["an","ans"],["mois","mois"],["semaine","semaines"],["jour","jours"],["heure","heures"],["minute","minutes"]] },
+  es: { tagline: "Última versión de cada app. Toca el botón para descargar el APK.", reload: "Actualizar", loading: "Cargando…",
+        updated: "Actualizado", online: "online", justNow: "recién publicado", older: "Versiones anteriores", download: "Descargar",
+        none: "Aún no hay APKs.", details: "Más info", back: "← Todas las apps", about: "Sobre esta app",
+        noAbout: "Descripción próximamente.", whatsNew: "Novedades", notFound: "Esta app no existe (ya).", newBadge: "NUEVO",
+        limit: "Límite de GitHub alcanzado, inténtalo en una hora", cachedFrom: "Lista de hace",
+        ago: "", u: [["año","años"],["mes","meses"],["semana","semanas"],["día","días"],["hora","horas"],["minuto","minutos"]] }
+};
+
+let lang = localStorage.getItem("lang") ||
+  (Object.keys(LANGS).find(l => (navigator.language || "").toLowerCase().startsWith(l)) || "en");
+const t = k => T[lang][k];
+function setLang(l) { lang = l; localStorage.setItem("lang", l); document.documentElement.lang = l; }
+document.documentElement.lang = lang;
+
+function parseName(file) {
+  const m = file.match(/^(.+?)[-_ ]v?(\d+(?:\.\d+)*)\.apk$/i);
+  return m ? { app: m[1], version: m[2] } : { app: file.replace(/\.apk$/i, ""), version: "" };
+}
+function cmpVer(a, b) {
+  const x = a.split(".").map(Number), y = b.split(".").map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; }
+  return 0;
+}
+function slugify(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+function prettyApp(s) { return s.replace(/[-_]+/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2"); }
+function span(iso) {
+  const s = (Date.now() - new Date(iso).getTime()) / 1000;
+  const secs = [31536000, 2592000, 604800, 86400, 3600, 60];
+  for (let i = 0; i < secs.length; i++) {
+    const n = Math.floor(s / secs[i]);
+    if (n >= 1) return `${n} ${t("u")[i][n === 1 ? 0 : 1]}`;
+  }
+  return "";
+}
+function onlineText(iso) { const a = span(iso); return a ? `${a} ${t("online")}` : t("justNow"); }
+function mb(bytes) { return (bytes / 1048576).toFixed(1) + " MB"; }
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function txt(obj) { return obj ? (obj[lang] || obj.en || obj.nl || Object.values(obj)[0]) : ""; }
+
+// -> [{ slug, name, about, changes, files: [{name, version, url, size, date}] }] newest first
+function buildApps(releases, meta) {
+  const defs = Object.entries((meta && meta.apps) || {}).map(([slug, d]) => ({ slug, ...d, re: d.match ? new RegExp(d.match, "i") : null }));
+  const apps = new Map();
+  for (const r of releases) {
+    if (r.draft) continue;
+    for (const a of r.assets || []) {
+      if (!/\.apk$/i.test(a.name)) continue;
+      const p = parseName(a.name);
+      const def = defs.find(d => d.re && d.re.test(a.name));
+      const slug = def ? def.slug : slugify(p.app);
+      if (!apps.has(slug)) apps.set(slug, { slug, name: def ? def.name : prettyApp(p.app),
+        about: def && def.about, changes: (def && def.changes) || {}, files: [] });
+      apps.get(slug).files.push({ name: a.name, version: p.version, url: a.browser_download_url, size: a.size,
+        date: a.created_at || r.published_at });
+    }
+  }
+  const list = [...apps.values()];
+  for (const g of list) g.files.sort((p, q) => cmpVer(q.version, p.version) || new Date(q.date) - new Date(p.date));
+  return list.sort((p, q) => new Date(q.files[0].date) - new Date(p.files[0].date));
+}
+
+async function fetchReleases() {
+  const out = [];
+  for (let page = 1; page <= 10; page++) {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100&page=${page}`,
+                            { headers: { Accept: "application/vnd.github+json" } });
+    if (!res.ok) throw new Error(res.status === 403 ? t("limit") : "GitHub " + res.status);
+    const batch = await res.json();
+    out.push(...batch);
+    if (batch.length < 100) break;
+  }
+  return out;
+}
+async function fetchMeta() {
+  try { const r = await fetch("apps.json", { cache: "no-cache" }); if (r.ok) return await r.json(); } catch (e) {}
+  return {};
+}
+
+// Loads data (cache first, then live) and calls draw(apps, statusText, isError)
+async function loadData(draw) {
+  const KEY = "apk-cache-v2";
+  const cached = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (cached) draw(buildApps(cached.rel, cached.meta), t("loading"), false);
+  try {
+    const [rel, meta] = await Promise.all([fetchReleases(), fetchMeta()]);
+    localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), rel, meta }));
+    draw(buildApps(rel, meta), t("updated") + " " + new Date().toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" }), false);
+  } catch (e) {
+    const note = cached ? `${e.message}. ${t("cachedFrom")} ${span(new Date(cached.t).toISOString())} ${t("ago")}.` : e.message + ".";
+    draw(cached ? buildApps(cached.rel, cached.meta) : null, note, true);
+  }
+}
+
+function langSwitch(onChange) {
+  const el = document.getElementById("langs");
+  el.innerHTML = Object.entries(LANGS).map(([k, v]) =>
+    `<button type="button" data-l="${k}" class="${k === lang ? "on" : ""}">${v}</button>`).join("");
+  el.onclick = e => { const l = e.target.dataset.l; if (l) { setLang(l); langSwitch(onChange); onChange(); } };
+}

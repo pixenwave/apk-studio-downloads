@@ -43,7 +43,7 @@
       }
     },
     "hangar": {
-      "name": "ALL PIXENWAVE ANDROID APPS",
+      "name": "ALL PIXENWAVE ANDROID APPS (HANGAR.apk)",
       "match": "^Hangar-",
       "about": {
         "nl": "Installeert, opent en updatet al deze apps. Handig om als eerste te installeren.",

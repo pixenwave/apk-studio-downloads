@@ -38,7 +38,7 @@ function draw(apps, status, isErr) {
       <a class="dl" href="${esc(l.url)}" download title="${esc(l.name)}">↓ ${mb(l.size)}</a></section>`;
     const age = (Date.now() - new Date(l.date)) / 86400000;
     const size = Math.round(60 + 34 * rnd(g.slug, 1) + (age < 3 ? 12 : 0));
-    return `<div class="bubble" data-slug="${g.slug}" style="--s:${size}px;--d:${(rnd(g.slug, 2) * -6).toFixed(2)}s;--y:${(4 + rnd(g.slug, 3) * 8).toFixed(1)}px;padding:${Math.round(6 + rnd(g.slug, 4) * 16)}px ${Math.round(8 + rnd(g.slug, 5) * 12)}px">
+    return `<div class="bubble" data-slug="${g.slug}" style="--s:${size}px;--d:${(rnd(g.slug, 2) * -6).toFixed(2)}s;--y:${(4 + rnd(g.slug, 3) * 8).toFixed(1)}px;--pt:${Math.round(6 + rnd(g.slug, 4) * 16)}px;padding:var(--pt) ${Math.round(8 + rnd(g.slug, 5) * 12)}px">
       <a class="tlink" href="/${g.slug}" title="${esc(txt(g.short))}"><img class="icon" src="/icons/${g.slug}.svg" alt="" onerror="this.style.visibility='hidden'">
         <span class="name" data-edit="${g.slug}|name">${esc(g.name)}</span></a>
       <a class="dl" href="${esc(l.url)}" download title="${esc(l.name)} · ${mb(l.size)}">↓</a></div>`;

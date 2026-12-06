@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude Roulette · APK downloads</title>
+<meta name="theme-color" content="#111214">
+<style>
+  :root {
+    --bg: #111214; --card: #1b1d21; --line: #2a2d33; --text: #f2f2f2;
+    --muted: #9aa0a8; --accent: #3ddc84; --accent-text: #0b2414; --new: #ffcc4d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+             32px max(16px, env(safe-area-inset-left));
+  }
+  header { max-width: 1100px; margin: 0 auto 20px; }
+  h1 { font-size: 26px; margin: 8px 0 4px; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .sub button {
+    background: none; border: 1px solid var(--line); color: var(--muted);
+    border-radius: 8px; padding: 4px 10px; margin-left: 8px; font: inherit; cursor: pointer;
+  }
+  #grid {
+    max-width: 1100px; margin: 0 auto; display: grid; gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .name { font-size: 20px; font-weight: 700; }
+  .ver { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .meta { color: var(--muted); font-size: 14px; }
+  .badge {
+    display: inline-block; background: var(--new); color: #221a00; font-size: 12px;
+    font-weight: 700; padding: 1px 7px; border-radius: 6px; margin-left: 6px; vertical-align: 1px;
+  }
+  .dl {
+    display: block; text-align: center; text-decoration: none; background: var(--accent);
+    color: var(--accent-text); font-weight: 800; font-size: 18px; padding: 16px;
+    border-radius: 12px;
+  }
+  .dl:active { transform: scale(.98); }
+  details { font-size: 14px; color: var(--muted); }
+  summary { cursor: pointer; padding: 4px 0; }
+  details ul { list-style: none; margin: 6px 0 0; padding: 0; }
+  details li {
+    display: flex; justify-content: space-between; gap: 8px; padding: 6px 0;
+    border-top: 1px solid var(--line);
+  }
+  details a { color: var(--text); }
+  #msg { max-width: 1100px; margin: 0 auto 12px; color: var(--muted); }
+  #msg.err { color: #ff7a7a; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Claude Roulette</h1>
+  <div class="sub">Laatste versie van elke app. Tik op de knop om de APK te downloaden.
+    <button id="reload" type="button">Vernieuwen</button></div>
+</header>
+<div id="msg">Laden…</div>
+<main id="grid"></main>
+
+<script>
+const REPO = "pixenwave/apk-studio-downloads";
+const CACHE_KEY = "apk-releases-v1";
+const NEW_DAYS = 3;
+
+const msg = document.getElementById("msg");
+const grid = document.getElementById("grid");
+
+// "ArchiveRoulette-v0.4.1.apk" -> { app: "ArchiveRoulette", version: "0.4.1" }
+function parseName(file) {
+  const m = file.match(/^(.+?)[-_ ]v?(\d+(?:\.\d+)*)\.apk$/i);
+  return m ? { app: m[1], version: m[2] } : { app: file.replace(/\.apk$/i, ""), version: "" };
+}
+function cmpVer(a, b) {
+  const x = a.split(".").map(Number), y = b.split(".").map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const d = (x[i] || 0) - (y[i] || 0);
+    if (d) return d;
+  }
+  return 0;
+}
+function prettyApp(s) {
+  return s.replace(/[-_]+/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2");
+}
+function ago(iso) {
+  const s = (Date.now() - new Date(iso).getTime()) / 1000;
+  const units = [[31536000, "jaar", "jaar"], [2592000, "maand", "maanden"], [604800, "week", "weken"],
+                 [86400, "dag", "dagen"], [3600, "uur", "uur"], [60, "minuut", "minuten"]];
+  for (const [sec, one, many] of units) {
+    const n = Math.floor(s / sec);
+    if (n >= 1) return `${n} ${n === 1 ? one : many}`;
+  }
+  return "net";
+}
+function mb(bytes) { return (bytes / 1048576).toFixed(1) + " MB"; }
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function onlineText(iso) {
+  const a = ago(iso);
+  return a === "net" ? "net online gezet" : `${a} online`;
+}
+
+function render(releases) {
+  const apps = new Map();
+  for (const r of releases) {
+    if (r.draft) continue;
+    for (const a of r.assets || []) {
+      if (!/\.apk$/i.test(a.name)) continue;
+      const { app, version } = parseName(a.name);
+      const key = app.toLowerCase();
+      if (!apps.has(key)) apps.set(key, { app, files: [] });
+      apps.get(key).files.push({
+        name: a.name, version, url: a.browser_download_url, size: a.size,
+        date: a.created_at || r.published_at
+      });
+    }
+  }
+  const list = [...apps.values()].map(g => {
+    // newest version first; same version -> newest upload first
+    g.files.sort((p, q) => cmpVer(q.version, p.version) || new Date(q.date) - new Date(p.date));
+    g.latest = g.files[0];
+    return g;
+  }).sort((p, q) => new Date(q.latest.date) - new Date(p.latest.date));
+
+  if (!list.length) { msg.textContent = "Nog geen APK's gevonden."; grid.innerHTML = ""; return; }
+
+  grid.innerHTML = list.map(g => {
+    const l = g.latest;
+    const isNew = (Date.now() - new Date(l.date)) / 86400000 < NEW_DAYS;
+    const older = g.files.slice(1);
+    return `<section class="card">
+      <div class="top"><span class="name">${esc(prettyApp(g.app))}${isNew ? '<span class="badge">NIEUW</span>' : ""}</span>
+        <span class="ver">${l.version ? "v" + esc(l.version) : ""}</span></div>
+      <div class="meta">${onlineText(l.date)} · ${mb(l.size)}</div>
+      <a class="dl" href="${esc(l.url)}" download>Download${l.version ? " v" + esc(l.version) : ""}</a>
+      ${older.length ? `<details><summary>Oudere versies (${older.length})</summary><ul>${older.map(f =>
+        `<li><a href="${esc(f.url)}" download>${f.version ? "v" + esc(f.version) : esc(f.name)}</a>
+         <span>${onlineText(f.date)} · ${mb(f.size)}</span></li>`).join("")}</ul></details>` : ""}
+    </section>`;
+  }).join("");
+}
+
+async function fetchAll() {
+  const out = [];
+  for (let page = 1; page <= 10; page++) {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100&page=${page}`,
+                            { headers: { Accept: "application/vnd.github+json" } });
+    if (!res.ok) throw new Error(res.status === 403 ? "GitHub-limiet bereikt, probeer het over een uur opnieuw" : "GitHub gaf fout " + res.status);
+    const batch = await res.json();
+    out.push(...batch);
+    if (batch.length < 100) break;
+  }
+  return out;
+}
+
+async function load() {
+  msg.className = ""; msg.textContent = "Laden…";
+  const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+  if (cached) render(cached.data);
+  try {
+    const data = await fetchAll();
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), data }));
+    render(data);
+    msg.textContent = "Bijgewerkt " + new Date().toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit" });
+  } catch (e) {
+    msg.className = "err";
+    msg.textContent = cached ? `${e.message}. Je ziet de lijst van ${ago(new Date(cached.t).toISOString())} geleden.` : e.message + ".";
+  }
+}
+
+document.getElementById("reload").onclick = load;
+load();
+</script>
+</body>
+</html>

@@ -371,6 +371,18 @@
           "es": "toda la suite Mac · radio · beeldtaal · archivo · estadísticas"
         }
       }
+    },
+    "movements2": {
+      "name": "Movements 2",
+      "match": "^Movements2-",
+      "group": "life",
+      "short": {
+        "nl": "Stemmingsdagboek, tweede versie.",
+        "en": "Mood journal, second version.",
+        "de": "Stimmungstagebuch, zweite Version.",
+        "fr": "Journal d'humeur, deuxième version.",
+        "es": "Diario de ánimo, segunda versión."
+      }
     }
   },
   "groups": {

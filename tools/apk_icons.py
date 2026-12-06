@@ -24,6 +24,8 @@ class Ctx:
     def resolve(s, ref):
         """'@7F010006' -> ('color', '#..') | ('file', path)"""
         if not ref or not ref.startswith("@"): return ("color", ref) if ref and ref.startswith("#") else (None, None)
+        if ref.startswith("@android:"):  # framework colors
+            return ("color", {"0106000B": "#FFFFFFFF", "0106000C": "#FF000000", "0106000D": "#00000000"}.get(ref[9:].upper(), "#FF000000"))
         rid = int(ref[1:], 16)
         try: cfgs = s.arsc.get_resolved_res_configs(rid)
         except Exception: return (None, None)

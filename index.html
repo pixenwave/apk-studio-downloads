@@ -15,6 +15,7 @@
 <main id="grid"></main>
 <div id="msg" class="foot"></div>
 <script src="/common.js"></script>
+<script>if (window.GENERAL) document.body.classList.add("general");</script>
 <script>if (localStorage.getItem("adminOn")) document.write('<script src="/edit.js"><\/script>');</script>
 <script>
 let last = null;
@@ -23,7 +24,8 @@ function draw(apps, status, isErr) {
   ({ apps, status, isErr } = last);
   const msg = document.getElementById("msg");
   msg.className = isErr ? "err" : ""; msg.textContent = status;
-  applySiteTitle(); document.title = t("siteTitle");
+  if (window.GENERAL) { document.querySelectorAll("h1.site").forEach(h => h.innerHTML = `<span class="logo">◆</span> ${tt("genTitle")}<small>${tt("genTag")}</small>`); document.title = t("genTitle"); }
+  else { applySiteTitle(); document.title = t("siteTitle"); }
   const grid = document.getElementById("grid");
   if (!apps) { grid.innerHTML = ""; return; }
   if (!apps.length) { msg.textContent = t("none"); grid.innerHTML = ""; return; }
@@ -35,13 +37,23 @@ function draw(apps, status, isErr) {
   const all = used.map(gr => ({ key: gr.key, title: txt(gr.name), apps: apps.filter(g => !g.pinned && g.group === gr.key) }));
   if (other.length) all.push({ key: "_other", title: groups.length ? t("otherGroup") : "", apps: other });
   const sel = decodeURIComponent(location.hash.slice(1));
-  const shownSlugs = new Set(all.filter(sec => !sel || sec.key === sel).flatMap(sec => sec.apps.map(g => g.slug)));
-  const chips = all.length > 1 ? `<nav class="chips">${[["", null], ...all.map(sec => [sec.key, sec.title])].map(([k, n]) =>
+  const shownSlugs = window.GENERAL
+    ? new Set(apps.filter(g => !sel || !window.PLATFORMS.includes(sel) || g.platform === sel).map(g => g.slug))
+    : new Set(all.filter(sec => !sel || sec.key === sel).flatMap(sec => sec.apps.map(g => g.slug)));
+  const PF = window.PLATFORMS, selPf = window.GENERAL && PF.includes(sel) ? sel : "";
+  const pfCount = k => apps.filter(g => g.platform === k).length;
+  const chips = window.GENERAL ? `<nav class="chips pf">${[["", tt("allApps"), apps.length], ...PF.map(k => [k, tt("pf" + k), pfCount(k)])].filter(x => x[2]).map(([k, n, cnt]) =>
+    `<a href="#${k}" class="${k === selPf ? "on" : ""}" draggable="false">${n}<i>${cnt}</i></a>`).join("")}</nav>` : all.length > 1 ? `<nav class="chips">${[["", null], ...all.map(sec => [sec.key, sec.title])].map(([k, n]) =>
     `<a href="#${encodeURIComponent(k)}" class="${k === sel ? "on" : ""}" ${k ? `data-gedit="${k}"` : ""} draggable="false">${n === null ? tt("allApps") : esc(n)}</a>`).join("")}</nav>` : "";
 
+  const vers = apps.reduce((n, g) => n + g.files.length, 0);
+  const latest = apps.reduce((m, g) => g.files[0].date > m ? g.files[0].date : m, "");
+  const stats = window.GENERAL ? `<div class="stats">${PF.map(k => [pfCount(k), k.toUpperCase().replace("HTML", "WEB")]).filter(x => x[0]).map(([n, k]) =>
+    `<div><b>${n}</b><span>${k}</span></div>`).join("")}<div><b>${vers}</b><span>builds</span></div>${latest ? `<div><b>${esc(span(latest) || "0m")}</b><span>${esc(t("lastUpdate"))}</span></div>` : ""}</div>` : "";
   // ---- blocks (bento grid). Sizes in grid units: w = columns, h = half-rows. Layout from apps.json "layout". ----
   const L = window.LAYOUT || {}, sizes = L.size || {};
-  const pinned = apps.filter(g => g.pinned), rest = apps.filter(g => !g.pinned);
+  const isPin = g => g.pinned && !window.GENERAL;
+  const pinned = apps.filter(isPin), rest = apps.filter(g => !isPin(g)).sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base", numeric: true }));
   const blocks = [];
   if (pinned.length) blocks.push({ id: "t:allInOne", kind: "text", w: 99, h: 1 }, ...pinned.map(g => ({ id: g.slug, kind: "app", g, w: 4, h: 2 })),
                                  { id: "t:orSingle", kind: "text", w: 99, h: 1 });
@@ -53,17 +65,20 @@ function draw(apps, status, isErr) {
 
   const block = b => {
     const span = `grid-column:span min(${b.w}, var(--cols));grid-row:span ${b.h}`;
-    if (b.kind === "text") return `<div class="blk txt" data-bid="${b.id}" style="${span}"><h2 class="sect">${tt(b.id.slice(2))}</h2></div>`;
+    const pfOff = window.GENERAL && sel && sel !== "apk" ? " filtered" : "";
+    if (b.kind === "text") return `<div class="blk txt${pfOff}" data-bid="${b.id}" style="${span}"><h2 class="sect">${tt(b.id.slice(2))}</h2></div>`;
     const g = b.g, l = g.files[0], news = txt(g.changes[l.version]);
-    const hidden = !g.pinned && !shownSlugs.has(g.slug) ? " filtered" : "";
-    return `<div class="blk app${g.pinned ? " pinned" : ""}${hidden}" data-bid="${g.slug}" data-slug="${g.slug}" style="${span}">
-      <a class="tlink" href="/${g.slug}" draggable="false"><img class="icon" src="/icons/${g.slug}.svg" alt="" draggable="false" onerror="this.style.visibility='hidden'">
+    const hidden = (isPin(g) ? pfOff : !shownSlugs.has(g.slug) ? " filtered" : "");
+    return `<div class="blk app${isPin(g) ? " pinned" : ""}${hidden}" data-bid="${g.slug}" data-slug="${g.slug}" style="${span}">
+      <a class="tlink" href="/${g.slug}" draggable="false"><img class="icon" src="/icons/${g.base || g.slug}.svg" alt="" draggable="false" onerror="this.style.visibility='hidden'">
         <span class="tx"><span class="name" data-edit="${g.slug}|name">${esc(g.name)}</span>
         ${txt(g.short) ? `<span class="short">${esc(txt(g.short))}</span>` : ""}
         ${news ? `<span class="news">${news.split(/\s*·\s*/).map(k => `<span class="kw">${esc(k)}</span>`).join("")}</span>` : ""}</span></a>
-      <a class="dl" href="${esc(l.url)}" download draggable="false" title="${esc(l.name)} · ${mb(l.size)}">↓<span class="sz"> ${mb(l.size)}</span></a></div>`;
+      ${window.GENERAL ? `<span class="pfb pf-${g.platform}">${g.platform === "apk" ? "APK" : g.platform === "html" ? "WEB" : "MAC"}</span>` : ""}
+      ${l.web ? `<a class="dl" href="${esc(l.url)}" target="_blank" rel="noopener" draggable="false">↗<span class="sz"> ${esc(t("open"))}</span></a>`
+              : `<a class="dl" href="${esc(l.url)}" download draggable="false" title="${esc(l.name)} · ${mb(l.size)}">↓<span class="sz"> ${mb(l.size)}</span></a>`}</div>`;
   };
-  grid.innerHTML = chips + `<div class="bento">${blocks.map(block).join("")}</div>`;
+  grid.innerHTML = stats + chips + `<div class="bento">${blocks.map(block).join("")}</div>`;
   fitBento();
   if (window.EDIT) window.EDIT.decorate();
 }

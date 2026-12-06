@@ -2,31 +2,31 @@
 const REPO = "pixenwave/apk-studio-downloads";
 const LANGS = { nl: "NL", en: "EN", de: "DE", fr: "FR", es: "ES" };
 const T = {
-  nl: { siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Laatste update", allInOne: "Update automatisch alle apps met hangar.apk", orSingle: "Of download losse apps", allApps: "Alles", otherGroup: "Overig", olderShort: "ouder", tagline: "Nieuwste versie van elke app.", reload: "Vernieuwen", loading: "Laden…",
+  nl: { genTitle: "Pixenwave", genTag: "Kleine, eigenzinnige apps voor maken en spelen.", pfapk: "Android (APK)", pfhtml: "Web (HTML)", pfmac: "Mac", open: "Openen", siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Laatste update", allInOne: "Update automatisch alle apps met hangar.apk", orSingle: "Of download losse apps", allApps: "Alles", otherGroup: "Overig", olderShort: "ouder", tagline: "Nieuwste versie van elke app.", reload: "Vernieuwen", loading: "Laden…",
         updated: "Bijgewerkt", online: "online", justNow: "net online gezet", older: "Oudere versies", download: "Download",
         none: "Nog geen APK's gevonden.", details: "Meer info", back: "← Alle apps", about: "Over deze app",
         noAbout: "Uitleg volgt nog.", whatsNew: "Wat is nieuw", notFound: "Deze app bestaat niet (meer).", newBadge: "NIEUW",
         limit: "GitHub-limiet bereikt, probeer het over een uur opnieuw", cachedFrom: "Je ziet de lijst van",
         ago: "geleden", u: [["jaar","jaar"],["maand","maanden"],["week","weken"],["dag","dagen"],["uur","uur"],["minuut","minuten"]] },
-  en: { siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Last update", allInOne: "Automatically update all apps with hangar.apk", orSingle: "Or download single apps", allApps: "All", otherGroup: "Other", olderShort: "older", tagline: "Newest version of every app.", reload: "Refresh", loading: "Loading…",
+  en: { genTitle: "Pixenwave", genTag: "Small, opinionated apps for making and playing.", pfapk: "Android (APK)", pfhtml: "Web (HTML)", pfmac: "Mac", open: "Open", siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Last update", allInOne: "Automatically update all apps with hangar.apk", orSingle: "Or download single apps", allApps: "All", otherGroup: "Other", olderShort: "older", tagline: "Newest version of every app.", reload: "Refresh", loading: "Loading…",
         updated: "Updated", online: "online", justNow: "just put online", older: "Older versions", download: "Download",
         none: "No APKs found yet.", details: "More info", back: "← All apps", about: "About this app",
         noAbout: "Description coming soon.", whatsNew: "What's new", notFound: "This app doesn't exist (anymore).", newBadge: "NEW",
         limit: "GitHub limit reached, try again in an hour", cachedFrom: "Showing the list from",
         ago: "ago", u: [["year","years"],["month","months"],["week","weeks"],["day","days"],["hour","hours"],["minute","minutes"]] },
-  de: { siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Letztes Update", allInOne: "Alle Apps automatisch aktualisieren mit hangar.apk", orSingle: "Oder einzelne Apps laden", allApps: "Alle", otherGroup: "Sonstiges", olderShort: "ältere", tagline: "Neueste Version jeder App.", reload: "Aktualisieren", loading: "Lädt…",
+  de: { genTitle: "Pixenwave", genTag: "Kleine, eigenwillige Apps zum Machen und Spielen.", pfapk: "Android (APK)", pfhtml: "Web (HTML)", pfmac: "Mac", open: "Öffnen", siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Letztes Update", allInOne: "Alle Apps automatisch aktualisieren mit hangar.apk", orSingle: "Oder einzelne Apps laden", allApps: "Alle", otherGroup: "Sonstiges", olderShort: "ältere", tagline: "Neueste Version jeder App.", reload: "Aktualisieren", loading: "Lädt…",
         updated: "Aktualisiert", online: "online", justNow: "gerade online", older: "Ältere Versionen", download: "Download",
         none: "Noch keine APKs gefunden.", details: "Mehr Infos", back: "← Alle Apps", about: "Über diese App",
         noAbout: "Beschreibung folgt.", whatsNew: "Neu", notFound: "Diese App gibt es nicht (mehr).", newBadge: "NEU",
         limit: "GitHub-Limit erreicht, versuche es in einer Stunde erneut", cachedFrom: "Du siehst die Liste von vor",
         ago: "", u: [["Jahr","Jahren"],["Monat","Monaten"],["Woche","Wochen"],["Tag","Tagen"],["Stunde","Stunden"],["Minute","Minuten"]] },
-  fr: { siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Dernière mise à jour", allInOne: "Mettre à jour toutes les apps automatiquement avec hangar.apk", orSingle: "Ou télécharger une app", allApps: "Tout", otherGroup: "Autres", olderShort: "anciennes", tagline: "Dernière version de chaque app.", reload: "Actualiser", loading: "Chargement…",
+  fr: { genTitle: "Pixenwave", genTag: "Petites apps singulières pour créer et jouer.", pfapk: "Android (APK)", pfhtml: "Web (HTML)", pfmac: "Mac", open: "Ouvrir", siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Dernière mise à jour", allInOne: "Mettre à jour toutes les apps automatiquement avec hangar.apk", orSingle: "Ou télécharger une app", allApps: "Tout", otherGroup: "Autres", olderShort: "anciennes", tagline: "Dernière version de chaque app.", reload: "Actualiser", loading: "Chargement…",
         updated: "Mis à jour", online: "en ligne", justNow: "tout juste en ligne", older: "Anciennes versions", download: "Télécharger",
         none: "Aucun APK pour l'instant.", details: "Plus d'infos", back: "← Toutes les apps", about: "À propos",
         noAbout: "Description à venir.", whatsNew: "Nouveautés", notFound: "Cette app n'existe pas (ou plus).", newBadge: "NOUVEAU",
         limit: "Limite GitHub atteinte, réessaie dans une heure", cachedFrom: "Liste datant d'il y a",
         ago: "", u: [["an","ans"],["mois","mois"],["semaine","semaines"],["jour","jours"],["heure","heures"],["minute","minutes"]] },
-  es: { siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Última actualización", allInOne: "Actualiza todas las apps automáticamente con hangar.apk", orSingle: "O descargar apps sueltas", allApps: "Todo", otherGroup: "Otras", olderShort: "anteriores", tagline: "Última versión de cada app.", reload: "Actualizar", loading: "Cargando…",
+  es: { genTitle: "Pixenwave", genTag: "Apps pequeñas y con carácter para crear y jugar.", pfapk: "Android (APK)", pfhtml: "Web (HTML)", pfmac: "Mac", open: "Abrir", siteTitle: "Claude Roulette - android apps by Studio Pixenwave", lastUpdate: "Última actualización", allInOne: "Actualiza todas las apps automáticamente con hangar.apk", orSingle: "O descargar apps sueltas", allApps: "Todo", otherGroup: "Otras", olderShort: "anteriores", tagline: "Última versión de cada app.", reload: "Actualizar", loading: "Cargando…",
         updated: "Actualizado", online: "online", justNow: "recién publicado", older: "Versiones anteriores", download: "Descargar",
         none: "Aún no hay APKs.", details: "Más info", back: "← Todas las apps", about: "Sobre esta app",
         noAbout: "Descripción próximamente.", whatsNew: "Novedades", notFound: "Esta app no existe (ya).", newBadge: "NUEVO",
@@ -46,9 +46,12 @@ function applySiteTitle() {
 function setLang(l) { lang = l; localStorage.setItem("lang", l); document.documentElement.lang = l; }
 document.documentElement.lang = lang;
 
+// "ArchiveRoulette-v0.4.1.apk" / "ArchiveRoulette-mac-v0.74.zip" -> { app, version, platform }
 function parseName(file) {
-  const m = file.match(/^(.+?)[-_ ]v?(\d+(?:\.\d+)*)\.apk$/i);
-  return m ? { app: m[1], version: m[2] } : { app: file.replace(/\.apk$/i, ""), version: "" };
+  const m = file.match(/^(.+?)(?:[-_ ](mac|macos|osx))?[-_ ]v?(\d+(?:\.\d+)*)\.(apk|zip|dmg)$/i);
+  const ext = (file.match(/\.(\w+)$/) || [])[1] || "";
+  const platform = /^apk$/i.test(ext) ? "apk" : (m && m[2]) || /^dmg$/i.test(ext) ? "mac" : "";
+  return m ? { app: m[1], version: m[3], platform } : { app: file.replace(/\.\w+$/, ""), version: "", platform };
 }
 function cmpVer(a, b) {
   const x = a.split(".").map(Number), y = b.split(".").map(Number);
@@ -74,6 +77,9 @@ function esc(s) {
 function txt(obj) { return obj ? (obj[lang] || obj.en || obj.nl || Object.values(obj)[0]) : ""; }
 
 // -> [{ slug, name, about, changes, files: [{name, version, url, size, date}] }] newest first
+// Which kinds of apps this site shows. clauderoulette.* = Android only; the general Pixenwave site = all.
+window.PLATFORMS = /clauderoulette/i.test(location.hostname) ? ["apk"] : ["apk", "html", "mac"];
+window.GENERAL = window.PLATFORMS.length > 1;
 function buildApps(releases, meta) {
   window.UI_OVERRIDE = (meta && meta.ui) || {};
   window.APP_ORDER = (meta && meta.appOrder) || [];
@@ -84,17 +90,25 @@ function buildApps(releases, meta) {
   for (const r of releases) {
     if (r.draft) continue;
     for (const a of r.assets || []) {
-      if (!/\.apk$/i.test(a.name)) continue;
       const p = parseName(a.name);
-      const def = defs.find(d => d.re && d.re.test(a.name));
+      if (!p.platform || !(window.PLATFORMS || ["apk"]).includes(p.platform)) continue;
+      const def = defs.find(d => d.re && d.re.test(p.platform === "apk" ? a.name : a.name.replace(/[-_ ](mac|macos|osx)(?=[-_ ]v?\d)/i, "")));
       if (def && def.hidden) continue;
-      const slug = def ? def.slug : slugify(p.app);
-      if (!apps.has(slug)) apps.set(slug, { slug, name: def ? def.name : prettyApp(p.app),
+      const base = def ? def.slug : slugify(p.app), slug = p.platform === "apk" ? base : base + "-" + p.platform;
+      if (!apps.has(slug)) apps.set(slug, { slug, base, platform: p.platform, name: def ? def.name : prettyApp(p.app),
         about: def && def.about, short: def && def.short, group: def && def.group, pinned: !!(def && def.pinned), label: def && def.label, changes: (def && def.changes) || {}, files: [] });
       apps.get(slug).files.push({ name: a.name, version: p.version, url: a.browser_download_url, size: a.size,
         date: a.created_at || r.published_at });
     }
   }
+  // HTML apps: apps.json "web": { slug: { name, url, short, ... } } -> open in the browser, no download
+  if ((window.PLATFORMS || ["apk"]).includes("html"))
+    for (const [slug, w] of Object.entries((meta && meta.web) || {})) {
+      if (w.hidden || !w.url) continue;
+      const s = slug + "-html";
+      apps.set(s, { slug: s, base: w.icon || slug, platform: "html", name: w.name || prettyApp(slug), about: w.about, short: w.short,
+        group: w.group, pinned: false, changes: w.changes || {}, files: [{ name: w.url, version: w.version || "", url: w.url, size: 0, date: w.date || "2026-01-01", web: true }] });
+    }
   const list = [...apps.values()];
   for (const g of list) g.files.sort((p, q) => cmpVer(q.version, p.version) || new Date(q.date) - new Date(p.date));
   // same version uploaded twice (several releases) -> show it once, newest upload wins

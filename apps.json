@@ -810,9 +810,7 @@
     "pixenwave/xaivs-baobapp-android"
   ],
   "hide": {
-    "cr": [
-      "movements"
-    ]
+    "cr": []
   },
   "removed": [
     "t:allInOne"

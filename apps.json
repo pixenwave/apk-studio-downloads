@@ -694,8 +694,6 @@
     "order": [
       "hangar",
       "archiveroulette-mac",
-      "anvil",
-      "appickett",
       "apprianpickett",
       "t:orSingle",
       "blockbloom",
@@ -708,11 +706,13 @@
       "fileplayer2-next",
       "fileplayer-next",
       "linen",
+      "appickett",
       "movements",
       "movements2",
       "neoncade",
       "playground",
       "playverse",
+      "anvil",
       "baobapp"
     ],
     "size": {
@@ -722,14 +722,6 @@
       ],
       "archiveroulette-mac": [
         3,
-        2
-      ],
-      "anvil": [
-        1,
-        2
-      ],
-      "appickett": [
-        1,
         2
       ],
       "apprianpickett": [
@@ -780,6 +772,10 @@
         1,
         2
       ],
+      "appickett": [
+        1,
+        2
+      ],
       "movements": [
         1,
         2
@@ -797,6 +793,10 @@
         2
       ],
       "playverse": [
+        1,
+        2
+      ],
+      "anvil": [
         1,
         2
       ],

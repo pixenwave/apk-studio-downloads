@@ -68,6 +68,11 @@ module.exports = async (req, res) => {
         }
         continue;
       }
+      if (slug === "!removed") { // fully deleted blocks (all sites): JSON array of block ids
+        let arr; try { arr = JSON.parse(val); } catch (e) { continue; }
+        if (Array.isArray(arr)) data.removed = [...new Set(arr.map(String).filter(x => /^[a-z0-9:A-Z-]+$/.test(x)))];
+        continue;
+      }
       if (slug === "!hide") { // removed blocks per site: "!hide|cr" / "!hide|gen" = JSON array of block ids
         let arr; try { arr = JSON.parse(val); } catch (e) { continue; }
         if (!Array.isArray(arr) || !["cr", "gen"].includes(field)) continue;

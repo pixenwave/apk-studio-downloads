@@ -27,7 +27,8 @@ function draw(apps, status, isErr) {
   if (window.GENERAL) { document.querySelectorAll("h1.site").forEach(h => h.innerHTML = `<span class="logo">◆</span> ${tt("genTitle")}<small>${tt("genTag")}</small>`); document.title = t("genTitle"); }
   else { applySiteTitle(); document.title = t("siteTitle"); }
   const SITE = window.GENERAL ? "gen" : "cr", HIDE = new Set(((window.HIDE || {})[SITE]) || []);
-  if (apps && !window.EDIT) apps = apps.filter(g => !HIDE.has(g.slug));
+  const GONE = new Set(window.REMOVED || []); // fully deleted blocks: gone on every site, also in edit mode
+  if (apps) apps = apps.filter(g => !GONE.has(g.slug) && (window.EDIT || !HIDE.has(g.slug)));
   const grid = document.getElementById("grid");
   if (!apps) { grid.innerHTML = ""; return; }
   if (!apps.length) { msg.textContent = t("none"); grid.innerHTML = ""; return; }
@@ -64,7 +65,7 @@ function draw(apps, status, isErr) {
   const pos = (b, i) => { if (b.kind === "app" && !isPin(b.g)) return 1e4 + i; const k = ord.indexOf(b.id); return k < 0 ? 1e4 + i : k; }; // apps always A–Z
   blocks.forEach((b, i) => { b.p = pos(b, i); const sz = sizes[b.id]; if (sz) { b.w = sz[0]; b.h = sz[1]; } });
   blocks.sort((x, y) => x.p - y.p);
-  if (!window.EDIT) for (let i = blocks.length - 1; i >= 0; i--) if (HIDE.has(blocks[i].id)) blocks.splice(i, 1);
+  for (let i = blocks.length - 1; i >= 0; i--) if (GONE.has(blocks[i].id) || (!window.EDIT && HIDE.has(blocks[i].id))) blocks.splice(i, 1);
 
   const block = b => {
     const span = `grid-column:span min(${b.w}, var(--cols));grid-row:span ${b.h}`;

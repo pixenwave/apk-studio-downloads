@@ -14,7 +14,7 @@
   st.textContent = "[data-edit]{outline:1px dashed #3ddc8466;outline-offset:2px;border-radius:4px;min-width:40px;display:inline-block}[data-edit]:focus{outline:2px solid #3ddc84;background:#0c0d0f}.short[data-edit]{display:block}.short[data-edit]:empty:before{content:'+ korte uitleg';color:#555}.kw[data-edit]:empty:before{content:'+ kernwoorden';color:#555}"
     + ".bento .blk,.chips a{touch-action:none;cursor:grab}.blk.dragging{opacity:.55;outline:2px dashed #3ddc84;z-index:3}.bento{outline:1px dashed #3ddc8433;background-image:linear-gradient(#ffffff06 1px,transparent 1px)}"
     + ".rs{position:absolute;right:0;bottom:0;width:30px;height:30px;z-index:4;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,#3ddc84 50%);border-bottom-right-radius:16px}"
-    + ".del{position:absolute;right:6px;bottom:6px;z-index:5;width:26px;height:26px;padding:0;border-radius:50%;border:0;background:#e5484d;color:#fff;font:700 15px/26px system-ui;cursor:pointer}.blk.gone{opacity:.35;filter:grayscale(1)}.blk.gone .del{background:#3ddc84;color:#0b2414}"
+    + ".del{position:absolute;right:6px;bottom:6px;z-index:5;width:26px;height:26px;padding:0;border-radius:50%;border:0;background:#e5484d;color:#fff;font:700 15px/26px system-ui;cursor:pointer}.kill{position:absolute;right:38px;bottom:6px;z-index:5;width:26px;height:26px;padding:0;border-radius:50%;border:0;background:#2a2d33;font:13px/26px system-ui;cursor:pointer}.kill:hover{background:#e5484d}.blk.gone{opacity:.35;filter:grayscale(1)}.blk.gone .del{background:#3ddc84;color:#0b2414}"
     + ".chips a.drop-on{background:#3ddc84;color:#0b2414;transform:scale(1.15)}body.is-dragging{user-select:none;-webkit-user-select:none}";
   document.head.appendChild(st);
 
@@ -24,7 +24,8 @@
         if (!b.querySelector(".rs")) { const h = document.createElement("span"); h.className = "rs"; h.title = "resize"; b.appendChild(h); }
         if (!b.querySelector(".del")) { const d = document.createElement("button"); d.type = "button"; d.className = "del"; b.appendChild(d); }
         b.querySelector(".del").textContent = b.classList.contains("gone") ? "↺" : "×";
-        b.querySelector(".del").title = b.classList.contains("gone") ? "terugzetten" : "verwijderen";
+        b.querySelector(".del").title = b.classList.contains("gone") ? "weer tonen" : "verbergen (terug te zetten)";
+        if (!b.querySelector(".kill")) { const k = document.createElement("button"); k.type = "button"; k.className = "kill"; k.textContent = "🗑"; k.title = "definitief verwijderen"; b.appendChild(k); }
       });
       // category per app (tiles on the home page) + rename categories (chips/headings)
       const groups = window.META_GROUPS || [];
@@ -79,7 +80,7 @@
     edits.set("!layout|size", JSON.stringify(size)); count();
   }
   document.addEventListener("pointerdown", ev => {
-    if (ev.target.closest("[contenteditable]:focus, select, .del")) return;
+    if (ev.target.closest("[contenteditable]:focus, select, .del, .kill")) return;
     const rs = ev.target.closest(".rs");
     const item = rs ? rs.parentNode : ev.target.closest(".bento .blk, .chips a[data-gedit]");
     if (!item) return;
@@ -153,6 +154,14 @@
   window.addEventListener("beforeunload", ev => { if (edits.size || busy) { ev.preventDefault(); ev.returnValue = ""; } });
 
   document.addEventListener("click", async e => {
+    const kill = e.target.closest(".blk .kill");
+    if (kill) {
+      e.preventDefault(); e.stopPropagation();
+      const b = kill.parentNode, label = (b.querySelector(".name, .sect") || {}).textContent || b.dataset.bid;
+      if (!confirm(`"${label.trim()}" definitief verwijderen van alle sites?`)) return;
+      window.REMOVED = [...new Set([...(window.REMOVED || []), b.dataset.bid])];
+      b.remove(); edits.set("!removed|all", JSON.stringify(window.REMOVED)); count(); return;
+    }
     const del = e.target.closest(".blk .del");
     if (del) {
       e.preventDefault(); e.stopPropagation();

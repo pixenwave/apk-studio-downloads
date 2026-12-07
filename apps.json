@@ -424,38 +424,38 @@
       "wide": true
     },
     "archiefcollage": {
-      "name": "Archief Collage",
-      "match": "^ArchiefCollage-",
+      "name": "Archive Collage",
+      "match": "^(ArchiefCollage|ArchiveCollage)-",
       "short": {
-        "nl": "Een donkere mozaïekwand van je archief in willekeurige volgorde. Druk S om opnieuw te schudden.",
-        "en": "A dark mosaic wall of your archive in random order. Press S to shuffle again and be surprised."
+        "nl": "Een donkere mozaïekwand van je archief in willekeurige volgorde. Druk S om opnieuw te schudden. (Heette eerder Archief Collage.)",
+        "en": "A dark mosaic wall of your archive in random order. Press S to shuffle again and be surprised. (Formerly Archief Collage.)"
       },
       "group": "media"
     },
     "archiefmappen": {
-      "name": "Archief Mappen",
-      "match": "^ArchiefMappen-",
+      "name": "Archive Folders",
+      "match": "^(ArchiefMappen|ArchiveFolders)-",
       "short": {
-        "nl": "Blader door je archief zoals het op schijf staat: mappenboom met aantallen, een raster en een inspector met groot beeld.",
-        "en": "Browse your archive as it sits on disk: folder tree with counts, a grid and an inspector with a large preview and details."
+        "nl": "Blader door je archief zoals het op schijf staat: mappenboom met aantallen, een raster en een inspector met groot beeld. (Heette eerder Archief Mappen.)",
+        "en": "Browse your archive as it sits on disk: folder tree with counts, a grid and an inspector with a large preview and details. (Formerly Archief Mappen.)"
       },
       "group": "media"
     },
     "archiefraster": {
-      "name": "Archief Raster",
-      "match": "^ArchiefRaster-",
+      "name": "Archive Grid",
+      "match": "^(ArchiefRaster|ArchiveGrid)-",
       "short": {
-        "nl": "Je hele beeldarchief in één groot, snel raster: zoek op naam of map, sorteer, kies de grootte en open een beeld groot of in Quick Look.",
-        "en": "Your whole image archive in one big, fast grid: search by name or folder, sort, pick a size, open an image large or in Quick Look."
+        "nl": "Je hele beeldarchief in één groot, snel raster: zoek op naam of map, sorteer, kies de grootte en open een beeld groot of in Quick Look. (Heette eerder Archief Raster.)",
+        "en": "Your whole image archive in one big, fast grid: search by name or folder, sort, pick a size, open an image large or in Quick Look. (Formerly Archief Raster.)"
       },
       "group": "media"
     },
     "archieftijdlijn": {
-      "name": "Archief Tijdlijn",
-      "match": "^ArchiefTijdlijn-",
+      "name": "Archive Timeline",
+      "match": "^(ArchiefTijdlijn|ArchiveTimeline)-",
       "short": {
-        "nl": "Je archief als tijdlijn: een sectie per jaar met een vaste jaarkop en een jaarliniaal om meteen naar een jaar te springen.",
-        "en": "Your archive as a timeline: a section per year with a sticky year header and a year ruler to jump straight to any year."
+        "nl": "Je archief als tijdlijn: een sectie per jaar met een vaste jaarkop en een jaarliniaal om meteen naar een jaar te springen. (Heette eerder Archief Tijdlijn.)",
+        "en": "Your archive as a timeline: a section per year with a sticky year header and a year ruler to jump straight to any year. (Formerly Archief Tijdlijn.)"
       },
       "group": "media"
     },
@@ -469,11 +469,11 @@
       "group": "media"
     },
     "beeldtaal": {
-      "name": "Beeldtaal",
-      "match": "^Beeldtaal-",
+      "name": "Visual Language",
+      "match": "^(Beeldtaal|VisualLanguage)-",
       "short": {
-        "nl": "Leg kunststijlen uit de kunstgeschiedenis als filters over je beeld, stapel ze en exporteer op volle resolutie.",
-        "en": "Lay styles from art history over your image as filters, stack them and export at full resolution."
+        "nl": "Leg kunststijlen uit de kunstgeschiedenis als filters over je beeld, stapel ze en exporteer op volle resolutie. (Heette eerder Beeldtaal.)",
+        "en": "Lay styles from art history over your image as filters, stack them and export at full resolution. (Formerly Beeldtaal.)"
       },
       "group": "image"
     },
@@ -514,11 +514,11 @@
       "group": "image"
     },
     "glitchkanaal": {
-      "name": "Glitch Kanaal",
-      "match": "^GlitchKanaal-",
+      "name": "Glitch Channel",
+      "match": "^(GlitchKanaal|GlitchChannel)-",
       "short": {
-        "nl": "Spelen met kleurkanalen: RGB Shift, Kanaalwissel, Inversiebanden, Bitwise en Valse kleur. Het rad kiest het beeld.",
-        "en": "Playing with colour channels: RGB Shift, Channel Swap, Inversion Bands, Bitwise and False Colour. The wheel picks the image."
+        "nl": "Spelen met kleurkanalen: RGB Shift, Kanaalwissel, Inversiebanden, Bitwise en Valse kleur. Het rad kiest het beeld. (Heette eerder Glitch Kanaal.)",
+        "en": "Playing with colour channels: RGB Shift, Channel Swap, Inversion Bands, Bitwise and False Colour. The wheel picks the image. (Formerly Glitch Kanaal.)"
       },
       "group": "image"
     },
@@ -550,11 +550,11 @@
       "group": "image"
     },
     "glitchsignaal": {
-      "name": "Glitch Signaal",
-      "match": "^GlitchSignaal-",
+      "name": "Glitch Signal",
+      "match": "^(GlitchSignaal|GlitchSignal)-",
       "short": {
-        "nl": "Kapot tv-signaal over je archief: VHS, CRT, scanlines, feedback en ruis. Spin voor een willekeurig beeld met nieuwe glitches.",
-        "en": "Broken TV signal over your archive: VHS, CRT, scanlines, feedback and noise. Spin for a random image with new glitches."
+        "nl": "Kapot tv-signaal over je archief: VHS, CRT, scanlines, feedback en ruis. Spin voor een willekeurig beeld met nieuwe glitches. (Heette eerder Glitch Signaal.)",
+        "en": "Broken TV signal over your archive: VHS, CRT, scanlines, feedback and noise. Spin for a random image with new glitches. (Formerly Glitch Signaal.)"
       },
       "group": "image"
     },
@@ -577,11 +577,11 @@
       "group": "image"
     },
     "paletroulette": {
-      "name": "Palet Roulette",
-      "match": "^PaletRoulette-",
+      "name": "Palette Roulette",
+      "match": "^(PaletRoulette|PaletteRoulette)-",
       "short": {
-        "nl": "Een willekeurig beeld, zijn kleurpalet en een kleurstudie met alleen die kleuren. Klik een kleur om de hexcode te kopiëren.",
-        "en": "A random image, its colour palette and a colour study using only those colours. Click a colour to copy its hex code."
+        "nl": "Een willekeurig beeld, zijn kleurpalet en een kleurstudie met alleen die kleuren. Klik een kleur om de hexcode te kopiëren. (Heette eerder Palet Roulette.)",
+        "en": "A random image, its colour palette and a colour study using only those colours. Click a colour to copy its hex code. (Formerly Palet Roulette.)"
       },
       "group": "image"
     },
@@ -595,11 +595,11 @@
       "group": "media"
     },
     "rekenruis": {
-      "name": "Rekenruis",
-      "match": "^Rekenruis-",
+      "name": "Calc Noise",
+      "match": "^(Rekenruis|CalcNoise)-",
       "short": {
-        "nl": "Vierkante ruisbeelden rechtstreeks uit getallen berekend: 13 methodes, elke seed geeft één vast beeld. Met de 116 originele voorbeelden.",
-        "en": "Square noise images computed straight from numbers: 13 methods, every seed gives one fixed image. With the 116 original samples."
+        "nl": "Vierkante ruisbeelden rechtstreeks uit getallen berekend: 13 methodes, elke seed geeft één vast beeld. Met de 116 originele voorbeelden. (Heette eerder Rekenruis.)",
+        "en": "Square noise images computed straight from numbers: 13 methods, every seed gives one fixed image. With the 116 original samples. (Formerly Rekenruis.)"
       },
       "group": "image"
     },
@@ -613,11 +613,11 @@
       "group": "media"
     },
     "zaadje": {
-      "name": "Zaadje",
-      "match": "^Zaadje-",
+      "name": "Little Seed",
+      "match": "^(Zaadje|LittleSeed)-",
       "short": {
-        "nl": "Typ een woord en er groeit een generatief patroon uit. Hetzelfde woord geeft altijd hetzelfde beeld, met kleuren uit je archief.",
-        "en": "Type a word and a generative pattern grows out of it. The same word always gives the same picture, with colours from your archive."
+        "nl": "Typ een woord en er groeit een generatief patroon uit. Hetzelfde woord geeft altijd hetzelfde beeld, met kleuren uit je archief. (Heette eerder Zaadje.)",
+        "en": "Type a word and a generative pattern grows out of it. The same word always gives the same picture, with colours from your archive. (Formerly Zaadje.)"
       },
       "group": "image"
     },

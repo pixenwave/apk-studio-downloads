@@ -692,12 +692,12 @@
   },
   "layout": {
     "order": [
+      "archiveroulette-mac",
       "hangar",
       "anvil",
       "appickett",
       "apprianpickett",
       "t:orSingle",
-      "archiveroulette-mac",
       "archiveroulette",
       "blockbloom",
       "clauderoulette",
@@ -716,6 +716,10 @@
       "baobapp"
     ],
     "size": {
+      "archiveroulette-mac": [
+        2,
+        2
+      ],
       "hangar": [
         4,
         2
@@ -735,10 +739,6 @@
       "t:orSingle": [
         3,
         1
-      ],
-      "archiveroulette-mac": [
-        2,
-        2
       ],
       "archiveroulette": [
         1,

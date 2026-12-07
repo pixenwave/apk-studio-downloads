@@ -196,3 +196,6 @@ body.general .stats span { font:600 10px/1.2 ui-monospace,Menlo,monospace; lette
 .defines { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:4px; }
 .defines b { background:var(--accent); color:var(--accent-text); font-size:13px; font-weight:800; padding:3px 9px; border-radius:999px; white-space:nowrap; }
 .defines span { font-size:12px; font-weight:600; color:var(--accent); border:1px solid var(--accent); padding:2px 8px; border-radius:999px; white-space:nowrap; }
+h1.site .pfi { display:inline-flex; vertical-align:-4px; margin-left:6px; color:var(--accent); -webkit-text-fill-color:currentColor; }
+h1.site .pfi svg { width:20px; height:20px; }
+h1.site .pfi:hover { opacity:.75; }

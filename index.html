@@ -25,7 +25,7 @@ function draw(apps, status, isErr) {
   ({ apps, status, isErr } = last);
   const msg = document.getElementById("msg");
   msg.className = isErr ? "err" : ""; msg.textContent = status;
-  if (window.GENERAL) { document.querySelectorAll("h1.site").forEach(h => h.innerHTML = `<span class="logo">${tt("logo")}</span> ${tt("genTitle")}<small>${tt("genTag")}</small>`); document.title = t("genTitle"); }
+  if (window.GENERAL) { document.querySelectorAll("h1.site").forEach(h => h.innerHTML = `<span class="logo">${tt("logo")}</span> ${tt("genTitle")}<small>${tt("genTag")} <a class="pfi" href="#apk" title="Android" aria-label="Android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg></a><a class="pfi" href="#mac" title="Mac" aria-label="Mac"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M9 18.5h6l.8 2H8.2z"/><rect x="6.5" y="20" width="11" height="1.6" rx=".8" fill="currentColor"/></svg></a></small>`); document.title = t("genTitle"); }
   else { applySiteTitle(); document.title = t("siteTitle"); }
   const SITE = window.GENERAL ? "gen" : "cr", HIDE = new Set(((window.HIDE || {})[SITE]) || []);
   const GONE = new Set(window.REMOVED || []); // fully deleted blocks: gone on every site, also in edit mode

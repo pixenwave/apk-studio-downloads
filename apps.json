@@ -562,5 +562,10 @@
   },
   "repos": [
     "pixenwave/xaivs-baobapp-android"
-  ]
+  ],
+  "hide": {
+    "cr": [
+      "t:allInOne"
+    ]
+  }
 }

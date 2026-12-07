@@ -68,15 +68,19 @@ function draw(apps, status, isErr) {
   blocks.sort((x, y) => x.p - y.p);
   if (window.GENERAL) { // general site: one section per platform, APKs first under "All pixenwave APKs" (same APKs as clauderoulette.vercel.app)
     const secs = PF.map(k => ({ k, list: blocks.filter(b => b.kind === "app" && b.g.platform === k) })).filter(x => x.list.length);
-    secs.forEach(x => x.list.sort((a, b) => (b.g.pinned - a.g.pinned) || (a.p - b.p))); // Hangar (pinned) leads the APKs
-    blocks.splice(0, blocks.length, ...secs.flatMap(x => [{ id: "t:sec" + x.k, kind: "text", pf: x.k, w: 99, h: 1 }, ...x.list]));
+    // the all-in-one APK (Hangar, pinned) is its own item above the APK list
+    const solo = blocks.filter(b => b.kind === "app" && b.g.pinned && b.g.platform === "apk");
+    secs.forEach(x => x.list = x.list.filter(b => !solo.includes(b)));
+    solo.forEach(b => { b.h = Math.max(b.h, 3); b.w = Math.max(b.w, 4); }); // room for the "N apps in 1 APK" line
+    if (solo.length) secs.unshift({ k: "hangar", pf: "apk", list: solo });
+    blocks.splice(0, blocks.length, ...secs.filter(x => x.list.length).flatMap(x => [{ id: "t:sec" + x.k, kind: "text", pf: x.pf || x.k, link: x.k === "hangar" || x.k === "apk", w: 99, h: 1 }, ...x.list]));
   }
   for (let i = blocks.length - 1; i >= 0; i--) if (GONE.has(blocks[i].id) || (!window.EDIT && HIDE.has(blocks[i].id))) blocks.splice(i, 1);
 
   const block = b => {
     const span = `grid-column:span min(${b.w}, var(--cols));grid-row:span ${b.h}`;
     const pfOff = window.GENERAL && sel && sel !== "apk" ? " filtered" : "";
-    if (b.kind === "text" && b.pf) return `<div class="blk txt${selPf && selPf !== b.pf ? " filtered" : ""}" data-bid="${b.id}" style="${span}"><h2 class="sect">${tt(b.id.slice(2))}${b.pf === "apk" ? ` <a class="crlink" href="https://clauderoulette.vercel.app" target="_blank" rel="noopener" draggable="false">${tt("crLink")}</a>` : ""}</h2></div>`;
+    if (b.kind === "text" && b.pf) return `<div class="blk txt${selPf && selPf !== b.pf ? " filtered" : ""}" data-bid="${b.id}" style="${span}"><h2 class="sect">${tt(b.id.slice(2))}${b.link ? ` <a class="crlink" href="https://clauderoulette.vercel.app" target="_blank" rel="noopener" draggable="false">${tt("crLink")}</a>` : ""}</h2></div>`;
     if (b.kind === "text") return `<div class="blk txt${pfOff}${HIDE.has(b.id) ? " gone" : ""}" data-bid="${b.id}" style="${span}"><h2 class="sect">${tt(b.id.slice(2))}</h2></div>`;
     const g = b.g, l = g.files[0], news = txt(g.changes[l.version]);
     const hidden = (isPin(g) ? pfOff : !shownSlugs.has(g.slug) ? " filtered" : "");
@@ -84,6 +88,7 @@ function draw(apps, status, isErr) {
       <a class="tlink" href="/${g.slug}" draggable="false"><img class="icon" src="/icons/${g.base || g.slug}.svg" alt="" draggable="false" onerror="this.style.visibility='hidden'">
         <span class="tx"><span class="name" data-edit="${g.slug}|name">${esc(g.name)}</span>
         ${txt(g.short) ? `<span class="short">${esc(txt(g.short))}</span>` : ""}
+        ${g.defines && g.defines.apps ? `<span class="defines" title="${esc(g.defines.apps.join(" · "))}"><b>${esc(t("defines").replace("{n}", g.defines.apps.length))}</b>${window.GENERAL ? `<span>${esc(t("inCollection"))}</span>` : ""}</span>` : ""}
         ${news ? `<span class="news">${news.split(/\s*·\s*/).map(k => `<span class="kw">${esc(k)}</span>`).join("")}</span>` : ""}</span></a>
       ${window.GENERAL || g.platform !== "apk" ? `<span class="pfb pf-${g.platform}">${g.platform === "apk" ? "APK" : g.platform === "html" ? "WEB" : "MAC"}</span>` : ""}
       ${l.web ? `<a class="dl" href="${esc(l.url)}" target="_blank" rel="noopener" draggable="false">↗<span class="sz"> ${esc(t("open"))}</span></a>`

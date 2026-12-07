@@ -60,6 +60,7 @@
     "hangar": {
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
+      "defines": {"version": "1.1.0", "apps": ["Playground", "Playverse", "Blockbloom", "Driftbox", "Linen", "Neoncade", "Anvil", "Movements", "FilePlayer 2", "FilePlayer 2 Next", "FilePlayer Next", "FilePlayer", "Crop Studio", "Crop Studio Next", "ArchiveRoulette", "Pixenwave Hangar", "Pixenwave Overview"]},
       "about": {
         "nl": "Pixenwave Hangar: een app-cloud met Verrassing, raster- en lijstweergave, en Alles installeren / Alles updaten. Controleert elke download met SHA-256.",
         "en": "Pixenwave Hangar: an app cloud with Surprise, grid and list views, and Install all / Update all. Checks every download with SHA-256.",

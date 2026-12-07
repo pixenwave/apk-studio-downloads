@@ -2,9 +2,11 @@
 
 All-in-one app, dark pro workbench: files, player, crop, sketch, voxel, simulations and a spirit level.
 
-**Latest version:** 1.0.0
+**Latest version:** 1.0.1
 
-**[⬇ Download Anvil-v1.0.0.apk](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Anvil-v1.0.0.apk)**
+**[⬇ Download Anvil-v1.0.1.apk](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Anvil-v1.0.1.apk)**
+
+Older versions: [1.0.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Anvil-v1.0.0.apk)
 
 ## Install
 

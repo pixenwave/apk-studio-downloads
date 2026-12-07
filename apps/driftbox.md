@@ -2,11 +2,11 @@
 
 Six calm S Pen toys: falling sand, pond ripples, orbits, kaleidoscope, air harp and a bird swarm.
 
-**Latest version:** 1.1.0
+**Latest version:** 1.1.1
 
-**[⬇ Download Driftbox-v1.1.0.apk](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Driftbox-v1.1.0.apk)**
+**[⬇ Download Driftbox-v1.1.1.apk](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Driftbox-v1.1.1.apk)**
 
-Older versions: [1.0.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Driftbox-v1.0.0.apk)
+Older versions: [1.1.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Driftbox-v1.1.0.apk), [1.0.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Driftbox-v1.0.0.apk)
 
 ## Install
 

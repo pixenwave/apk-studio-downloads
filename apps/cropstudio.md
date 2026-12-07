@@ -2,11 +2,11 @@
 
 Crop, rotate and edit photos.
 
-**Latest version:** 2.8.0
+**Latest version:** 2.8.2
 
-**[⬇ Download CropStudio-v2.8.0.apk](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/CropStudio-v2.8.0.apk)**
+**[⬇ Download CropStudio-v2.8.2.apk](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/CropStudio-v2.8.2.apk)**
 
-Older versions: [2.6.3](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/CropStudio-v2.6.3.apk)
+Older versions: [2.8.1](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/CropStudio-v2.8.1.apk), [2.8.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/CropStudio-v2.8.0.apk), [2.7.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/CropStudio-v2.7.0.apk), [2.6.4](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/CropStudio-v2.6.4.apk), [2.6.3](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/CropStudio-v2.6.3.apk)
 
 ## Install
 

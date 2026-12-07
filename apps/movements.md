@@ -2,9 +2,11 @@
 
 The original Movements app (also included inside Playground).
 
-**Latest version:** 5.2.0
+**Latest version:** 6.2.0
 
-**[⬇ Download Movements-v5.2.0.apk](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Movements-v5.2.0.apk)**
+**[⬇ Download Movements-v6.2.0.apk](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Movements-v6.2.0.apk)**
+
+Older versions: [6.1.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Movements-v6.1.0.apk), [6.0.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Movements-v6.0.0.apk), [5.2.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Movements-v5.2.0.apk)
 
 ## Install
 

@@ -2,9 +2,11 @@
 
 Launcher and updater: opens all apps on this page, installs missing ones and updates them from this release.
 
-**Latest version:** 1.0.0
+**Latest version:** 1.2.0
 
-**[⬇ Download Hangar-v1.0.0.apk](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Hangar-v1.0.0.apk)**
+**[⬇ Download Hangar-v1.2.0.apk](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Hangar-v1.2.0.apk)**
+
+Older versions: [1.1.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Hangar-v1.1.0.apk), [1.0.1](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Hangar-v1.0.1.apk), [1.0.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Hangar-v1.0.0.apk)
 
 ## Install
 

@@ -2,11 +2,11 @@
 
 Media player for your own files, with background playback.
 
-**Latest version:** 3.4.0
+**Latest version:** 3.4.2
 
-**[⬇ Download FilePlayer2-v3.4.0.apk](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/FilePlayer2-v3.4.0.apk)**
+**[⬇ Download FilePlayer2-v3.4.2.apk](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/FilePlayer2-v3.4.2.apk)**
 
-Older versions: [3.2.4](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/FilePlayer-v3.2.4.apk)
+Older versions: [3.4.1](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/FilePlayer2-v3.4.1.apk), [3.4.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/FilePlayer2-v3.4.0.apk), [3.3.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/FilePlayer2-v3.3.0.apk), [3.2.5](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/FilePlayer-v3.2.5.apk), [3.2.4](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/FilePlayer-v3.2.4.apk)
 
 ## Install
 

@@ -2,11 +2,11 @@
 
 Fresh rebuild of Playground: voxel world and studio, 15 toys and 5 tools.
 
-**Latest version:** 1.1.0
+**Latest version:** 1.1.1
 
-**[⬇ Download Playverse-v1.1.0.apk](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Playverse-v1.1.0.apk)**
+**[⬇ Download Playverse-v1.1.1.apk](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Playverse-v1.1.1.apk)**
 
-Older versions: [1.0.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Playverse-v1.0.0.apk)
+Older versions: [1.1.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Playverse-v1.1.0.apk), [1.0.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Playverse-v1.0.0.apk)
 
 ## Install
 

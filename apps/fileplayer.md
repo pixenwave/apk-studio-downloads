@@ -2,9 +2,11 @@
 
 Simple player for your own files (new version of the first FilePlayer).
 
-**Latest version:** 1.2.0
+**Latest version:** 1.2.2
 
-**[⬇ Download FilePlayer-v1.2.0.apk](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/FilePlayer-v1.2.0.apk)**
+**[⬇ Download FilePlayer-v1.2.2.apk](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/FilePlayer-v1.2.2.apk)**
+
+Older versions: [1.2.1](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/FilePlayer-v1.2.1.apk), [1.2.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/FilePlayer-v1.2.0.apk), [1.1.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/FilePlayer-v1.1.0.apk)
 
 ## Install
 

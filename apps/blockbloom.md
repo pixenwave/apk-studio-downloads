@@ -2,11 +2,11 @@
 
 Pen-first voxel app: Voxel World island, Voxel Studio with .vox import/export, 12 toys and 4 tools.
 
-**Latest version:** 1.1.0
+**Latest version:** 1.1.1
 
-**[⬇ Download Blockbloom-v1.1.0.apk](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Blockbloom-v1.1.0.apk)**
+**[⬇ Download Blockbloom-v1.1.1.apk](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Blockbloom-v1.1.1.apk)**
 
-Older versions: [1.0.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Blockbloom-v1.0.0.apk)
+Older versions: [1.1.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Blockbloom-v1.1.0.apk), [1.0.0](https://github.com/pixenwave/apk-studio-downloads/releases/download/apk-2026-12-04/Blockbloom-v1.0.0.apk)
 
 ## Install
 

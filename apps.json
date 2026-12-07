@@ -416,6 +416,15 @@
         "es": "Juegos & vóxeles"
       }
     },
+    "life": {
+      "name": {
+        "nl": "Dagboek",
+        "en": "Journal",
+        "de": "Tagebuch",
+        "fr": "Journal",
+        "es": "Diario"
+      }
+    },
     "media": {
       "name": {
         "nl": "Media & bestanden",
@@ -432,15 +441,6 @@
         "de": "Bilder",
         "fr": "Images",
         "es": "Imágenes"
-      }
-    },
-    "life": {
-      "name": {
-        "nl": "Dagboek",
-        "en": "Journal",
-        "de": "Tagebuch",
-        "fr": "Journal",
-        "es": "Diario"
       }
     },
     "overview": {

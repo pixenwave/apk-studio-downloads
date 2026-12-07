@@ -626,6 +626,42 @@
         "en": "Type a word and a generative pattern grows out of it. The same word always gives the same picture, with colours from your archive."
       },
       "group": "image"
+    },
+    "fileplayeroriginal": {
+      "name": "FilePlayer (original)",
+      "match": "^FilePlayerOriginal-",
+      "group": "media",
+      "short": {
+        "en": "The very first FilePlayer",
+        "nl": "De allereerste FilePlayer",
+        "de": "Der allererste FilePlayer",
+        "fr": "Le tout premier FilePlayer",
+        "es": "El primer FilePlayer"
+      }
+    },
+    "gpthtmlexperiments": {
+      "name": "GPT HTML Experiments",
+      "match": "^GptHtmlExperiments-",
+      "group": "play",
+      "short": {
+        "en": "HTML experiments in an app",
+        "nl": "HTML-experimenten in een app",
+        "de": "HTML-Experimente in einer App",
+        "fr": "Expériences HTML dans une app",
+        "es": "Experimentos HTML en una app"
+      }
+    },
+    "archivebrowser": {
+      "name": "ArchiveBrowser",
+      "match": "^ArchiveBrowser-",
+      "group": "media",
+      "short": {
+        "en": "Browse your image archive on Mac",
+        "nl": "Blader door je beeldarchief op Mac",
+        "de": "Dein Bildarchiv am Mac durchstöbern",
+        "fr": "Parcourir ton archive d'images sur Mac",
+        "es": "Explora tu archivo de imágenes en Mac"
+      }
     }
   },
   "groups": {

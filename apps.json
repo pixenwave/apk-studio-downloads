@@ -461,8 +461,8 @@
   },
   "layout": {
     "order": [
-      "t:allInOne",
       "hangar",
+      "t:allInOne",
       "t:orSingle",
       "anvil",
       "clauderoulette",
@@ -479,15 +479,16 @@
       "archiveroulette",
       "playground",
       "cropstudio",
-      "fileplayer2"
+      "fileplayer2",
+      "baobapp"
     ],
     "size": {
-      "t:allInOne": [
-        1,
-        2
-      ],
       "hangar": [
         2,
+        2
+      ],
+      "t:allInOne": [
+        1,
         2
       ],
       "t:orSingle": [
@@ -555,6 +556,10 @@
         2
       ],
       "fileplayer2": [
+        1,
+        2
+      ],
+      "baobapp": [
         1,
         2
       ]

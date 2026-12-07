@@ -60,7 +60,7 @@ function draw(apps, status, isErr) {
   const blocks = [];
   if (pinned.length) blocks.push({ id: "t:allInOne", kind: "text", w: 99, h: 1 }, ...pinned.map(g => ({ id: g.slug, kind: "app", g, w: 4, h: 2 })),
                                  { id: "t:orSingle", kind: "text", w: 99, h: 1 });
-  blocks.push(...rest.map(g => ({ id: g.slug, kind: "app", g, w: 1, h: 2 })));
+  blocks.push(...rest.map(g => ({ id: g.slug, kind: "app", g, w: g.wide ? 2 : 1, h: 2 }))); // apps.json "wide": double width, shows the short line
   const ord = L.order || window.APP_ORDER || [];
   const pos = (b, i) => { if (b.kind === "app" && !isPin(b.g)) return 1e4 + i; const k = ord.indexOf(b.id); return k < 0 ? 1e4 + i : k; }; // apps always A–Z
   blocks.forEach((b, i) => { b.p = pos(b, i); const sz = sizes[b.id]; if (sz) { b.w = sz[0]; b.h = sz[1]; } });

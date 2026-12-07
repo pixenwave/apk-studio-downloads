@@ -100,7 +100,7 @@ function buildApps(releases, meta) {
       if (def && def.hidden) continue;
       const base = def ? def.slug : slugify(p.app), slug = p.platform === "apk" ? base : base + "-" + p.platform;
       const ov = (meta && meta.apps && slug !== base && meta.apps[slug]) || {}; // per-platform override, e.g. apps["archiveroulette-mac"]
-      if (!apps.has(slug)) apps.set(slug, { slug, base, platform: p.platform, name: ov.name || (def ? def.name : prettyApp(p.app)),
+      if (!apps.has(slug)) apps.set(slug, { slug, base, platform: p.platform, name: ov.name || (def ? def.name : prettyApp(p.app)), wide: !!(ov.wide || (def && def.wide && slug === base)),
         about: ov.about || (def && def.about), short: ov.short || (def && def.short), group: def && def.group, pinned: !!(def && def.pinned), label: def && def.label, changes: (def && def.changes) || {}, files: [] });
       apps.get(slug).files.push({ name: a.name, version: p.version, url: a.browser_download_url, size: a.size,
         date: a.created_at || r.published_at });

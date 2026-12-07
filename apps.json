@@ -698,7 +698,6 @@
       "blockbloom",
       "clauderoulette",
       "cropstudio",
-      "cropstudio-next",
       "driftbox",
       "archiveroulette",
       "fileplayer2",
@@ -711,6 +710,7 @@
       "neoncade",
       "playground",
       "playverse",
+      "cropstudio-next",
       "apprianpickett",
       "anvil",
       "baobapp"
@@ -737,10 +737,6 @@
         2
       ],
       "cropstudio": [
-        1,
-        2
-      ],
-      "cropstudio-next": [
         1,
         2
       ],
@@ -789,6 +785,10 @@
         2
       ],
       "playverse": [
+        1,
+        2
+      ],
+      "cropstudio-next": [
         1,
         2
       ],

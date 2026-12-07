@@ -569,6 +569,8 @@
     "pixenwave/xaivs-baobapp-android"
   ],
   "hide": {
-    "cr": []
+    "cr": [
+      "t:allInOne"
+    ]
   }
 }

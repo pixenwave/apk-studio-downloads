@@ -693,24 +693,26 @@
   "layout": {
     "order": [
       "hangar",
-      "t:allInOne",
       "t:orSingle",
       "anvil",
+      "appickett",
+      "apprianpickett",
+      "archiveroulette-mac",
+      "archiveroulette",
+      "blockbloom",
       "clauderoulette",
+      "cropstudio",
+      "cropstudio-next",
+      "driftbox",
+      "fileplayer2",
+      "fileplayer2-next",
+      "fileplayer-next",
+      "linen",
       "movements",
       "movements2",
-      "cropstudio-next",
-      "linen",
       "neoncade",
-      "blockbloom",
-      "driftbox",
-      "fileplayer-next",
-      "fileplayer2-next",
-      "playverse",
-      "archiveroulette",
       "playground",
-      "cropstudio",
-      "fileplayer2",
+      "playverse",
       "baobapp"
     ],
     "size": {
@@ -718,19 +720,63 @@
         4,
         2
       ],
-      "t:allInOne": [
-        1,
-        1
-      ],
       "t:orSingle": [
-        99,
+        8,
         1
       ],
       "anvil": [
         1,
         2
       ],
+      "appickett": [
+        1,
+        2
+      ],
+      "apprianpickett": [
+        1,
+        2
+      ],
+      "archiveroulette-mac": [
+        2,
+        2
+      ],
+      "archiveroulette": [
+        1,
+        2
+      ],
+      "blockbloom": [
+        1,
+        2
+      ],
       "clauderoulette": [
+        1,
+        2
+      ],
+      "cropstudio": [
+        1,
+        2
+      ],
+      "cropstudio-next": [
+        1,
+        2
+      ],
+      "driftbox": [
+        1,
+        2
+      ],
+      "fileplayer2": [
+        1,
+        2
+      ],
+      "fileplayer2-next": [
+        1,
+        2
+      ],
+      "fileplayer-next": [
+        1,
+        2
+      ],
+      "linen": [
         1,
         2
       ],
@@ -742,39 +788,7 @@
         1,
         2
       ],
-      "cropstudio-next": [
-        1,
-        2
-      ],
-      "linen": [
-        1,
-        2
-      ],
       "neoncade": [
-        1,
-        2
-      ],
-      "blockbloom": [
-        1,
-        2
-      ],
-      "driftbox": [
-        1,
-        2
-      ],
-      "fileplayer-next": [
-        1,
-        2
-      ],
-      "fileplayer2-next": [
-        1,
-        2
-      ],
-      "playverse": [
-        1,
-        2
-      ],
-      "archiveroulette": [
         1,
         2
       ],
@@ -782,11 +796,7 @@
         1,
         2
       ],
-      "cropstudio": [
-        1,
-        2
-      ],
-      "fileplayer2": [
+      "playverse": [
         1,
         2
       ],

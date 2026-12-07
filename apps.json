@@ -698,12 +698,12 @@
       "appickett",
       "apprianpickett",
       "t:orSingle",
-      "archiveroulette",
       "blockbloom",
       "clauderoulette",
       "cropstudio",
       "cropstudio-next",
       "driftbox",
+      "archiveroulette",
       "fileplayer2",
       "fileplayer2-next",
       "fileplayer-next",
@@ -740,10 +740,6 @@
         3,
         1
       ],
-      "archiveroulette": [
-        1,
-        2
-      ],
       "blockbloom": [
         1,
         2
@@ -761,6 +757,10 @@
         2
       ],
       "driftbox": [
+        1,
+        2
+      ],
+      "archiveroulette": [
         1,
         2
       ],

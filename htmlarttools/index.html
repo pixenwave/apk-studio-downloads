@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HTML Art Tools · Pixenwave</title>
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314161a'/%3E%3Cpath d='M16 5 27 16 16 27 5 16z' fill='%23ff5ca8'/%3E%3C/svg%3E">
+<style>
+:root { --bg:#0e0f12; --card:#17191d; --line:#ffffff14; --text:#f2f2f2; --muted:#9aa0a8; --acc:#ff5ca8; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+body { display:flex; flex-direction:column; }
+/* tab bar: overview + open tools */
+#tabs { display:flex; gap:4px; padding:8px 8px 0; overflow-x:auto; border-bottom:1px solid var(--line); background:#0b0c0e; flex:none; scrollbar-width:none; }
+#tabs button { flex:none; display:flex; align-items:center; gap:8px; max-width:220px; padding:8px 12px; border:1px solid var(--line); border-bottom:0; border-radius:10px 10px 0 0;
+  background:var(--card); color:var(--muted); font:600 13px/1 inherit; font-family:inherit; cursor:pointer; white-space:nowrap; }
+#tabs button span { overflow:hidden; text-overflow:ellipsis; }
+#tabs button.on { background:var(--bg); color:var(--text); box-shadow:inset 0 2px 0 var(--acc); }
+#tabs button i { font-style:normal; opacity:.5; padding:0 2px; border-radius:4px; }
+#tabs button i:hover { opacity:1; background:#ffffff1a; }
+#tabs .home { color:var(--acc); }
+#views { flex:1; position:relative; min-height:0; }
+.view { position:absolute; inset:0; display:none; }
+.view.on { display:block; }
+iframe.view { width:100%; height:100%; border:0; background:#000; }
+/* overview */
+#home { overflow:auto; padding:clamp(14px,3vw,32px); }
+h1 { margin:0; font-size:clamp(26px,4vw,40px); letter-spacing:-.02em; background:linear-gradient(90deg,#fff,#ffc3e0 45%,#a9b6ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+h1 b { -webkit-text-fill-color:var(--acc); }
+.sub { color:var(--muted); margin:4px 0 16px; font-size:14px; }
+.sub a { color:var(--acc); text-decoration:none; }
+#q { width:100%; max-width:360px; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); font:inherit; margin-bottom:16px; }
+#grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; }
+.tool { position:relative; display:flex; flex-direction:column; justify-content:flex-end; aspect-ratio:4/3; padding:12px; border-radius:14px; border:1px solid var(--line);
+  cursor:pointer; overflow:hidden; color:#fff; text-align:left; font:inherit; transition:transform .15s, border-color .15s; }
+.tool:hover { transform:translateY(-2px); border-color:color-mix(in srgb, var(--acc) 50%, transparent); }
+.tool .t { position:relative; font-weight:700; font-size:14px; line-height:1.2; text-shadow:0 1px 6px #0009; }
+.tool .m { position:relative; font:600 10px/1 ui-monospace,Menlo,monospace; opacity:.7; margin-top:4px; letter-spacing:.05em; }
+.tool .new { position:absolute; top:8px; right:8px; font:600 11px/1 ui-monospace,monospace; background:#0008; padding:4px 6px; border-radius:6px; opacity:0; transition:opacity .15s; }
+.tool:hover .new { opacity:1; }
+.foot { color:var(--muted); font-size:12px; margin-top:18px; }
+</style>
+</head>
+<body>
+<nav id="tabs"><button class="home on" data-id="home"><span>◆ Overview</span></button></nav>
+<div id="views">
+  <section id="home" class="view on">
+    <h1><b>◆</b> HTML Art Tools</h1>
+    <p class="sub">Generative toys, particles and visual systems. Open as many as you like, each in its own tab. · <a href="https://pixenwave.vercel.app">pixenwave</a></p>
+    <input id="q" type="search" placeholder="Search tools…" autocomplete="off">
+    <div id="grid"></div>
+    <p class="foot" id="count"></p>
+  </section>
+</div>
+<script>
+// tools.json: [{ file: "tools/x.html", title: "Name", size: 1234 }]
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const hue = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h) % 360; };
+const tabs = document.getElementById("tabs"), views = document.getElementById("views");
+let TOOLS = [];
+function show(id) {
+  tabs.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
+  views.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.dataset.id === id || (id === "home" && v.id === "home")));
+  if (id !== "home") { const b = tabs.querySelector(`[data-id="${CSS.escape(id)}"]`); b && b.scrollIntoView({ inline: "nearest", block: "nearest" }); }
+  saveHash(id);
+}
+function open(tool, focus = true) {
+  const id = tool.file;
+  if (!tabs.querySelector(`[data-id="${CSS.escape(id)}"]`)) {
+    const b = document.createElement("button"); b.dataset.id = id; b.title = tool.title;
+    b.innerHTML = `<span>${esc(tool.title)}</span><i title="close">✕</i>`;
+    tabs.appendChild(b);
+    const f = document.createElement("iframe"); f.className = "view"; f.dataset.id = id; f.src = tool.file; f.allow = "fullscreen; camera; microphone; autoplay";
+    views.appendChild(f);
+  }
+  if (focus) show(id);
+}
+function close(id) {
+  const b = tabs.querySelector(`[data-id="${CSS.escape(id)}"]`), wasOn = b.classList.contains("on");
+  const next = b.previousElementSibling; b.remove(); views.querySelector(`iframe[data-id="${CSS.escape(id)}"]`).remove();
+  if (wasOn) show(next ? next.dataset.id : "home"); else saveHash();
+}
+function saveHash(active) {
+  const open = [...tabs.querySelectorAll("button:not(.home)")].map(b => b.dataset.id.replace(/^tools\//, "").replace(/\.html$/, ""));
+  active = active || (tabs.querySelector(".on") || {}).dataset?.id || "home";
+  history.replaceState(null, "", open.length ? "#" + open.map(encodeURIComponent).join(",") + (active !== "home" ? "@" + encodeURIComponent(active.replace(/^tools\//, "").replace(/\.html$/, "")) : "") : location.pathname);
+}
+tabs.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (e.target.tagName === "I") { close(b.dataset.id); return; }
+  show(b.dataset.id);
+});
+tabs.addEventListener("auxclick", e => { const b = e.target.closest("button:not(.home)"); if (b && e.button === 1) close(b.dataset.id); });
+function draw(q = "") {
+  const list = TOOLS.filter(t => !q || t.title.toLowerCase().includes(q.toLowerCase()));
+  document.getElementById("grid").innerHTML = list.map(t => { const h = hue(t.title + t.file);
+    return `<button class="tool" data-file="${esc(t.file)}" style="background:radial-gradient(circle at 30% 20%, hsl(${h} 85% 60% / .9), transparent 60%), radial-gradient(circle at 80% 90%, hsl(${(h + 90) % 360} 80% 50% / .8), transparent 55%), #111">
+      <span class="new" title="open in a new browser tab">↗</span><span class="t">${esc(t.title)}</span><span class="m">${Math.max(1, Math.round((t.size || 0) / 1024))} KB</span></button>`; }).join("");
+  document.getElementById("count").textContent = `${list.length} tools`;
+}
+document.getElementById("grid").addEventListener("click", e => {
+  const c = e.target.closest(".tool"); if (!c) return; const t = TOOLS.find(x => x.file === c.dataset.file);
+  if (e.target.classList.contains("new") || e.metaKey || e.ctrlKey) { window.open(t.file, "_blank", "noopener"); return; }
+  open(t);
+});
+document.getElementById("q").addEventListener("input", e => draw(e.target.value));
+fetch("tools.json", { cache: "no-cache" }).then(r => r.json()).then(list => {
+  TOOLS = list.sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: "base", numeric: true }));
+  draw();
+  // restore tabs from #a,b,c@active
+  const [ids, act] = decodeURIComponent(location.hash.slice(1)).split("@");
+  if (ids) { ids.split(",").forEach(id => { const t = TOOLS.find(x => x.file === "tools/" + id + ".html"); t && open(t, false); }); show(act ? "tools/" + act + ".html" : "home"); }
+});
+</script>
+</body>
+</html>

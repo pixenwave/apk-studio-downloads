@@ -398,15 +398,6 @@
     }
   },
   "groups": {
-    "suites": {
-      "name": {
-        "nl": "Alles-in-één",
-        "en": "All-in-one",
-        "de": "Alles in einem",
-        "fr": "Tout-en-un",
-        "es": "Todo en uno"
-      }
-    },
     "play": {
       "name": {
         "nl": "Speeltuinen & voxels",
@@ -423,6 +414,15 @@
         "de": "Tagebuch",
         "fr": "Journal",
         "es": "Diario"
+      }
+    },
+    "suites": {
+      "name": {
+        "nl": "Alles-in-één",
+        "en": "All-in-one",
+        "de": "Alles in einem",
+        "fr": "Tout-en-un",
+        "es": "Todo en uno"
       }
     },
     "media": {

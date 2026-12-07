@@ -694,7 +694,6 @@
     "order": [
       "hangar",
       "archiveroulette-mac",
-      "apprianpickett",
       "t:orSingle",
       "blockbloom",
       "clauderoulette",
@@ -712,6 +711,7 @@
       "neoncade",
       "playground",
       "playverse",
+      "apprianpickett",
       "anvil",
       "baobapp"
     ],
@@ -722,10 +722,6 @@
       ],
       "archiveroulette-mac": [
         3,
-        2
-      ],
-      "apprianpickett": [
-        1,
         2
       ],
       "t:orSingle": [
@@ -793,6 +789,10 @@
         2
       ],
       "playverse": [
+        1,
+        2
+      ],
+      "apprianpickett": [
         1,
         2
       ],

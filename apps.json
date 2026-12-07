@@ -395,6 +395,16 @@
         "fr": "Choisir, recadrer, envoyer des images",
         "es": "Elige, recorta y envía imágenes"
       }
+    },
+    "archiveroulette-mac": {
+      "short": {
+        "en": "Where it all began, the app that seeded the rest",
+        "nl": "Waar het allemaal begon, de app waaruit de rest groeide",
+        "de": "Wo alles begann, die App, aus der der Rest wuchs",
+        "fr": "Là où tout a commencé, l'app qui a semé les autres",
+        "es": "Donde todo empezó, la app que sembró el resto"
+      },
+      "cr": true
     }
   },
   "groups": {

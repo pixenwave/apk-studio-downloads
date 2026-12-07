@@ -93,12 +93,15 @@ function buildApps(releases, meta) {
     if (r.draft) continue;
     for (const a of r.assets || []) {
       const p = parseName(a.name);
-      if (!p.platform || !(window.PLATFORMS || ["apk"]).includes(p.platform)) continue;
+      const pslug = p.platform && p.platform !== "apk" ? slugify(p.app.replace(/[-_ ](mac|macos|osx)$/i, "")) + "-" + p.platform : "";
+      const extraOk = pslug && meta && meta.apps && Object.entries(meta.apps).some(([k, v]) => v.cr && (k === pslug || (v.match && new RegExp(v.match, "i").test(a.name))));
+      if (!p.platform || !((window.PLATFORMS || ["apk"]).includes(p.platform) || extraOk)) continue; // apps["x-mac"].cr = also on clauderoulette
       const def = defs.find(d => d.re && d.re.test(p.platform === "apk" ? a.name : a.name.replace(/[-_ ](mac|macos|osx)(?=[-_ ]v?\d)/i, "")));
       if (def && def.hidden) continue;
       const base = def ? def.slug : slugify(p.app), slug = p.platform === "apk" ? base : base + "-" + p.platform;
-      if (!apps.has(slug)) apps.set(slug, { slug, base, platform: p.platform, name: def ? def.name : prettyApp(p.app),
-        about: def && def.about, short: def && def.short, group: def && def.group, pinned: !!(def && def.pinned), label: def && def.label, changes: (def && def.changes) || {}, files: [] });
+      const ov = (meta && meta.apps && slug !== base && meta.apps[slug]) || {}; // per-platform override, e.g. apps["archiveroulette-mac"]
+      if (!apps.has(slug)) apps.set(slug, { slug, base, platform: p.platform, name: ov.name || (def ? def.name : prettyApp(p.app)),
+        about: ov.about || (def && def.about), short: ov.short || (def && def.short), group: def && def.group, pinned: !!(def && def.pinned), label: def && def.label, changes: (def && def.changes) || {}, files: [] });
       apps.get(slug).files.push({ name: a.name, version: p.version, url: a.browser_download_url, size: a.size,
         date: a.created_at || r.published_at });
     }

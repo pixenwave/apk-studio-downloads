@@ -78,7 +78,7 @@ function draw(apps, status, isErr) {
         <span class="tx"><span class="name" data-edit="${g.slug}|name">${esc(g.name)}</span>
         ${txt(g.short) ? `<span class="short">${esc(txt(g.short))}</span>` : ""}
         ${news ? `<span class="news">${news.split(/\s*·\s*/).map(k => `<span class="kw">${esc(k)}</span>`).join("")}</span>` : ""}</span></a>
-      ${window.GENERAL ? `<span class="pfb pf-${g.platform}">${g.platform === "apk" ? "APK" : g.platform === "html" ? "WEB" : "MAC"}</span>` : ""}
+      ${window.GENERAL || g.platform !== "apk" ? `<span class="pfb pf-${g.platform}">${g.platform === "apk" ? "APK" : g.platform === "html" ? "WEB" : "MAC"}</span>` : ""}
       ${l.web ? `<a class="dl" href="${esc(l.url)}" target="_blank" rel="noopener" draggable="false">↗<span class="sz"> ${esc(t("open"))}</span></a>`
               : `<a class="dl" href="${esc(l.url)}" download draggable="false" title="${esc(l.name)} · ${mb(l.size)}">↓<span class="sz"> ${mb(l.size)}</span></a>`}</div>`;
   };

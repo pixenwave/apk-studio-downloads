@@ -662,6 +662,50 @@
         "fr": "Parcourir ton archive d'images sur Mac",
         "es": "Explora tu archivo de imágenes en Mac"
       }
+    },
+    "apprianpickett": {
+      "name": "ApprianPickett",
+      "match": "^ApprianPickett-",
+      "group": "image",
+      "short": {
+        "nl": "Breek een vorm in scherven en patronen.",
+        "en": "Shatter a shape into shards and patterns.",
+        "de": "Zerbrich eine Form in Scherben und Muster.",
+        "fr": "Brise une forme en éclats et motifs.",
+        "es": "Rompe una forma en fragmentos y patrones."
+      },
+      "about": {
+        "nl": "Een rustige studio in vijf stappen, geïnspireerd op het archief van Adrian Pickett: teken of kies een vorm, breek hem in scherven, kies palet en patronen, lijnen, grond en glitch.",
+        "en": "A calm five-step studio inspired by the archive of Adrian Pickett: draw or pick a shape, shatter it, choose palette and patterns, lines, ground and glitch."
+      },
+      "changes": {
+        "1.0.0": {
+          "nl": "eerste versie",
+          "en": "first release"
+        }
+      }
+    },
+    "appickett": {
+      "name": "APPICKETT",
+      "match": "^APPICKETT-",
+      "group": "image",
+      "short": {
+        "nl": "Luid pixelinstrument met glitches.",
+        "en": "Loud pixel instrument with glitches.",
+        "de": "Lautes Pixel-Instrument mit Glitches.",
+        "fr": "Instrument pixel bruyant avec glitchs.",
+        "es": "Instrumento de píxeles ruidoso con glitches."
+      },
+      "about": {
+        "nl": "Een vrij pixelinstrument, geïnspireerd op het archief van Adrian Pickett: patronen, sleepsporen, mozaïek, ringen, stickers, spiegelen en glitches.",
+        "en": "A free pixel instrument inspired by the archive of Adrian Pickett: patterns, dragged trails, mosaics, rings, stickers, mirroring and glitches."
+      },
+      "changes": {
+        "1.0.0": {
+          "nl": "eerste versie",
+          "en": "first release"
+        }
+      }
     }
   },
   "groups": {

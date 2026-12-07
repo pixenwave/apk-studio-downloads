@@ -25,7 +25,7 @@ function draw(apps, status, isErr) {
   ({ apps, status, isErr } = last);
   const msg = document.getElementById("msg");
   msg.className = isErr ? "err" : ""; msg.textContent = status;
-  if (window.GENERAL) { document.querySelectorAll("h1.site").forEach(h => h.innerHTML = `<span class="logo">◆</span> ${tt("genTitle")}<small>${tt("genTag")}</small>`); document.title = t("genTitle"); }
+  if (window.GENERAL) { document.querySelectorAll("h1.site").forEach(h => h.innerHTML = `<span class="logo">${tt("logo")}</span> ${tt("genTitle")}<small>${tt("genTag")}</small>`); document.title = t("genTitle"); }
   else { applySiteTitle(); document.title = t("siteTitle"); }
   const SITE = window.GENERAL ? "gen" : "cr", HIDE = new Set(((window.HIDE || {})[SITE]) || []);
   const GONE = new Set(window.REMOVED || []); // fully deleted blocks: gone on every site, also in edit mode
@@ -52,8 +52,8 @@ function draw(apps, status, isErr) {
 
   const vers = apps.reduce((n, g) => n + g.files.length, 0);
   const latest = apps.reduce((m, g) => g.files[0].date > m ? g.files[0].date : m, "");
-  const stats = window.GENERAL ? `<div class="stats">${PF.map(k => [pfCount(k), k.toUpperCase().replace("HTML", "WEB")]).filter(x => x[0]).map(([n, k]) =>
-    `<div><b>${n}</b><span>${k}</span></div>`).join("")}<div><b>${vers}</b><span>${esc(t("vers"))}</span></div>${latest ? `<div><b>${esc(span(latest) || "0m")}</b><span>${esc(t("lastUpdate"))}</span></div>` : ""}</div>` : "";
+  const stats = window.GENERAL ? `<div class="stats">${PF.map(k => [pfCount(k), k]).filter(x => x[0]).map(([n, k]) =>
+    `<div><b>${n}</b><span>${tt("st" + k)}</span></div>`).join("")}<div><b>${vers}</b><span>${tt("vers")}</span></div>${latest ? `<div><b>${esc(span(latest) || "0m")}</b><span>${tt("lastUpdate")}</span></div>` : ""}</div>` : "";
   // ---- blocks (bento grid). Sizes in grid units: w = columns, h = half-rows. Layout from apps.json "layout". ----
   const L = window.LAYOUT || {}, sizes = L.size || {};
   const isPin = g => g.pinned && !window.GENERAL;

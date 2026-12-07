@@ -37,7 +37,8 @@ const T = {
 let lang = localStorage.getItem("lang") ||
   (Object.keys(LANGS).find(l => (navigator.language || "").toLowerCase().startsWith(l)) || "en");
 // UI texts: built-in defaults, overridden per language by apps.json "ui" (editable in admin mode)
-const t = k => { const o = (window.UI_OVERRIDE || {})[lang]; return (o && o[k] != null && o[k] !== "") ? o[k] : T[lang][k]; };
+const T_DEFAULT = { logo: "◆", stapk: "APK", sthtml: "WEB", stmac: "MAC" };
+const t = k => { const o = (window.UI_OVERRIDE || {})[lang]; return (o && o[k] != null && o[k] !== "") ? o[k] : (T[lang][k] ?? T_DEFAULT[k]); };
 // same text wrapped so edit mode can change it in place
 const tt = k => `<span data-edit="!ui|${k}|${lang}">${esc(t(k))}</span>`;
 function applySiteTitle() {
@@ -86,6 +87,7 @@ function buildApps(releases, meta) {
   window.LAYOUT = (meta && meta.layout) || {};
   window.HIDE = (meta && meta.hide) || {};
   window.REMOVED = (meta && meta.removed) || [];
+  applyTheme((meta && meta.theme) || {});
   window.META_GROUPS = Object.entries((meta && meta.groups) || {}).map(([key, g]) => ({ key, ...g }));
   const defs = Object.entries((meta && meta.apps) || {}).map(([slug, d]) => ({ slug, ...d, re: d.match ? new RegExp(d.match, "i") : null }));
   const apps = new Map();
@@ -201,3 +203,9 @@ if (localStorage.getItem("adminOn")) document.addEventListener("DOMContentLoaded
   document.body.prepend(b);
   document.body.classList.add("has-adm");
 });
+
+// Per-site colours from apps.json "theme": { cr: { accent, bg }, gen: { ... } } (set in admin mode)
+function applyTheme(th) {
+  window.THEME = th; const s = th[window.GENERAL ? "gen" : "cr"] || {}, r = document.documentElement.style;
+  for (const k of ["accent", "bg", "card", "text"]) if (/^#[0-9a-f]{6}$/i.test(s[k] || "")) r.setProperty("--" + k, s[k]); else r.removeProperty("--" + k);
+}

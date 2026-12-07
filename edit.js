@@ -7,6 +7,8 @@
   bar.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;background:#1b1d21;border:2px solid #3ddc84;border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center;font-size:14px;box-shadow:0 6px 24px #0008";
   bar.innerHTML = `<b style="color:#3ddc84">✎ Bewerken</b><span id="ed-n" style="color:#9aa0a8">klik tekst · sleep blok · hoek = groter/kleiner</span>
     ${window.GENERAL ? `<button id="ed-web" type="button">+ Web-app</button>` : ""}
+    <label title="accentkleur" style="display:flex;align-items:center;gap:3px">🎨<input id="th-accent" type="color" style="width:26px;height:22px;padding:0;border:0;background:none"></label>
+    <label title="achtergrond" style="display:flex;align-items:center;gap:3px">▢<input id="th-bg" type="color" style="width:26px;height:22px;padding:0;border:0;background:none"></label>
     <button id="ed-save" type="button" style="background:#3ddc84;color:#0b2414;border:0;font-weight:700">Opslaan</button>
     <button id="ed-off" type="button">Uitloggen</button>`;
   document.addEventListener("DOMContentLoaded", () => document.body.appendChild(bar));
@@ -133,6 +135,14 @@
     } else saveLayout();
   });
 
+  document.addEventListener("DOMContentLoaded", () => {
+    const cs = getComputedStyle(document.documentElement), site = window.GENERAL ? "gen" : "cr";
+    for (const k of ["accent", "bg"]) {
+      const inp = document.getElementById("th-" + k); if (!inp) continue;
+      inp.value = (cs.getPropertyValue("--" + k).trim() || "#000000").slice(0, 7);
+      inp.oninput = () => { document.documentElement.style.setProperty("--" + k, inp.value); edits.set("!theme|" + site + "|" + k, inp.value); count(); };
+    }
+  });
   let timer = null, busy = false;
   function count() {
     document.getElementById("ed-n").textContent = edits.size ? `${edits.size} wijziging(en)…` : "klik tekst · sleep blok · hoek = groter/kleiner · × = weg";

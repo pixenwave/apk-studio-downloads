@@ -68,6 +68,11 @@ module.exports = async (req, res) => {
         }
         continue;
       }
+      if (slug === "!theme") { // colours per site: "!theme|cr|accent" = "#rrggbb"
+        if (!["cr", "gen"].includes(field) || !["accent", "bg", "card", "text"].includes(l) || !/^#[0-9a-f]{6}$/i.test(String(val))) continue;
+        data.theme = data.theme || {}; (data.theme[field] = data.theme[field] || {})[l] = String(val);
+        continue;
+      }
       if (slug === "!removed") { // fully deleted blocks (all sites): JSON array of block ids
         let arr; try { arr = JSON.parse(val); } catch (e) { continue; }
         if (Array.isArray(arr)) data.removed = [...new Set(arr.map(String).filter(x => /^[a-z0-9:A-Z-]+$/.test(x)))];

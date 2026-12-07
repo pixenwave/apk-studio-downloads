@@ -693,10 +693,10 @@
   "layout": {
     "order": [
       "hangar",
-      "t:orSingle",
       "anvil",
       "appickett",
       "apprianpickett",
+      "t:orSingle",
       "archiveroulette-mac",
       "archiveroulette",
       "blockbloom",
@@ -720,10 +720,6 @@
         4,
         2
       ],
-      "t:orSingle": [
-        3,
-        3
-      ],
       "anvil": [
         1,
         2
@@ -735,6 +731,10 @@
       "apprianpickett": [
         1,
         2
+      ],
+      "t:orSingle": [
+        3,
+        3
       ],
       "archiveroulette-mac": [
         2,

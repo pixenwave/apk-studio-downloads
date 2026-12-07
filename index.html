@@ -6,6 +6,7 @@
 <title>Claude Roulette - android apps by Studio Pixenwave</title>
 <meta name="theme-color" content="#111214">
 <link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <header>
@@ -73,7 +74,7 @@ function draw(apps, status, isErr) {
     if (b.kind === "text") return `<div class="blk txt${pfOff}${HIDE.has(b.id) ? " gone" : ""}" data-bid="${b.id}" style="${span}"><h2 class="sect">${tt(b.id.slice(2))}</h2></div>`;
     const g = b.g, l = g.files[0], news = txt(g.changes[l.version]);
     const hidden = (isPin(g) ? pfOff : !shownSlugs.has(g.slug) ? " filtered" : "");
-    return `<div class="blk app${isPin(g) ? " pinned" : ""}${hidden}${HIDE.has(g.slug) ? " gone" : ""}" data-bid="${g.slug}" data-slug="${g.slug}" style="${span}">
+    return `<div class="blk app${isPin(g) ? " pinned" : ""}${g.wide ? " wide" : ""}${hidden}${HIDE.has(g.slug) ? " gone" : ""}" data-bid="${g.slug}" data-slug="${g.slug}" style="${span}">
       <a class="tlink" href="/${g.slug}" draggable="false"><img class="icon" src="/icons/${g.base || g.slug}.svg" alt="" draggable="false" onerror="this.style.visibility='hidden'">
         <span class="tx"><span class="name" data-edit="${g.slug}|name">${esc(g.name)}</span>
         ${txt(g.short) ? `<span class="short">${esc(txt(g.short))}</span>` : ""}

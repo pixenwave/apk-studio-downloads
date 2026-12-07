@@ -190,3 +190,4 @@ body.general .stats span { font:600 10px/1.2 ui-monospace,Menlo,monospace; lette
 #adm-toggle i::after { content:""; position:absolute; left:3px; top:3px; width:14px; height:14px; border-radius:50%; background:#fff; transition:transform .2s; }
 #adm-toggle input:checked + i { background:#3ddc84; }
 #adm-toggle input:checked + i::after { transform:translateX(14px); }
+.blk.wide .short { display:block; font-size:12px; color:var(--muted); }

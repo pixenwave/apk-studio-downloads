@@ -36,6 +36,8 @@ APPS = [
      "ArchiveRoulette for Android."),
     ("movements", "Movements", "Movements", None,
      "The original Movements app (also included inside Playground)."),
+    ("upward", "Upward", "Upward", None,
+     "Mood journal on the emotional guidance scale: find where you are, write or draw about it, step up one level at a time."),
     ("fileplayer2", "FilePlayer 2", "FilePlayer", lambda v: v[0] >= 3,
      "Media player for your own files, with background playback."),
     ("fileplayer", "FilePlayer", "FilePlayer", lambda v: v[0] < 3,

@@ -398,13 +398,7 @@
       "name": "Movements 2",
       "match": "^Movements2-",
       "group": "life",
-      "short": {
-        "nl": "Stemmingsdagboek, tweede versie.",
-        "en": "Mood journal, second version.",
-        "de": "Stimmungstagebuch, zweite Version.",
-        "fr": "Journal d'humeur, deuxième version.",
-        "es": "Diario de ánimo, segunda versión."
-      }
+      "hidden": true
     },
     "baobapp": {
       "name": "XAIV's BAOBAPP",
@@ -704,6 +698,27 @@
         "1.0.0": {
           "nl": "eerste versie",
           "en": "first release"
+        }
+      }
+    },
+    "upward": {
+      "name": "Upward",
+      "match": "^Upward-",
+      "group": "life",
+      "short": {
+        "nl": "Kies waar je zit op de schaal, schrijf of teken erover en zet stap voor stap een niveau omhoog.",
+        "en": "Find where you are on the scale, write or draw about it, then step up one level at a time.",
+        "de": "Finde deinen Platz auf der Skala, schreibe oder zeichne darüber und gehe Stufe für Stufe nach oben.",
+        "fr": "Trouve où tu es sur l'échelle, écris ou dessine, puis monte d'un niveau à la fois.",
+        "es": "Encuentra dónde estás en la escala, escribe o dibuja y sube un nivel cada vez."
+      },
+      "changes": {
+        "2.1.0": {
+          "nl": "nieuwe naam (was Movements 2) · inkt zichtbaar in donkere modus",
+          "en": "new name (was Movements 2) · ink visible in dark mode",
+          "de": "neuer Name (war Movements 2) · Tinte im Dunkelmodus sichtbar",
+          "fr": "nouveau nom (ex-Movements 2) · encre visible en mode sombre",
+          "es": "nuevo nombre (antes Movements 2) · tinta visible en modo oscuro"
         }
       }
     }

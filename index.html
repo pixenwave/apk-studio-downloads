@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Claude Roulette - android apps by Studio Pixenwave</title>
+<title>Claude Roulette APK Collection</title>
 <meta name="theme-color" content="#111214">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <header>
-  <div class="bar"><h1 class="site">Claude Roulette - android apps by Studio Pixenwave</h1><span id="langs"></span></div>
+  <div class="bar"><h1 class="site">Claude Roulette APK Collection</h1><span id="langs"></span></div>
   
 </header>
 <main id="grid"></main>
@@ -66,11 +66,17 @@ function draw(apps, status, isErr) {
   const pos = (b, i) => { if (b.kind === "app" && !isPin(b.g)) return 1e4 + i; const k = ord.indexOf(b.id); return k < 0 ? 1e4 + i : k; }; // apps always A–Z
   blocks.forEach((b, i) => { b.p = pos(b, i); const sz = sizes[b.id]; if (sz) { b.w = sz[0]; b.h = sz[1]; } });
   blocks.sort((x, y) => x.p - y.p);
+  if (window.GENERAL) { // general site: one section per platform, APKs first under "All pixenwave APKs" (same APKs as clauderoulette.vercel.app)
+    const secs = PF.map(k => ({ k, list: blocks.filter(b => b.kind === "app" && b.g.platform === k) })).filter(x => x.list.length);
+    secs.forEach(x => x.list.sort((a, b) => (b.g.pinned - a.g.pinned) || (a.p - b.p))); // Hangar (pinned) leads the APKs
+    blocks.splice(0, blocks.length, ...secs.flatMap(x => [{ id: "t:sec" + x.k, kind: "text", pf: x.k, w: 99, h: 1 }, ...x.list]));
+  }
   for (let i = blocks.length - 1; i >= 0; i--) if (GONE.has(blocks[i].id) || (!window.EDIT && HIDE.has(blocks[i].id))) blocks.splice(i, 1);
 
   const block = b => {
     const span = `grid-column:span min(${b.w}, var(--cols));grid-row:span ${b.h}`;
     const pfOff = window.GENERAL && sel && sel !== "apk" ? " filtered" : "";
+    if (b.kind === "text" && b.pf) return `<div class="blk txt${selPf && selPf !== b.pf ? " filtered" : ""}" data-bid="${b.id}" style="${span}"><h2 class="sect">${tt(b.id.slice(2))}${b.pf === "apk" ? ` <a class="crlink" href="https://clauderoulette.vercel.app" target="_blank" rel="noopener" draggable="false">${tt("crLink")}</a>` : ""}</h2></div>`;
     if (b.kind === "text") return `<div class="blk txt${pfOff}${HIDE.has(b.id) ? " gone" : ""}" data-bid="${b.id}" style="${span}"><h2 class="sect">${tt(b.id.slice(2))}</h2></div>`;
     const g = b.g, l = g.files[0], news = txt(g.changes[l.version]);
     const hidden = (isPin(g) ? pfOff : !shownSlugs.has(g.slug) ? " filtered" : "");

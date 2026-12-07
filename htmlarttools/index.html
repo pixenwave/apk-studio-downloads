@@ -30,7 +30,9 @@ h1 { margin:0; font-size:clamp(26px,4vw,40px); letter-spacing:-.02em; background
 h1 b { -webkit-text-fill-color:var(--acc); }
 .sub { color:var(--muted); margin:4px 0 16px; font-size:14px; }
 .sub a { color:var(--acc); text-decoration:none; }
-#q { width:100%; max-width:360px; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); font:inherit; margin-bottom:16px; }
+.bar { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+#q { flex:1 1 220px; max-width:360px; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); font:inherit; }
+#sort { padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); font:600 13px/1 ui-monospace,Menlo,monospace; cursor:pointer; }
 #grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; }
 .tool { position:relative; display:flex; flex-direction:column; justify-content:flex-end; aspect-ratio:4/3; padding:12px; border-radius:14px; border:1px solid var(--line);
   cursor:pointer; overflow:hidden; color:#fff; text-align:left; font:inherit; transition:transform .15s, border-color .15s; }
@@ -48,7 +50,8 @@ h1 b { -webkit-text-fill-color:var(--acc); }
   <section id="home" class="view on">
     <h1><b>◆</b> HTML Art Tools</h1>
     <p class="sub">Generative toys, particles and visual systems. Open as many as you like, each in its own tab. · <a href="https://pixenwave.vercel.app">pixenwave</a></p>
-    <input id="q" type="search" placeholder="Search tools…" autocomplete="off">
+    <div class="bar"><input id="q" type="search" placeholder="Search tools…" autocomplete="off">
+      <button id="sort" type="button" title="sort">A–Z</button></div>
     <div id="grid"></div>
     <p class="foot" id="count"></p>
   </section>
@@ -58,7 +61,8 @@ h1 b { -webkit-text-fill-color:var(--acc); }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const hue = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h) % 360; };
 const tabs = document.getElementById("tabs"), views = document.getElementById("views");
-let TOOLS = [];
+let TOOLS = [], bydate = false;
+const fmtDate = d => d ? new Date(d).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "";
 function show(id) {
   tabs.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
   views.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.dataset.id === id || (id === "home" && v.id === "home")));
@@ -93,10 +97,11 @@ tabs.addEventListener("click", e => {
 });
 tabs.addEventListener("auxclick", e => { const b = e.target.closest("button:not(.home)"); if (b && e.button === 1) close(b.dataset.id); });
 function draw(q = "") {
-  const list = TOOLS.filter(t => !q || t.title.toLowerCase().includes(q.toLowerCase()));
+  const list = TOOLS.filter(t => !q || t.title.toLowerCase().includes(q.toLowerCase()))
+    .sort((a, b) => bydate ? (b.date || "").localeCompare(a.date || "") : a.title.localeCompare(b.title, undefined, { sensitivity: "base", numeric: true }));
   document.getElementById("grid").innerHTML = list.map(t => { const h = hue(t.title + t.file);
     return `<button class="tool" data-file="${esc(t.file)}" style="background:radial-gradient(circle at 30% 20%, hsl(${h} 85% 60% / .9), transparent 60%), radial-gradient(circle at 80% 90%, hsl(${(h + 90) % 360} 80% 50% / .8), transparent 55%), #111">
-      <span class="new" title="open in a new browser tab">↗</span><span class="t">${esc(t.title)}</span><span class="m">${Math.max(1, Math.round((t.size || 0) / 1024))} KB</span></button>`; }).join("");
+      <span class="new" title="open in a new browser tab">↗</span><span class="t">${esc(t.title)}</span><span class="m">${fmtDate(t.date)} · ${Math.max(1, Math.round((t.size || 0) / 1024))} KB</span></button>`; }).join("");
   document.getElementById("count").textContent = `${list.length} tools`;
 }
 document.getElementById("grid").addEventListener("click", e => {
@@ -105,8 +110,9 @@ document.getElementById("grid").addEventListener("click", e => {
   open(t);
 });
 document.getElementById("q").addEventListener("input", e => draw(e.target.value));
+document.getElementById("sort").onclick = e => { bydate = !bydate; e.target.textContent = bydate ? "newest" : "A–Z"; draw(document.getElementById("q").value); };
 fetch("tools.json", { cache: "no-cache" }).then(r => r.json()).then(list => {
-  TOOLS = list.sort((a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: "base", numeric: true }));
+  TOOLS = list;
   draw();
   // restore tabs from #a,b,c@active
   const [ids, act] = decodeURIComponent(location.hash.slice(1)).split("@");

@@ -57,8 +57,9 @@ module.exports = async (req, res) => {
       const [slug, field, l] = String(key).split("|");
       if (!slug || !field) continue;
       if (slug === "!layout") { // bento: "!layout|order" = [block ids], "!layout|size" = {id: [w, h]}
-        let v; try { v = JSON.parse(val); } catch (e) { continue; }
         data.layout = data.layout || {};
+        if (field === "sort") { if (["az", "new", "custom"].includes(String(val))) data.layout.sort = String(val); continue; }
+        let v; try { v = JSON.parse(val); } catch (e) { continue; }
         if (field === "order" && Array.isArray(v)) data.layout.order = v.map(String).filter(x => /^[a-z0-9:A-Z-]+$/.test(x));
         if (field === "size" && v && typeof v === "object") {
           const out = {};

@@ -27,75 +27,81 @@ function draw(apps, status, isErr) {
   msg.className = isErr ? "err" : ""; msg.textContent = status;
   if (window.GENERAL) { document.querySelectorAll("h1.site").forEach(h => h.innerHTML = `<span class="logo">${tt("logo")}</span> ${tt("genTitle")}<small>${tt("genTag")} <a class="pfi" href="#apk" title="Android" aria-label="Android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg></a><a class="pfi" href="#mac" title="Mac" aria-label="Mac"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M9 18.5h6l.8 2H8.2z"/><rect x="6.5" y="20" width="11" height="1.6" rx=".8" fill="currentColor"/></svg></a></small>`); document.title = t("genTitle"); }
   else { applySiteTitle(); document.title = t("siteTitle"); }
-  const SITE = window.GENERAL ? "gen" : "cr", HIDE = new Set(((window.HIDE || {})[SITE]) || []);
+  const SITE = "gen", HIDE = new Set(((window.HIDE || {})[SITE]) || []);
   const GONE = new Set(window.REMOVED || []); // fully deleted blocks: gone on every site, also in edit mode
   if (apps) apps = apps.filter(g => !GONE.has(g.slug) && (window.EDIT || !HIDE.has(g.slug)));
   const grid = document.getElementById("grid");
   if (!apps) { grid.innerHTML = ""; return; }
   if (!apps.length) { msg.textContent = t("none"); grid.innerHTML = ""; return; }
-  const rnd = (str, n) => { let h = 0; for (const ch of str + n) h = (h * 31 + ch.charCodeAt(0)) | 0; return (h >>> 0) % 1000 / 1000; };
-  // ---- categories (chips filter) ----
-  const groups = (window.META_GROUPS || []);
-  const used = groups.filter(gr => apps.some(g => !g.pinned && g.group === gr.key));
-  const other = apps.filter(g => !g.pinned && !groups.some(gr => gr.key === g.group));
-  const all = used.map(gr => ({ key: gr.key, title: txt(gr.name), apps: apps.filter(g => !g.pinned && g.group === gr.key) }));
-  if (other.length) all.push({ key: "_other", title: groups.length ? t("otherGroup") : "", apps: other });
-  const sel = decodeURIComponent(location.hash.slice(1));
-  const shownSlugs = window.GENERAL
-    ? new Set(apps.filter(g => !sel || !window.PLATFORMS.includes(sel) || g.platform === sel).map(g => g.slug))
-    : new Set(all.filter(sec => !sel || sec.key === sel).flatMap(sec => sec.apps.map(g => g.slug)));
-  const PF = window.PLATFORMS, selPf = window.GENERAL && PF.includes(sel) ? sel : "";
+  // ---- filters: #apk, #image, #apk+image (platform and/or type) ----
+  const PF = window.PLATFORMS, groups = (window.META_GROUPS || []);
+  const grpOf = g => groups.some(gr => gr.key === g.group) ? g.group : "_other";
+  const parts = decodeURIComponent(location.hash.slice(1)).split("+").filter(Boolean);
+  const selPf = parts.find(x => PF.includes(x)) || "", selGrp = parts.find(x => x === "_other" || groups.some(gr => gr.key === x)) || "";
+  const href = (pf, gr) => "#" + [pf, gr].filter(Boolean).map(encodeURIComponent).join("+");
+  const shows = g => (g.pinned && g.platform === "apk" && !selGrp ? !selPf || selPf === "apk" : (!selPf || g.platform === selPf) && (!selGrp || grpOf(g) === selGrp));
   const pfCount = k => apps.filter(g => g.platform === k).length;
-  const chips = window.GENERAL ? `<nav class="chips pf">${[["", tt("allApps"), apps.length], ...PF.map(k => [k, tt("pf" + k), pfCount(k)])].filter(x => x[2]).map(([k, n, cnt]) =>
-    `<a href="#${k}" class="${k === selPf ? "on" : ""}" draggable="false">${n}<i>${cnt}</i></a>`).join("")}</nav>` : all.length > 1 ? `<nav class="chips">${[["", null], ...all.map(sec => [sec.key, sec.title])].map(([k, n]) =>
-    `<a href="#${encodeURIComponent(k)}" class="${k === sel ? "on" : ""}" ${k ? `data-gedit="${k}"` : ""} draggable="false">${n === null ? tt("allApps") : esc(n)}</a>`).join("")}</nav>` : "";
+  const inPf = apps.filter(g => !selPf || g.platform === selPf);
+  const usedGroups = [...groups.filter(gr => inPf.some(g => !g.pinned && g.group === gr.key)), ...(inPf.some(g => !g.pinned && grpOf(g) === "_other") ? [{ key: "_other", other: true }] : [])];
+  const grName = gr => gr.other ? tt("otherGroup") : `<span data-gedit="${gr.key}">${esc(txt(gr.name))}</span>`;
+  const chips = `<nav class="chips pf">${[["", tt("allApps"), apps.length], ...PF.map(k => [k, tt("pf" + k), pfCount(k)])].filter(x => x[2]).map(([k, n, cnt]) =>
+    `<a href="${href(k, selGrp)}" class="${k === selPf ? "on" : ""}" draggable="false">${n}<i>${cnt}</i></a>`).join("")}</nav>`
+    + (usedGroups.length > 1 ? `<nav class="chips grp"><a href="${href(selPf, "")}" class="${!selGrp ? "on" : ""}" draggable="false">${tt("typeAll")}</a>${usedGroups.map(gr =>
+    `<a href="${href(selPf, gr.key)}" class="${gr.key === selGrp ? "on" : ""}" ${gr.other ? "" : `data-gedit="${gr.key}"`} draggable="false">${gr.other ? tt("otherGroup") : esc(txt(gr.name))}<i>${inPf.filter(g => !g.pinned && grpOf(g) === gr.key).length}</i></a>`).join("")}</nav>` : "");
 
   const vers = apps.reduce((n, g) => n + g.files.length, 0);
   const latest = apps.reduce((m, g) => g.files[0].date > m ? g.files[0].date : m, "");
-  const stats = window.GENERAL ? `<div class="stats">${PF.map(k => [pfCount(k), k]).filter(x => x[0]).map(([n, k]) =>
-    `<div><b>${n}</b><span>${tt("st" + k)}</span></div>`).join("")}<div><b>${vers}</b><span>${tt("vers")}</span></div>${latest ? `<div><b>${esc(span(latest) || "0m")}</b><span>${tt("lastUpdate")}</span></div>` : ""}</div>` : "";
+  const stats = `<div class="stats">${PF.map(k => [pfCount(k), k]).filter(x => x[0]).map(([n, k]) =>
+    `<div><b>${n}</b><span>${tt("st" + k)}</span></div>`).join("")}<div><b>${vers}</b><span>${tt("vers")}</span></div>${latest ? `<div><b>${esc(span(latest) || "0m")}</b><span>${tt("lastUpdate")}</span></div>` : ""}</div>`;
   // ---- blocks (bento grid). Sizes in grid units: w = columns, h = half-rows. Layout from apps.json "layout". ----
-  const L = window.LAYOUT || {}, sizes = L.size || {};
-  const isPin = g => g.pinned && !window.GENERAL;
-  const pinned = apps.filter(isPin), rest = apps.filter(g => !isPin(g)).sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base", numeric: true }));
+  // One section per platform (Hangar first, then APKs, Mac, Web); inside a section the apps are grouped by type.
+  // Order inside a type: layout.sort = "az" (default) | "new" (newest update first) | "custom" (admin drag order).
+  const L = window.LAYOUT || {}, sizes = L.size || {}, ord = L.order || window.APP_ORDER || [], mode = L.sort || "az";
+  const byName = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base", numeric: true });
+  const cmp = mode === "new" ? (a, b) => new Date(b.files[0].date) - new Date(a.files[0].date) || byName(a, b)
+    : mode === "custom" ? (a, b) => { const x = ord.indexOf(a.slug), y = ord.indexOf(b.slug); return (x < 0 ? 1e4 : x) - (y < 0 ? 1e4 : y) || byName(a, b); } : byName;
+  const appBlk = g => { const b = { id: g.slug, kind: "app", g, w: g.wide ? 2 : 1, h: 2 }; const sz = sizes[b.id]; if (sz) { b.w = sz[0]; b.h = sz[1]; } return b; };
   const blocks = [];
-  if (pinned.length) blocks.push({ id: "t:allInOne", kind: "text", w: 99, h: 1 }, ...pinned.map(g => ({ id: g.slug, kind: "app", g, w: 4, h: 2 })),
-                                 { id: "t:orSingle", kind: "text", w: 99, h: 1 });
-  blocks.push(...rest.map(g => ({ id: g.slug, kind: "app", g, w: g.wide ? 2 : 1, h: 2 }))); // apps.json "wide": double width, shows the short line
-  const ord = L.order || window.APP_ORDER || [];
-  const pos = (b, i) => { if (b.kind === "app" && !isPin(b.g)) return 1e4 + i; const k = ord.indexOf(b.id); return k < 0 ? 1e4 + i : k; }; // apps always A–Z
-  blocks.forEach((b, i) => { b.p = pos(b, i); const sz = sizes[b.id]; if (sz) { b.w = sz[0]; b.h = sz[1]; } });
-  blocks.sort((x, y) => x.p - y.p);
-  if (window.GENERAL) { // general site: one section per platform, APKs first under "All pixenwave APKs" (same APKs as clauderoulette.vercel.app)
-    const secs = PF.map(k => ({ k, list: blocks.filter(b => b.kind === "app" && b.g.platform === k) })).filter(x => x.list.length);
-    // the all-in-one APK (Hangar, pinned) is its own item above the APK list
-    const solo = blocks.filter(b => b.kind === "app" && b.g.pinned && b.g.platform === "apk");
-    secs.forEach(x => x.list = x.list.filter(b => !solo.includes(b)));
-    solo.forEach(b => { b.h = Math.max(b.h, 3); b.w = Math.max(b.w, 4); }); // room for the "N apps in 1 APK" line
-    if (solo.length) secs.unshift({ k: "hangar", pf: "apk", list: solo });
-    blocks.splice(0, blocks.length, ...secs.filter(x => x.list.length).flatMap(x => [{ id: "t:sec" + x.k, kind: "text", pf: x.pf || x.k, link: x.k === "hangar" || x.k === "apk", w: 99, h: 1 }, ...x.list]));
+  const solo = apps.filter(g => g.pinned && g.platform === "apk");
+  if (solo.length) {
+    blocks.push({ id: "t:sechangar", kind: "text", pf: "apk", link: !window.CR_HOST, w: 99, h: 1 });
+    solo.forEach(g => { const b = appBlk(g); b.h = Math.max(b.h, 3); b.w = Math.max(b.w, 4); blocks.push(b); });
+    blocks.push({ id: "t:howto", kind: "howto", w: 99, h: 1 });
+  }
+  for (const k of PF) {
+    const list = apps.filter(g => g.platform === k && !solo.includes(g));
+    if (!list.length) continue;
+    blocks.push({ id: "t:sec" + k, kind: "text", pf: k, link: k === "apk" && !window.CR_HOST && !solo.length, w: 99, h: 1 });
+    const gs = [...groups, { key: "_other", other: true }].map(gr => ({ gr, l: list.filter(g => grpOf(g) === gr.key).sort(cmp) })).filter(x => x.l.length);
+    for (const { gr, l } of gs) {
+      if (gs.length > 1) blocks.push({ id: "g:" + k + ":" + gr.key, kind: "grp", gr, pf: k, w: 99, h: 1 });
+      blocks.push(...l.map(appBlk));
+    }
   }
   for (let i = blocks.length - 1; i >= 0; i--) if (GONE.has(blocks[i].id) || (!window.EDIT && HIDE.has(blocks[i].id))) blocks.splice(i, 1);
+  const visible = new Set(blocks.filter(b => b.kind === "app" && shows(b.g)).map(b => b.g.slug));
+  const pfVisible = k => blocks.some(b => b.kind === "app" && b.g.platform === k && visible.has(b.g.slug));
 
   const block = b => {
     const span = `grid-column:span min(${b.w}, var(--cols));grid-row:span ${b.h}`;
-    const pfOff = window.GENERAL && sel && sel !== "apk" ? " filtered" : "";
-    if (b.kind === "text" && b.pf) return `<div class="blk txt${selPf && selPf !== b.pf ? " filtered" : ""}" data-bid="${b.id}" style="${span}"><h2 class="sect">${tt(b.id.slice(2))}${b.link ? ` <a class="crlink" href="https://clauderoulette.vercel.app" target="_blank" rel="noopener" draggable="false">${tt("crLink")}</a>` : ""}</h2></div>`;
-    if (b.kind === "text") return `<div class="blk txt${pfOff}${HIDE.has(b.id) ? " gone" : ""}" data-bid="${b.id}" style="${span}"><h2 class="sect">${tt(b.id.slice(2))}</h2></div>`;
+    const gone = HIDE.has(b.id) ? " gone" : "";
+    if (b.kind === "howto") return `<details class="blk txt howto${pfVisible("apk") && !selGrp ? "" : " filtered"}" data-bid="${b.id}" style="grid-column:1/-1"${/Android/i.test(navigator.userAgent) && !localStorage.getItem("howSeen") ? " open" : ""}><summary>${tt("howTitle")}</summary><ol>${[1, 2, 3, 4, 5].map(n => `<li>${tt("how" + n)}</li>`).join("")}</ol><p>${tt("howMac")}<br>${tt("howIos")}</p></details>`;
+    if (b.kind === "grp") return `<div class="blk txt grp${blocks.some(x => x.kind === "app" && x.g.platform === b.pf && grpOf(x.g) === b.gr.key && visible.has(x.g.slug)) ? "" : " filtered"}${gone}" data-bid="${b.id}" data-grp="${b.gr.other ? "" : b.gr.key}" style="${span}"><h3 class="sect sub">${grName(b.gr)}</h3></div>`;
+    if (b.kind === "text") return `<div class="blk txt${b.id === "t:sechangar" ? (selGrp || (selPf && selPf !== "apk") ? " filtered" : "") : pfVisible(b.pf) ? "" : " filtered"}${gone}" data-bid="${b.id}" style="${span}"><h2 class="sect">${tt(b.id.slice(2))}${b.link ? ` <a class="crlink" href="https://clauderoulette.vercel.app" target="_blank" rel="noopener" draggable="false">${tt("crLink")}</a>` : ""}</h2></div>`;
     const g = b.g, l = g.files[0], news = txt(g.changes[l.version]);
-    const hidden = (isPin(g) ? pfOff : !shownSlugs.has(g.slug) ? " filtered" : "");
-    return `<div class="blk app${isPin(g) ? " pinned" : ""}${g.wide ? " wide" : ""}${hidden}${HIDE.has(g.slug) ? " gone" : ""}" data-bid="${g.slug}" data-slug="${g.slug}" style="${span}">
+    return `<div class="blk app${g.pinned ? " pinned" : ""}${g.wide ? " wide" : ""}${visible.has(g.slug) ? "" : " filtered"}${gone}" data-bid="${g.slug}" data-slug="${g.slug}" style="${span}">
       <a class="tlink" href="/${g.slug}" draggable="false"><img class="icon" src="/icons/${g.base || g.slug}.svg" alt="" draggable="false" onerror="this.style.visibility='hidden'">
         <span class="tx"><span class="name" data-edit="${g.slug}|name">${esc(g.name)}</span>
         ${txt(g.short) ? `<span class="short">${esc(txt(g.short))}</span>` : ""}
-        ${g.defines && g.defines.apps ? `<span class="defines" title="${esc(g.defines.apps.join(" · "))}"><b>${esc(t("defines").replace("{n}", g.defines.apps.length))}</b>${window.GENERAL ? `<span>${esc(t("inCollection"))}</span>` : ""}</span>` : ""}
+        ${g.defines && g.defines.apps ? `<span class="defines" title="${esc(g.defines.apps.join(" · "))}"><b>${esc(t("defines").replace("{n}", g.defines.apps.length))}</b><span>${esc(t("inCollection"))}</span></span>` : ""}
         ${news ? `<span class="news">${news.split(/\s*·\s*/).map(k => `<span class="kw">${esc(k)}</span>`).join("")}</span>` : ""}</span></a>
-      ${window.GENERAL || g.platform !== "apk" ? `<span class="pfb pf-${g.platform}">${g.platform === "apk" ? "APK" : g.platform === "html" ? "WEB" : "MAC"}</span>` : ""}
+      <span class="pfb pf-${g.platform}">${g.platform === "apk" ? "APK" : g.platform === "html" ? "WEB" : "MAC"}</span>
       ${l.web ? `<a class="dl" href="${esc(l.url)}" target="_blank" rel="noopener" draggable="false">↗<span class="sz"> ${esc(t("open"))}</span></a>`
               : `<a class="dl" href="${esc(l.url)}" download draggable="false" title="${esc(l.name)} · ${mb(l.size)}">↓<span class="sz"> ${mb(l.size)}</span></a>`}</div>`;
   };
   grid.innerHTML = stats + chips + `<div class="bento">${blocks.map(block).join("")}</div>`;
   fitBento();
+  const how = grid.querySelector(".howto"); if (how) how.ontoggle = () => { if (!how.open) localStorage.setItem("howSeen", "1"); fitBento(); };
   if (window.EDIT) window.EDIT.decorate();
 }
 // square-ish cells: row height follows column width (h is in half-rows)
@@ -103,7 +109,15 @@ function fitBento() {
   const el = document.querySelector(".bento"); if (!el) return;
   const cols = parseInt(getComputedStyle(el).getPropertyValue("--cols")) || 6, gap = 10;
   const cw = (el.clientWidth - gap * (cols - 1)) / cols;
-  el.style.setProperty("--row", Math.max(40, (cw - gap) / 2) + "px");
+  const row = Math.max(40, (cw - gap) / 2);
+  el.style.setProperty("--row", row + "px");
+  // the install help grows with its text: give it as many grid rows as it needs
+  // the Hangar block grows when its text doesn't fit (narrow phones, long names)
+  el.querySelectorAll(".blk.app.pinned").forEach(b => {
+    const base = +(b.dataset.h ||= (/span (\d+)/.exec(b.style.gridRow) || [0, 3])[1]); b.style.gridRow = `span ${base}`;
+    const tl = b.querySelector(".tlink"); if (tl.scrollHeight > tl.clientHeight + 1) b.style.gridRow = `span ${Math.max(base, Math.ceil((tl.scrollHeight + 44 + gap) / (row + gap)))}`;
+  });
+  el.querySelectorAll(".howto").forEach(h => { h.style.gridRow = "span 1"; h.style.gridRow = `span ${Math.max(1, Math.ceil((h.scrollHeight + gap) / (row + gap)))}`; });
 }
 window.addEventListener("resize", fitBento);
 langSwitch(() => draw());

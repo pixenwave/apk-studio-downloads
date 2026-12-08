@@ -199,3 +199,22 @@ body.general .stats span { font:600 10px/1.2 ui-monospace,Menlo,monospace; lette
 h1.site .pfi { display:inline-flex; vertical-align:-4px; margin-left:6px; color:var(--accent); -webkit-text-fill-color:currentColor; }
 h1.site .pfi svg { width:20px; height:20px; }
 h1.site .pfi:hover { opacity:.75; }
+
+/* ---- merged site (2026-12-08): type sub-headings, type chips, install help ---- */
+.chips.grp { margin-top:2px; }
+.chips.grp a { font-size:12px; padding:4px 10px; }
+.chips.grp a i { font-style:normal; font-size:10px; opacity:.6; margin-left:5px; }
+.sect.sub { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0; }
+.blk.grp { align-items:flex-end; padding-bottom:2px; }
+.blk.howto { container-type:normal; display:block; background:color-mix(in srgb, var(--accent) 8%, var(--card)); border:1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius:14px; padding:10px 14px; font-size:14px; overflow:hidden; }
+.blk.howto summary { cursor:pointer; font-weight:700; color:var(--accent); list-style:none; }
+.blk.howto summary::before { content:"? "; display:inline-block; width:20px; height:20px; border-radius:50%; background:var(--accent); color:var(--accent-text); text-align:center; line-height:20px; font-size:13px; margin-right:6px; }
+.blk.howto ol { margin:8px 0 4px; padding-left:22px; } .blk.howto li { margin:3px 0; }
+.blk.howto p { margin:6px 0 0; color:var(--muted); font-size:13px; }
+.blk.app.pinned .name { -webkit-line-clamp:3; }
+/* Hangar block: long name wraps fully, download button sits bottom-right so it never covers the text */
+.blk.app.pinned .tx { padding-right:0; }
+.blk.app.pinned .name { -webkit-line-clamp:4; font-size:clamp(14px, 5.2cqw, 22px); }
+.blk.app.pinned .dl { top:auto; bottom:10px; right:10px; }
+.blk.app.pinned .tlink { padding-bottom:52px; align-items:flex-start; }
+.blk.app.pinned .defines span { white-space:normal; }

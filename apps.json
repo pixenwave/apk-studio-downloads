@@ -371,11 +371,11 @@
       "match": "^ClaudeRoulette-",
       "group": "suites",
       "short": {
-        "nl": "De hele Mac-suite op je telefoon.",
-        "en": "The whole Mac suite on your phone.",
-        "de": "Die ganze Mac-Suite auf dem Handy.",
-        "fr": "Toute la suite Mac sur ton téléphone.",
-        "es": "Toda la suite de Mac en tu móvil."
+        "nl": "De hele Mac-suite op je telefoon, met de 7 glitch-tools.",
+        "en": "The whole Mac suite on your phone, including the 7 glitch tools.",
+        "de": "Die ganze Mac-Suite auf dem Handy, mit den 7 Glitch-Tools.",
+        "fr": "Toute la suite Mac sur ton téléphone, avec les 7 outils glitch.",
+        "es": "Toda la suite de Mac en tu móvil, con las 7 herramientas glitch."
       },
       "about": {
         "nl": "Generatief spelen met je eigen beelden: collage, palet, cadavre exquis, zeven glitch-tools, rekenruis, Zaadje, Limitation en Free the Pixels. Plus Radio Roulette, Beeldtaal, de archiefbrowser en Archive Stats. Alles wat je maakt gaat terug in de mix.",

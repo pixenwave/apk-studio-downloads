@@ -730,6 +730,15 @@
         "en": "Bit Rot on its own: raw pixel bytes rot with bit flips, copied chunks and repeating patterns, with every slider. The wheel picks the image."
       },
       "group": "image"
+    },
+    "scrollop": {
+      "name": "scrollOP",
+      "match": "^scrollOP-",
+      "short": {
+        "nl": "Op-art uit je eigen beeld: lijnen die meebuigen met het licht en dikker worden in het donker, zes patronen, 17 sliders, live scrollen en GIF-lussen.",
+        "en": "Op-art from your own image: lines that bend with the light and thicken in the dark, six patterns, 17 sliders, live scrolling and GIF loops."
+      },
+      "group": "image"
     }
   },
   "groups": {

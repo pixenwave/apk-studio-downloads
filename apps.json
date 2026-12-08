@@ -748,6 +748,15 @@
         "en": "Collage Roulette, BAOBAPP edition: every collage you make goes back into the pool, with two extra recipes, Baobab and Feed."
       },
       "group": "image"
+    },
+    "upscaleroulette": {
+      "name": "Upscale Roulette",
+      "match": "^UpscaleRoulette-",
+      "short": {
+        "nl": "Elke offline manier om een beeld groter of kleiner te maken, naast elkaar, tot 4096 x 2160: Lanczos, MetalFX, pixelart en meer, plus vervaging, JPEG-kraak en 4 pixels.",
+        "en": "Every offline way to make an image bigger or smaller, side by side, up to 4096 x 2160: Lanczos, MetalFX, pixel art and more, plus blur, JPEG crunch and 4-pixel downscales."
+      },
+      "group": "image"
     }
   },
   "groups": {

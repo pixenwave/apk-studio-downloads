@@ -721,6 +721,15 @@
           "es": "nuevo nombre (antes Movements 2) · tinta visible en modo oscuro"
         }
       }
+    },
+    "bitrot": {
+      "name": "Bit Rot",
+      "match": "^BitRot-",
+      "short": {
+        "nl": "Bit Rot apart: rauwe pixelbytes rotten met bitflips, gekopieerde stukken en herhaalde patronen, met alle sliders. Het rad kiest het beeld.",
+        "en": "Bit Rot on its own: raw pixel bytes rot with bit flips, copied chunks and repeating patterns, with every slider. The wheel picks the image."
+      },
+      "group": "image"
     }
   },
   "groups": {

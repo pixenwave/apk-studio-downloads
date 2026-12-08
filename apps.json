@@ -739,6 +739,15 @@
         "en": "Op-art from your own image: lines that bend with the light and thicken in the dark, six patterns, 17 sliders, live scrolling and GIF loops."
       },
       "group": "image"
+    },
+    "collageroulettebaobapp": {
+      "name": "Collage Roulette BAOBAPP",
+      "match": "^CollageRouletteBAOBAPP-",
+      "short": {
+        "nl": "Collage Roulette, BAOBAPP edition: elke collage die je maakt gaat terug in de pot, met twee extra recepten, Baobab en Feed.",
+        "en": "Collage Roulette, BAOBAPP edition: every collage you make goes back into the pool, with two extra recipes, Baobab and Feed."
+      },
+      "group": "image"
     }
   },
   "groups": {

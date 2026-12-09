@@ -41,6 +41,10 @@ h1 b { -webkit-text-fill-color:var(--acc); }
 .tool .m { position:relative; font:600 10px/1 ui-monospace,Menlo,monospace; opacity:.7; margin-top:4px; letter-spacing:.05em; }
 .tool .new { position:absolute; top:8px; right:8px; font:600 11px/1 ui-monospace,monospace; background:#0008; padding:4px 6px; border-radius:6px; opacity:0; transition:opacity .15s; }
 .tool:hover .new { opacity:1; }
+.chips { display:flex; gap:6px; margin:0 0 14px; flex-wrap:wrap; }
+.chips button { padding:7px 12px; border-radius:99px; border:1px solid var(--line); background:var(--card); color:var(--muted); font:700 12px/1 inherit; font-family:inherit; cursor:pointer; }
+.chips button.on { color:var(--acc); border-color:var(--acc); }
+.tool .m b { font-weight:800; color:#fff; background:#0007; padding:2px 5px; border-radius:5px; margin-right:4px; }
 .foot { color:var(--muted); font-size:12px; margin-top:18px; }
 </style>
 </head>
@@ -49,9 +53,10 @@ h1 b { -webkit-text-fill-color:var(--acc); }
 <div id="views">
   <section id="home" class="view on">
     <h1><b>◆</b> HTML Art Tools</h1>
-    <p class="sub">Generative toys, particles and visual systems. Open as many as you like, each in its own tab. · <a href="https://pixenwave.vercel.app">pixenwave</a></p>
+    <p class="sub">Generative toys, particles and visual systems, plus the Claude Roulette apps. Open as many as you like, each in its own tab. · <a href="https://clauderoulette.vercel.app/#html">full collection</a> · <a href="https://pixenwave.vercel.app">pixenwave</a></p>
     <div class="bar"><input id="q" type="search" placeholder="Search tools…" autocomplete="off">
       <button id="sort" type="button" title="sort">A–Z</button></div>
+    <div class="chips" id="chips"></div>
     <div id="grid"></div>
     <p class="foot" id="count"></p>
   </section>
@@ -61,7 +66,7 @@ h1 b { -webkit-text-fill-color:var(--acc); }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const hue = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h) % 360; };
 const tabs = document.getElementById("tabs"), views = document.getElementById("views");
-let TOOLS = [], bydate = false;
+let TOOLS = [], bydate = false, KIND = "all";
 const fmtDate = d => d ? new Date(d).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "";
 function show(id) {
   tabs.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
@@ -97,11 +102,14 @@ tabs.addEventListener("click", e => {
 });
 tabs.addEventListener("auxclick", e => { const b = e.target.closest("button:not(.home)"); if (b && e.button === 1) close(b.dataset.id); });
 function draw(q = "") {
-  const list = TOOLS.filter(t => !q || t.title.toLowerCase().includes(q.toLowerCase()))
+  const n = k => TOOLS.filter(t => k === "all" || t.cat === k).length;
+  document.getElementById("chips").innerHTML = [["all", "All"], ["src", "With source images"], ["nosrc", "Without source images"]]
+    .map(([k, l]) => `<button data-k="${k}" class="${KIND === k ? "on" : ""}">${l} ${n(k)}</button>`).join("");
+  const list = TOOLS.filter(t => (KIND === "all" || t.cat === KIND) && (!q || t.title.toLowerCase().includes(q.toLowerCase())))
     .sort((a, b) => bydate ? (b.date || "").localeCompare(a.date || "") : a.title.localeCompare(b.title, undefined, { sensitivity: "base", numeric: true }));
   document.getElementById("grid").innerHTML = list.map(t => { const h = hue(t.title + t.file);
     return `<button class="tool" data-file="${esc(t.file)}" style="background:radial-gradient(circle at 30% 20%, hsl(${h} 85% 60% / .9), transparent 60%), radial-gradient(circle at 80% 90%, hsl(${(h + 90) % 360} 80% 50% / .8), transparent 55%), #111">
-      <span class="new" title="open in a new browser tab">↗</span><span class="t">${esc(t.title)}</span><span class="m">${fmtDate(t.date)} · ${Math.max(1, Math.round((t.size || 0) / 1024))} KB</span></button>`; }).join("");
+      <span class="new" title="open in a new browser tab">↗</span><span class="t">${esc(t.title)}</span><span class="m">${t.kind === "app" ? "<b>APP</b>" + esc(t.short || "").slice(0, 60) : fmtDate(t.date) + " · " + Math.max(1, Math.round((t.size || 0) / 1024)) + " KB"}</span></button>`; }).join("");
   document.getElementById("count").textContent = `${list.length} tools`;
 }
 document.getElementById("grid").addEventListener("click", e => {
@@ -109,10 +117,12 @@ document.getElementById("grid").addEventListener("click", e => {
   if (e.target.classList.contains("new") || e.metaKey || e.ctrlKey) { window.open(t.file, "_blank", "noopener"); return; }
   open(t);
 });
+document.getElementById("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; KIND = b.dataset.k; draw(document.getElementById("q").value); });
 document.getElementById("q").addEventListener("input", e => draw(e.target.value));
 document.getElementById("sort").onclick = e => { bydate = !bydate; e.target.textContent = bydate ? "newest" : "A–Z"; draw(document.getElementById("q").value); };
-fetch("tools.json", { cache: "no-cache" }).then(r => r.json()).then(list => {
-  TOOLS = list;
+// the older art toys (tools.json) plus the maintained Claude Roulette Lite apps (lite.json), one list
+Promise.all([fetch("tools.json", { cache: "no-cache" }).then(r => r.json()), fetch("lite.json", { cache: "no-cache" }).then(r => r.json()).catch(() => [])]).then(([list, lite]) => {
+  TOOLS = list.map(t => ({ ...t, kind: "toy", cat: "nosrc" })).concat(lite.map(a => ({ file: a.url, title: a.title, short: a.short, kind: "app", cat: a.src ? "src" : "nosrc", date: "" })));
   draw();
   // restore tabs from #a,b,c@active
   const [ids, act] = decodeURIComponent(location.hash.slice(1)).split("@");

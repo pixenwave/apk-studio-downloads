@@ -947,5 +947,296 @@
   },
   "removed": [
     "t:allInOne"
-  ]
+  ],
+  "web": {
+    "claude-roulette": {
+      "name": "Claude Roulette IRL",
+      "url": "https://clauderoulettelite.vercel.app/claude-roulette",
+      "group": "suites",
+      "short": {
+        "en": "Claude Roulette IRL, een woordgrap op cloud: een wolk van al je eigen gereedschappen.",
+        "nl": "Claude Roulette IRL, een woordgrap op cloud: een wolk van al je eigen gereedschappen."
+      },
+      "icon": "clauderoulette"
+    },
+    "free-the-pixels": {
+      "name": "Free the Pixels! Roulette",
+      "url": "https://clauderoulettelite.vercel.app/free-the-pixels",
+      "group": "image",
+      "short": {
+        "en": "An homage to Lloyd Newell (OD NIWR) and the Free the Pixels spirit: the open source digital art group he started in 2014 with Joelle Duval, where…",
+        "nl": "An homage to Lloyd Newell (OD NIWR) and the Free the Pixels spirit: the open source digital art group he started in 2014 with Joelle Duval, where…"
+      }
+    },
+    "collage": {
+      "name": "Collage Roulette",
+      "url": "https://clauderoulettelite.vercel.app/collage",
+      "group": "image",
+      "short": {
+        "en": "Kiest 3 tot 7 willekeurige beelden uit je mappen en knipt ze met een willekeurig recept tot een nieuwe collage.",
+        "nl": "Kiest 3 tot 7 willekeurige beelden uit je mappen en knipt ze met een willekeurig recept tot een nieuwe collage."
+      },
+      "icon": "collageroulette"
+    },
+    "collage-baobapp": {
+      "name": "Collage Roulette BAOBAPP",
+      "url": "https://clauderoulettelite.vercel.app/collage-baobapp",
+      "group": "image",
+      "short": {
+        "en": "Collage Roulette, BAOBAPP edition: elke collage die je maakt gaat in de feed en komt terug in de pot, zodat het werk zichzelf opeet zoals Xavs…",
+        "nl": "Collage Roulette, BAOBAPP edition: elke collage die je maakt gaat in de feed en komt terug in de pot, zodat het werk zichzelf opeet zoals Xavs…"
+      },
+      "icon": "collageroulettebaobapp"
+    },
+    "palette": {
+      "name": "Palette Roulette",
+      "url": "https://clauderoulettelite.vercel.app/palette",
+      "group": "image",
+      "short": {
+        "en": "Een willekeurig beeld, zijn kleurpalet, en een kleurstudie met alleen die kleuren.",
+        "nl": "Een willekeurig beeld, zijn kleurpalet, en een kleurstudie met alleen die kleuren."
+      },
+      "icon": "paletroulette"
+    },
+    "visual-language": {
+      "name": "Visual Language",
+      "url": "https://clauderoulettelite.vercel.app/visual-language",
+      "group": "image",
+      "short": {
+        "en": "Leg kunststijlen uit de kunstgeschiedenis als filters over je beeld, stapel ze, en exporteer op volle resolutie of stuur naar Telegram.",
+        "nl": "Leg kunststijlen uit de kunstgeschiedenis als filters over je beeld, stapel ze, en exporteer op volle resolutie of stuur naar Telegram."
+      },
+      "icon": "beeldtaal"
+    },
+    "little-seed": {
+      "name": "Little Seed",
+      "url": "https://clauderoulettelite.vercel.app/little-seed",
+      "group": "image",
+      "short": {
+        "en": "Typ een woord en er groeit een generatief patroon uit.",
+        "nl": "Typ een woord en er groeit een generatief patroon uit."
+      },
+      "icon": "zaadje"
+    },
+    "cadavre": {
+      "name": "Cadavre Exquis Roulette",
+      "url": "https://clauderoulettelite.vercel.app/cadavre",
+      "group": "image",
+      "short": {
+        "en": "Het surrealistische vouwspel: stroken (liggend, staand of diagonaal) of een raster, elk stuk uit een ander beeld.",
+        "nl": "Het surrealistische vouwspel: stroken (liggend, staand of diagonaal) of een raster, elk stuk uit een ander beeld."
+      },
+      "icon": "cadavreexquisroulette"
+    },
+    "limitation": {
+      "name": "Limitation Roulette",
+      "url": "https://clauderoulettelite.vercel.app/limitation",
+      "group": "image",
+      "short": {
+        "en": "Deals 1 to 3 real limitations plus a time limit, tied to an image from your archive wherever possible: its own colours as swatches, an exact crop of…",
+        "nl": "Deals 1 to 3 real limitations plus a time limit, tied to an image from your archive wherever possible: its own colours as swatches, an exact crop of…"
+      },
+      "icon": "limitationroulette"
+    },
+    "scrollop": {
+      "name": "scrollOP",
+      "url": "https://clauderoulettelite.vercel.app/scrollop",
+      "group": "image",
+      "short": {
+        "en": "Op-art uit je eigen beeld: zwart-witte lijnen die meebuigen met het licht en dikker worden in het donker, zoals het Op-art (1964)-filter van Visual…",
+        "nl": "Op-art uit je eigen beeld: zwart-witte lijnen die meebuigen met het licht en dikker worden in het donker, zoals het Op-art (1964)-filter van Visual…"
+      },
+      "icon": "scrollop"
+    },
+    "upscale": {
+      "name": "Upscale Roulette",
+      "url": "https://clauderoulettelite.vercel.app/upscale",
+      "group": "image",
+      "short": {
+        "en": "Elke offline manier om een beeld groter of kleiner te maken, naast elkaar: dichtstbijzijnde pixel, bilineair, bicubisch, Lanczos, Lanczos met…",
+        "nl": "Elke offline manier om een beeld groter of kleiner te maken, naast elkaar: dichtstbijzijnde pixel, bilineair, bicubisch, Lanczos, Lanczos met…"
+      },
+      "icon": "upscaleroulette"
+    },
+    "baobapp": {
+      "name": "XAIV's BAOBAPP",
+      "url": "https://clauderoulettelite.vercel.app/baobapp",
+      "group": "image",
+      "short": {
+        "en": "Pick an image, crop it, send it.",
+        "nl": "Pick an image, crop it, send it."
+      },
+      "icon": "baobapp"
+    },
+    "glitch": {
+      "name": "Glitch Roulette",
+      "url": "https://clauderoulettelite.vercel.app/glitch",
+      "group": "image",
+      "short": {
+        "en": "Het rad kiest een willekeurig beeld uit je mappen; daarna stapel je glitches met sliders.",
+        "nl": "Het rad kiest een willekeurig beeld uit je mappen; daarna stapel je glitches met sliders."
+      },
+      "icon": "glitchroulette"
+    },
+    "glitch-shift": {
+      "name": "Glitch Shift",
+      "url": "https://clauderoulettelite.vercel.app/glitch-shift",
+      "group": "image",
+      "short": {
+        "en": "Glitches die pixels verschuiven: slices, blokken, golven, stride en spiegel.",
+        "nl": "Glitches die pixels verschuiven: slices, blokken, golven, stride en spiegel."
+      },
+      "icon": "glitchshift"
+    },
+    "glitch-sort": {
+      "name": "Glitch Sort",
+      "url": "https://clauderoulettelite.vercel.app/glitch-sort",
+      "group": "image",
+      "short": {
+        "en": "Pixels sorteren en slepen: Pixel Sort, Sort Vlakken en Pixel Drag.",
+        "nl": "Pixels sorteren en slepen: Pixel Sort, Sort Vlakken en Pixel Drag."
+      },
+      "icon": "glitchsort"
+    },
+    "glitch-data": {
+      "name": "Glitch Data",
+      "url": "https://clauderoulettelite.vercel.app/glitch-data",
+      "group": "image",
+      "short": {
+        "en": "Echte datacorruptie: Datamosh met kapotte JPEG-bytes, JPEG Crush en Bit Rot.",
+        "nl": "Echte datacorruptie: Datamosh met kapotte JPEG-bytes, JPEG Crush en Bit Rot."
+      },
+      "icon": "glitchdata"
+    },
+    "bit-rot": {
+      "name": "Bit Rot",
+      "url": "https://clauderoulettelite.vercel.app/bit-rot",
+      "group": "image",
+      "short": {
+        "en": "Een eigen app voor Bit Rot uit Glitch Data: rauwe pixelbytes rotten weg met bitflips, gekopieerde stukken en herhaalde patronen, met alle sliders.",
+        "nl": "Een eigen app voor Bit Rot uit Glitch Data: rauwe pixelbytes rotten weg met bitflips, gekopieerde stukken en herhaalde patronen, met alle sliders."
+      },
+      "icon": "bitrot"
+    },
+    "glitch-channel": {
+      "name": "Glitch Channel",
+      "url": "https://clauderoulettelite.vercel.app/glitch-channel",
+      "group": "image",
+      "short": {
+        "en": "Spelen met kleurkanalen: RGB Shift, Kanaalwissel, Inversiebanden, Bitwise en Valse kleur.",
+        "nl": "Spelen met kleurkanalen: RGB Shift, Kanaalwissel, Inversiebanden, Bitwise en Valse kleur."
+      },
+      "icon": "glitchkanaal"
+    },
+    "glitch-raster": {
+      "name": "Glitch Raster",
+      "url": "https://clauderoulettelite.vercel.app/glitch-raster",
+      "group": "image",
+      "short": {
+        "en": "Minder kleuren, grovere pixels: Bitcrush, Mosaic en Dither (Bayer, Floyd–Steinberg, Atkinson, Game Boy, CGA, duotoon).",
+        "nl": "Minder kleuren, grovere pixels: Bitcrush, Mosaic en Dither (Bayer, Floyd–Steinberg, Atkinson, Game Boy, CGA, duotoon)."
+      },
+      "icon": "glitchraster"
+    },
+    "glitch-signal": {
+      "name": "Glitch Signal",
+      "url": "https://clauderoulettelite.vercel.app/glitch-signal",
+      "group": "image",
+      "short": {
+        "en": "Kapot tv-signaal over je archief: VHS, CRT, scanlines, feedback en ruis.",
+        "nl": "Kapot tv-signaal over je archief: VHS, CRT, scanlines, feedback en ruis."
+      },
+      "icon": "glitchsignaal"
+    },
+    "noise": {
+      "name": "Computational Noise Roulette",
+      "url": "https://clauderoulettelite.vercel.app/noise",
+      "group": "image",
+      "short": {
+        "en": "Purely computed noise, no archive images.",
+        "nl": "Purely computed noise, no archive images."
+      },
+      "icon": "computationalnoiseroulette"
+    },
+    "calc-noise": {
+      "name": "Calc Noise",
+      "url": "https://clauderoulettelite.vercel.app/calc-noise",
+      "group": "image",
+      "short": {
+        "en": "Vierkante ruisbeelden die rechtstreeks uit getallen worden berekend: 13 rekenmethodes, elke seed geeft één vast beeld.",
+        "nl": "Vierkante ruisbeelden die rechtstreeks uit getallen worden berekend: 13 rekenmethodes, elke seed geeft één vast beeld."
+      },
+      "icon": "rekenruis"
+    },
+    "radio": {
+      "name": "Radio Roulette",
+      "url": "https://clauderoulettelite.vercel.app/radio",
+      "group": "media",
+      "short": {
+        "en": "Shuffle internet radio from internet-radio.com: one button picks a random station.",
+        "nl": "Shuffle internet radio from internet-radio.com: one button picks a random station."
+      },
+      "icon": "radioroulette"
+    },
+    "archive-grid": {
+      "name": "Archive Grid",
+      "url": "https://clauderoulettelite.vercel.app/archive-grid",
+      "group": "media",
+      "short": {
+        "en": "Je hele beeldarchief in één groot, snel raster.",
+        "nl": "Je hele beeldarchief in één groot, snel raster."
+      },
+      "icon": "archiefraster"
+    },
+    "archive-timeline": {
+      "name": "Archive Timeline",
+      "url": "https://clauderoulettelite.vercel.app/archive-timeline",
+      "group": "media",
+      "short": {
+        "en": "Je archief als tijdlijn: een sectie per jaar met een vaste jaarkop, en een jaarliniaal links om meteen naar een jaar te springen.",
+        "nl": "Je archief als tijdlijn: een sectie per jaar met een vaste jaarkop, en een jaarliniaal links om meteen naar een jaar te springen."
+      },
+      "icon": "archieftijdlijn"
+    },
+    "archive-collage": {
+      "name": "Archive Collage",
+      "url": "https://clauderoulettelite.vercel.app/archive-collage",
+      "group": "media",
+      "short": {
+        "en": "Een donkere mozaïekwand van je archief in willekeurige volgorde.",
+        "nl": "Een donkere mozaïekwand van je archief in willekeurige volgorde."
+      },
+      "icon": "archiefcollage"
+    },
+    "archive-folders": {
+      "name": "Archive Folders",
+      "url": "https://clauderoulettelite.vercel.app/archive-folders",
+      "group": "media",
+      "short": {
+        "en": "Blader door je archief zoals het op schijf staat: mappenboom met aantallen, een raster en een inspector met groot beeld en details.",
+        "nl": "Blader door je archief zoals het op schijf staat: mappenboom met aantallen, een raster en een inspector met groot beeld en details."
+      },
+      "icon": "archiefmappen"
+    },
+    "archive-stats": {
+      "name": "Archive Stats",
+      "url": "https://clauderoulettelite.vercel.app/archive-stats",
+      "group": "media",
+      "short": {
+        "en": "Numbers and diagrams about your image archive, straight from the shared index: images and size per year folder, folders, file types, growth,…",
+        "nl": "Numbers and diagrams about your image archive, straight from the shared index: images and size per year folder, folders, file types, growth,…"
+      },
+      "icon": "archivestats"
+    },
+    "archive-roulette": {
+      "name": "Archive Roulette",
+      "url": "https://clauderoulettelite.vercel.app/archive-roulette",
+      "group": "media",
+      "icon": "archiveroulette",
+      "short": {
+        "en": "Spin your image archive: a wheel picks the picture.",
+        "nl": "Draai aan je beeldarchief: het rad kiest het beeld."
+      }
+    }
+  }
 }

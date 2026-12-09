@@ -1,4 +1,12 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "pixenwave.vercel.app" }],
+      "destination": "https://clauderoulette.vercel.app/:path*",
+      "permanent": false
+    }
+  ],
   "rewrites": [{ "source": "/:slug([a-z0-9-]+)", "destination": "/app" }]
 }

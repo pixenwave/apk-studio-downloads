@@ -385,6 +385,13 @@
         "es": "Juego generativo con tus propias imágenes: collage, paleta, cadáver exquisito, siete herramientas glitch, ruido calculado, Zaadje, Limitation y Free the Pixels. Además Radio Roulette, Beeldtaal, el explorador de archivo y Archive Stats. Todo lo que haces vuelve a la mezcla."
       },
       "changes": {
+        "0.3": {
+          "nl": "radio blijft spelen bij Bluetooth aan/uit · crash bij Shuffle opgelost",
+          "en": "radio keeps playing when Bluetooth connects or drops · Shuffle crash fixed",
+          "de": "Radio spielt weiter, wenn Bluetooth kommt oder geht · Absturz bei Shuffle behoben",
+          "fr": "la radio continue quand le Bluetooth se connecte ou se coupe · plantage de Shuffle corrigé",
+          "es": "la radio sigue sonando al conectar o desconectar Bluetooth · cierre al pulsar Shuffle corregido"
+        },
         "0.2": {
           "nl": "hele Mac-suite · radio · beeldtaal · archief · stats",
           "en": "whole Mac suite · radio · beeldtaal · archive · stats",

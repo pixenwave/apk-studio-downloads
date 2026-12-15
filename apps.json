@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.1.0",
+        "version": "1.2.4",
         "apps": [
           "Playground",
           "Playverse",
@@ -78,8 +78,16 @@
           "Crop Studio",
           "Crop Studio Next",
           "ArchiveRoulette",
+          "Claude Roulette IRL",
+          "ApprianPickett",
+          "APPICKETT",
+          "Upward",
+          "XAIV's BAOBAPP",
+          "GPT HTML Experiments",
           "Pixenwave Hangar",
-          "Pixenwave Overview"
+          "Pixenwave Overview",
+          "Upscale Roulette",
+          "SloppyPixelRadio Poster"
         ]
       },
       "about": {
@@ -104,6 +112,13 @@
           "de": "App-Wolke · Überraschung · Raster · Liste · alle aktualisieren",
           "fr": "nuage d'apps · Surprise · grille · liste · tout mettre à jour",
           "es": "nube de apps · Sorpresa · cuadrícula · lista · actualizar todo"
+        },
+        "1.2.4": {
+          "nl": "SloppyPixelRadio Poster (Android)",
+          "en": "SloppyPixelRadio Poster (Android)",
+          "de": "SloppyPixelRadio Poster (Android)",
+          "fr": "SloppyPixelRadio Poster (Android)",
+          "es": "SloppyPixelRadio Poster (Android)"
         }
       }
     },
@@ -614,8 +629,8 @@
       "name": "SloppyPixelRadio Poster",
       "match": "^SloppyPixelRadioPoster-",
       "short": {
-        "nl": "Post beelden met bijschrift op schema in een Telegram-chat of -kanaal, door de Telegram-app op je Mac te bedienen zoals iemand aan het toetsenbord.",
-        "en": "Posts pictures with captions to a Telegram chat or channel on a schedule, by driving the Telegram app on your Mac like a person at the keyboard."
+        "nl": "Post beelden met bijschrift op schema in een Telegram-chat of -kanaal, zonder bot: op de Mac door de Telegram-app te bedienen zoals iemand aan het toetsenbord, op Android via je eigen Telegram-app (Poster tikt op Verstuur, of jij vanuit een melding).",
+        "en": "Posts pictures with captions to a Telegram chat or channel on a schedule, no bot: on the Mac by driving the Telegram app like a person at the keyboard, on Android through your own Telegram app (Poster taps Send, or you do from a notification)."
       },
       "group": "media"
     },

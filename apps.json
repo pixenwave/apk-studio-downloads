@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.2.4",
+        "version": "1.2.5",
         "apps": [
           "Playground",
           "Playverse",
@@ -87,7 +87,8 @@
           "Pixenwave Hangar",
           "Pixenwave Overview",
           "Upscale Roulette",
-          "SloppyPixelRadio Poster"
+          "SloppyPixelRadio Poster",
+          "RADROUL"
         ]
       },
       "about": {
@@ -119,6 +120,13 @@
           "de": "SloppyPixelRadio Poster (Android)",
           "fr": "SloppyPixelRadio Poster (Android)",
           "es": "SloppyPixelRadio Poster (Android)"
+        },
+        "1.2.5": {
+          "nl": "RADROUL",
+          "en": "RADROUL",
+          "de": "RADROUL",
+          "fr": "RADROUL",
+          "es": "RADROUL"
         }
       }
     },
@@ -631,6 +639,21 @@
       "short": {
         "nl": "Post beelden met bijschrift op schema in een Telegram-chat of -kanaal, zonder bot: op de Mac door de Telegram-app te bedienen zoals iemand aan het toetsenbord, op Android via je eigen Telegram-app (Poster tikt op Verstuur, of jij vanuit een melding).",
         "en": "Posts pictures with captions to a Telegram chat or channel on a schedule, no bot: on the Mac by driving the Telegram app like a person at the keyboard, on Android through your own Telegram app (Poster taps Send, or you do from a notification)."
+      },
+      "group": "media"
+    },
+    "radroul": {
+      "name": "RADROUL",
+      "match": "^RADROUL-",
+      "short": {
+        "nl": "Radioroulette voor telefoon en tablet: één grote Draai-knop door 1.981 zenders, zoeken met tikfouten en synoniemen (3fm, radio one), genrewolken, nummer, lokale tijd en albumhoes, balken van het echte geluid, EQ, en blijft spelen als Bluetooth loskoppelt.",
+        "en": "Radio roulette for phone and tablet: one big Spin button through 1,981 stations, search that forgives typos and knows synonyms (3fm, radio one), genre clouds, song, local time and album art, bars from the real sound, EQ, and keeps playing when Bluetooth disconnects."
+      },
+      "changes": {
+        "2.0.0": {
+          "nl": "opnieuw gebouwd door Claude, houdt je favorieten",
+          "en": "rebuilt by Claude, keeps your favourites"
+        }
       },
       "group": "media"
     },

@@ -820,13 +820,19 @@
       "group": "media"
     },
     "pixenwavetouch": {
-      "name": "Pixenwave Touch",
+      "name": "ThinkVision Tegra 28inch 4K2K K1 Mac M1 Driver",
       "match": "^PixenwaveTouch-",
       "short": {
-        "nl": "Een Mac-driver voor touchscreens en de Wacom Bamboo op Apple silicon, als gewone app: aanraken om te klikken en slepen, twee vingers om te scrollen, pen met druk. Instellingenvenster met alle gebaren.",
-        "en": "A Mac driver for touchscreens and the Wacom Bamboo on Apple silicon, as a normal app: touch to click and drag, two fingers to scroll, pen with pressure. Settings window with every gesture option."
+        "en": "Mac touchscreen driver for Apple silicon, as a normal app: touch like a tablet with one-finger scrolling and momentum, or use the screen as a trackpad, a mouse or for finger and stylus painting. Also drives the Wacom Bamboo.",
+        "nl": "Mac-touchscreendriver voor Apple silicon, als gewone app: aanraken als op een tablet met scrollen met één vinger en vaart, of het scherm gebruiken als trackpad, muis of om te schilderen met vinger of stylus. Stuurt ook de Wacom Bamboo aan."
       },
-      "group": "media"
+      "group": "media",
+      "changes": {
+        "1.2.0": {
+          "en": "New name; Touch, Trackpad, Mouse and Draw modes; one-finger scrolling with momentum; smoothing",
+          "nl": "Nieuwe naam; modi Aanraken, Trackpad, Muis en Tekenen; scrollen met één vinger met vaart; gladstrijken"
+        }
+      }
     }
   },
   "groups": {

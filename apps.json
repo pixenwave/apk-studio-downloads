@@ -820,7 +820,7 @@
       "group": "media"
     },
     "pixenwavetouch": {
-      "name": "ThinkVision Tegra 28inch 4K2K K1 Mac M1 Driver",
+      "name": "RosyFields Touchscreen and Drawpad M1 drivers",
       "match": "^PixenwaveTouch-",
       "short": {
         "en": "Mac touchscreen driver for Apple silicon, as a normal app: touch like a tablet with one-finger scrolling and momentum, or use the screen as a trackpad, a mouse or for finger and stylus painting. Also drives the Wacom Bamboo.",
@@ -831,6 +831,10 @@
         "1.2.0": {
           "en": "New name; Touch, Trackpad, Mouse and Draw modes; one-finger scrolling with momentum; smoothing",
           "nl": "Nieuwe naam; modi Aanraken, Trackpad, Muis en Tekenen; scrollen met één vinger met vaart; gladstrijken"
+        },
+        "1.2.1": {
+          "en": "New name: RosyFields Touchscreen and Drawpad M1 drivers",
+          "nl": "Nieuwe naam: RosyFields Touchscreen and Drawpad M1 drivers"
         }
       }
     }

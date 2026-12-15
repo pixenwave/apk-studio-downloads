@@ -757,6 +757,15 @@
         "en": "Every offline way to make an image bigger or smaller, side by side, up to 4096 x 2160: Lanczos, MetalFX, pixel art and more, plus blur, JPEG crunch and 4-pixel downscales."
       },
       "group": "image"
+    },
+    "txtmd": {
+      "name": "txtmd",
+      "match": "^txtmd-",
+      "short": {
+        "nl": "Een donkere editor voor platte tekst in .txt en .md: geen opmaak, één schuif voor de lettergrootte, snel opslaan op het bureaublad met versienummers, autosave na een minuut en export naar html, doc, docx, odt, rtf en pdf.",
+        "en": "A dark, plain-text editor for .txt and .md: no markup, one font-size slider, quick saves to the Desktop with version numbers, autosave after a minute, and export to html, doc, docx, odt, rtf and pdf."
+      },
+      "group": "media"
     }
   },
   "groups": {

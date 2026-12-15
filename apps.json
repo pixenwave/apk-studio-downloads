@@ -818,6 +818,15 @@
         "en": "A dark, plain-text editor for .txt and .md: no markup, one font-size slider, quick saves to the Desktop with version numbers, autosave after a minute, and export to html, doc, docx, odt, rtf and pdf."
       },
       "group": "media"
+    },
+    "pixenwavetouch": {
+      "name": "Pixenwave Touch",
+      "match": "^PixenwaveTouch-",
+      "short": {
+        "nl": "Een Mac-driver voor touchscreens en de Wacom Bamboo op Apple silicon, als gewone app: aanraken om te klikken en slepen, twee vingers om te scrollen, pen met druk. Instellingenvenster met alle gebaren.",
+        "en": "A Mac driver for touchscreens and the Wacom Bamboo on Apple silicon, as a normal app: touch to click and drag, two fingers to scroll, pen with pressure. Settings window with every gesture option."
+      },
+      "group": "media"
     }
   },
   "groups": {

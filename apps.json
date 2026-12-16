@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.2.7",
+        "version": "1.2.8",
         "apps": [
           "Playground",
           "Playverse",
@@ -86,7 +86,8 @@
           "Upscale Roulette",
           "SloppyPixelRadio Poster",
           "RADROUL",
-          "KashyJiffy"
+          "KashyJiffy",
+          "Pixel Reel"
         ]
       },
       "about": {
@@ -132,6 +133,13 @@
           "de": "FilePlayer 2 Next, FilePlayer Next und FilePlayer entfernt; FilePlayer 2 bleibt",
           "fr": "FilePlayer 2 Next, FilePlayer Next et FilePlayer retirés ; FilePlayer 2 reste",
           "es": "FilePlayer 2 Next, FilePlayer Next y FilePlayer retirados; FilePlayer 2 se queda"
+        },
+        "1.2.8": {
+          "nl": "Pixel Reel",
+          "en": "Pixel Reel",
+          "de": "Pixel Reel",
+          "fr": "Pixel Reel",
+          "es": "Pixel Reel"
         }
       }
     },
@@ -864,6 +872,21 @@
       "short": {
         "nl": "Companion voor de Canon EOS 400D: kies een look (Picture Style, witbalans, WB-verschuiving, ISO, belichting) uit voorinstellingen of willekeurig, de Mac zet hem via USB op de camera, maakt de foto en haalt hem binnen. Daarna fisheye, ASCII, glitch, pixel sort, halftoon, CRT en dither op de Mac. Of fotografeer met de knop van de camera zelf (tethered).",
         "en": "Companion voor de Canon EOS 400D: kies een look (Picture Style, witbalans, WB-verschuiving, ISO, belichting) uit voorinstellingen of willekeurig, de Mac zet hem via USB op de camera, maakt de foto en haalt hem binnen. Daarna fisheye, ASCII, glitch, pixel sort, halftoon, CRT en dither op de Mac. Of fotografeer met de knop van de camera zelf (tethered)."
+      }
+    },
+    "pixelreel": {
+      "name": "Pixel Reel",
+      "match": "^PixelReel-",
+      "group": "media",
+      "short": {
+        "nl": "Videospeler met live pixelfilters: pixels, blur-stretch, CRT, dither, caleidoscoop en nog 14, in twee lagen. Speelt je video's of een link, en filtert webpagina's en YouTube live in Webmodus. Eén tik stuurt het gefilterde beeld naar Telegram.",
+        "en": "Video player with live pixel filters: pixels, blur stretch, CRT, dither, kaleidoscope and 14 more, two layers deep. Plays your videos or a link, and filters web pages and YouTube live in Web mode. One tap sends the filtered frame to Telegram."
+      },
+      "changes": {
+        "1.0.0": {
+          "en": "new: video player with 19 live pixel filters, also on web pages and YouTube",
+          "nl": "nieuw: videospeler met 19 live pixelfilters, ook op webpagina's en YouTube"
+        }
       }
     }
   },

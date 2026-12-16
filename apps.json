@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.2.9",
+        "version": "1.2.10",
         "apps": [
           "Playground",
           "Playverse",
@@ -88,7 +88,8 @@
           "RADROUL",
           "KashyJiffy",
           "Pixel Reel",
-          "Multitool"
+          "Multitool",
+          "Inkwell"
         ]
       },
       "about": {
@@ -148,6 +149,13 @@
           "de": "Multitool",
           "fr": "Multitool",
           "es": "Multitool"
+        },
+        "1.2.10": {
+          "nl": "Inkwell",
+          "en": "Inkwell",
+          "de": "Inkwell",
+          "fr": "Inkwell",
+          "es": "Inkwell"
         }
       }
     },
@@ -909,6 +917,21 @@
         "1.0.0": {
           "en": "new: 15 tools in one app, alarms and timers that ring with the app closed",
           "nl": "nieuw: 15 tools in één app, wekkers en timers die afgaan met de app dicht"
+        }
+      }
+    },
+    "inkwell": {
+      "name": "Inkwell",
+      "match": "^Inkwell-",
+      "group": "image",
+      "short": {
+        "nl": "Inktig, druipend tekenen op papier dat zich als papier gedraagt: 10 papiersoorten (rijstpapier, aquarel, krantenpapier, vloei, kraft, glans…) en 11 inkten die intrekken, uitvloeien, uitbloeien, met donkere randen drogen en druipen als je kantelt. S Pen-druk en -kanteling.",
+        "en": "Inky, drippy drawing on paper that behaves like paper: 10 papers (rice, watercolour, newsprint, blotting, kraft, glossy…) and 11 inks that soak, feather, bloom, dry with dark rims and drip when you tilt. S Pen pressure and tilt."
+      },
+      "changes": {
+        "1.0.0": {
+          "en": "new: wet ink on 10 kinds of paper, drips when you tilt",
+          "nl": "nieuw: natte inkt op 10 soorten papier, druipt als je kantelt"
         }
       }
     }

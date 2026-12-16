@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.2.16",
+        "version": "1.2.17",
         "apps": [
           "Playground",
           "Playverse",
@@ -95,7 +95,9 @@
           "Nib",
           "Bug Lab",
           "Era",
-          "Voxsmith"
+          "Voxsmith",
+          "Tzolkin",
+          "Parcels"
         ]
       },
       "about": {
@@ -204,6 +206,13 @@
           "de": "Voxsmith",
           "fr": "Voxsmith",
           "es": "Voxsmith"
+        },
+        "1.2.17": {
+          "nl": "Tzolkin, Parcels",
+          "en": "Tzolkin, Parcels",
+          "de": "Tzolkin, Parcels",
+          "fr": "Tzolkin, Parcels",
+          "es": "Tzolkin, Parcels"
         }
       }
     },
@@ -1070,6 +1079,36 @@
         "1.0.0": {
           "en": "new: pictures into voxels and UT99 maps",
           "nl": "nieuw: foto's naar voxels en UT99-maps"
+        }
+      }
+    },
+    "tzolkin": {
+      "name": "Tzolkin",
+      "match": "^Tzolkin-",
+      "group": "life",
+      "short": {
+        "nl": "Maya-kalender zonder reclame: de Tzolkin-dag van vandaag met dagteken, Haab' en Lange Telling, een raster van 260 dagen, je eigen datum en een kleine widget.",
+        "en": "Ad-free Maya calendar: today's Tzolkin day with its sign, Haab' and Long Count, a 260-day grid, your own date and a small widget."
+      },
+      "changes": {
+        "1.0.0": {
+          "en": "new: ad-free Tzolkin calendar with widget",
+          "nl": "nieuw: Tzolkin-kalender zonder reclame, met widget"
+        }
+      }
+    },
+    "parcels": {
+      "name": "Parcels",
+      "match": "^Parcels-",
+      "group": "suites",
+      "short": {
+        "nl": "Al je pakketten in één lijst, met de trackingpagina van elke vervoerder. Toevoegen door een verzendmail te plakken of te delen; de status zet je zelf.",
+        "en": "All your parcels in one list, with each carrier's own tracking page. Add by pasting or sharing a shipping mail; you set the status yourself."
+      },
+      "changes": {
+        "1.0.0": {
+          "en": "new: parcel list with carrier tracking pages",
+          "nl": "nieuw: pakketlijst met de trackingpagina's van de vervoerders"
         }
       }
     }

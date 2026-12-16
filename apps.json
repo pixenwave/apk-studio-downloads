@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.2.10",
+        "version": "1.2.11",
         "apps": [
           "Playground",
           "Playverse",
@@ -89,7 +89,8 @@
           "KashyJiffy",
           "Pixel Reel",
           "Multitool",
-          "Inkwell"
+          "Inkwell",
+          "Pocket Table"
         ]
       },
       "about": {
@@ -156,6 +157,13 @@
           "de": "Inkwell",
           "fr": "Inkwell",
           "es": "Inkwell"
+        },
+        "1.2.11": {
+          "nl": "Pocket Table",
+          "en": "Pocket Table",
+          "de": "Pocket Table",
+          "fr": "Pocket Table",
+          "es": "Pocket Table"
         }
       }
     },
@@ -932,6 +940,21 @@
         "1.0.0": {
           "en": "new: wet ink on 10 kinds of paper, drips when you tilt",
           "nl": "nieuw: natte inkt op 10 soorten papier, druipt als je kantelt"
+        }
+      }
+    },
+    "pockettable": {
+      "name": "Pocket Table",
+      "match": "^PocketTable-",
+      "group": "play",
+      "short": {
+        "nl": "Zeven tafelspellen, offline en zonder reclame: sudoku, mijnenveger, nonogram, vijf dobbelstenen, patience, pool en stenen-rummy. Elk spel onthoudt waar je was.",
+        "en": "Seven table games, offline and without ads: Sudoku, Minesweeper, Nonogram, Five Dice, Patience, Pool and Tile Rummy. Every game keeps its place."
+      },
+      "changes": {
+        "1.0.0": {
+          "en": "new: seven table games in one box",
+          "nl": "nieuw: zeven tafelspellen in één doos"
         }
       }
     }

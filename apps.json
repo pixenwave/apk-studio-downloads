@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.2.15",
+        "version": "1.2.16",
         "apps": [
           "Playground",
           "Playverse",
@@ -94,7 +94,8 @@
           "Mashcade",
           "Nib",
           "Bug Lab",
-          "Era"
+          "Era",
+          "Voxsmith"
         ]
       },
       "about": {
@@ -196,6 +197,13 @@
           "de": "Era",
           "fr": "Era",
           "es": "Era"
+        },
+        "1.2.16": {
+          "nl": "Voxsmith",
+          "en": "Voxsmith",
+          "de": "Voxsmith",
+          "fr": "Voxsmith",
+          "es": "Voxsmith"
         }
       }
     },
@@ -1047,6 +1055,21 @@
         "1.0.0": {
           "en": "new: 27 old screens for pictures and browsing",
           "nl": "nieuw: 27 oude schermen voor foto's en browsen"
+        }
+      }
+    },
+    "voxsmith": {
+      "name": "Voxsmith",
+      "match": "^Voxsmith-",
+      "group": "image",
+      "short": {
+        "nl": "Geglitchte pixelfoto's als voxelobjecten: exporteer .vox, .obj of een Unreal Tournament-map (1999).",
+        "en": "Glitched, pixelated pictures turned into voxel objects: export .vox, .obj or an Unreal Tournament (1999) map."
+      },
+      "changes": {
+        "1.0.0": {
+          "en": "new: pictures into voxels and UT99 maps",
+          "nl": "nieuw: foto's naar voxels en UT99-maps"
         }
       }
     }

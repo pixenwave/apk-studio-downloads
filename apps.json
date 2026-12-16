@@ -1089,6 +1089,10 @@
         "1.1.0": {
           "en": "anatomically correct insects with named body parts",
           "nl": "anatomisch kloppende insecten met namen van lichaamsdelen"
+        },
+        "1.2.0": {
+          "en": "new sculpted 3D models in an illustrated encyclopedia style",
+          "nl": "nieuwe 3D-modellen als uit een geïllustreerde encyclopedie"
         }
       }
     },

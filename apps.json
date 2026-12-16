@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.2.18",
+        "version": "1.2.19",
         "apps": [
           "Playground",
           "Playverse",
@@ -98,7 +98,8 @@
           "Voxsmith",
           "Tzolkin",
           "Parcels",
-          "Bare Browser"
+          "Bare Browser",
+          "Live Lens"
         ]
       },
       "about": {
@@ -221,6 +222,13 @@
           "de": "Bare Browser",
           "fr": "Bare Browser",
           "es": "Bare Browser"
+        },
+        "1.2.19": {
+          "nl": "Live Lens",
+          "en": "Live Lens",
+          "de": "Live Lens",
+          "fr": "Live Lens",
+          "es": "Live Lens"
         }
       }
     },
@@ -1144,6 +1152,21 @@
         "1.0.0": {
           "en": "new: text-only and images-only browsing",
           "nl": "nieuw: bladeren als alleen tekst of alleen beeld"
+        }
+      }
+    },
+    "livelens": {
+      "name": "Live Lens",
+      "match": "^LiveLens-",
+      "group": "image",
+      "short": {
+        "nl": "Live camerafilters, offline: anime-verf, uitsnede, zwart-wit, tint, pixel, ASCII, waas en echo, voor foto's en video zonder geluid.",
+        "en": "Live camera filters, offline: anime paint, cutout, black and white, hue, pixel, ASCII, blur and echo, for photos and silent video."
+      },
+      "changes": {
+        "1.0.0": {
+          "en": "new: nine live camera filters",
+          "nl": "nieuw: negen live camerafilters"
         }
       }
     }

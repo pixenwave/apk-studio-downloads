@@ -1087,13 +1087,17 @@
       "match": "^Tzolkin-",
       "group": "life",
       "short": {
-        "nl": "Maya-kalender zonder reclame: de Tzolkin-dag van vandaag met dagteken, Haab' en Lange Telling, een raster van 260 dagen, je eigen datum en een kleine widget.",
-        "en": "Ad-free Maya calendar: today's Tzolkin day with its sign, Haab' and Long Count, a 260-day grid, your own date and a small widget."
+        "nl": "260-dagenkalender zonder reclame met beide tellingen, klassiek Maya en Dreamspell: dagteken, kin-raster, golfspel, orakel, je eigen datum en een widget.",
+        "en": "Ad-free 260-day calendar with both counts, classical Maya and Dreamspell: day sign, kin grid, wavespell, oracle, your own date and a widget."
       },
       "changes": {
         "1.0.0": {
           "en": "new: ad-free Tzolkin calendar with widget",
           "nl": "nieuw: Tzolkin-kalender zonder reclame, met widget"
+        },
+        "1.1.0": {
+          "en": "Dreamspell mode next to the classical count, kin grid, wavespell and oracle, new coloured signs",
+          "nl": "Dreamspell-modus naast de klassieke telling, kin-raster, golfspel en orakel, nieuwe gekleurde tekens"
         }
       }
     },

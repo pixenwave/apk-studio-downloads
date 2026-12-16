@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.2.13",
+        "version": "1.2.14",
         "apps": [
           "Playground",
           "Playverse",
@@ -92,7 +92,8 @@
           "Inkwell",
           "Pocket Table",
           "Mashcade",
-          "Nib"
+          "Nib",
+          "Bug Lab"
         ]
       },
       "about": {
@@ -180,6 +181,13 @@
           "de": "Nib",
           "fr": "Nib",
           "es": "Nib"
+        },
+        "1.2.14": {
+          "nl": "Bug Lab",
+          "en": "Bug Lab",
+          "de": "Bug Lab",
+          "fr": "Bug Lab",
+          "es": "Bug Lab"
         }
       }
     },
@@ -1001,6 +1009,21 @@
         "1.0.0": {
           "en": "new: calligraphy with seven nibs and eleven effects",
           "nl": "nieuw: kalligrafie met zeven pennen en elf effecten"
+        }
+      }
+    },
+    "buglab": {
+      "name": "Bug Lab",
+      "match": "^BugLab-",
+      "group": "play",
+      "short": {
+        "nl": "36 insecten in 3D en als platte prent. Knijp om te zoomen, haal ze uit elkaar of bouw je eigen beest uit hun onderdelen.",
+        "en": "36 insects in 3D and as flat plates. Pinch to zoom, take them apart, or build your own bug from their parts."
+      },
+      "changes": {
+        "1.0.0": {
+          "en": "new: 36 insects and a build-your-own bug",
+          "nl": "nieuw: 36 insecten en je eigen beest bouwen"
         }
       }
     }

@@ -837,6 +837,15 @@
           "nl": "Nieuwe naam: RosyFields Touchscreen and Drawpad M1 drivers"
         }
       }
+    },
+    "kashyjiffy": {
+      "name": "KashyJiffy_v001",
+      "match": "^KashyJiffy-",
+      "short": {
+        "nl": "Maakt een GIF van de beelden in een map: stel beeldsnelheid, kwaliteit, breedte en herhaling in, of een maximale bestandsgrootte, met een live schatting.",
+        "en": "Makes a GIF from the images in a folder: set frame rate, quality, width and loop, or a maximum file size, with a live size estimate."
+      },
+      "group": "image"
     }
   },
   "groups": {

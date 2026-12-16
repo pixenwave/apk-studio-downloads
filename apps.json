@@ -1049,6 +1049,10 @@
         "1.0.0": {
           "en": "new: 36 insects and a build-your-own bug",
           "nl": "nieuw: 36 insecten en je eigen beest bouwen"
+        },
+        "1.1.0": {
+          "en": "anatomically correct insects with named body parts",
+          "nl": "anatomisch kloppende insecten met namen van lichaamsdelen"
         }
       }
     },

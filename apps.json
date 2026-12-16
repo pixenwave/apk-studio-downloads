@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.2.6",
+        "version": "1.2.7",
         "apps": [
           "Playground",
           "Playverse",
@@ -85,7 +85,8 @@
           "Pixenwave Overview",
           "Upscale Roulette",
           "SloppyPixelRadio Poster",
-          "RADROUL"
+          "RADROUL",
+          "KashyJiffy"
         ]
       },
       "about": {
@@ -845,7 +846,13 @@
         "nl": "Maakt een GIF van de beelden in een map: stel beeldsnelheid, kwaliteit, breedte en herhaling in, of een maximale bestandsgrootte, met een live schatting.",
         "en": "Makes a GIF from the images in a folder: set frame rate, quality, width and loop, or a maximum file size, with a live size estimate."
       },
-      "group": "media"
+      "group": "media",
+      "changes": {
+        "0.1.0": {
+          "en": "new on Android: same GIF maker as the Mac",
+          "nl": "nieuw op Android: dezelfde GIF-maker als op de Mac"
+        }
+      }
     }
   },
   "groups": {
@@ -1604,6 +1611,18 @@
         "en": "Small browser art toy from the HTML Art Tools collection.",
         "nl": "Klein kunst-speeltje voor in de browser, uit de HTML Art Tools."
       }
+    },
+    "kashyjiffy": {
+      "name": "KashyJiffy",
+      "url": "https://clauderoulettelite.vercel.app/kashyjiffy",
+      "group": "media",
+      "short": {
+        "en": "Make a GIF from a pile of images in your browser: frame rate, quality, width, loop, order and a maximum file size with a live estimate. Nothing is uploaded.",
+        "nl": "Maak in je browser een GIF van een stapel beelden: beeldsnelheid, kwaliteit, breedte, herhaling, volgorde en een maximale bestandsgrootte met live schatting. Er wordt niets geüpload."
+      },
+      "icon": "kashyjiffy",
+      "version": "0.1",
+      "date": "2026-12-16"
     }
   }
 }

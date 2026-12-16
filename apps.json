@@ -1004,6 +1004,10 @@
         "1.0.0": {
           "en": "new: seven table games in one box",
           "nl": "nieuw: zeven tafelspellen in één doos"
+        },
+        "1.1.0": {
+          "en": "new: 9-ball for two players in Pool",
+          "nl": "nieuw: 9-ball voor twee spelers in Pool"
         }
       }
     },

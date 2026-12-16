@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.2.14",
+        "version": "1.2.15",
         "apps": [
           "Playground",
           "Playverse",
@@ -93,7 +93,8 @@
           "Pocket Table",
           "Mashcade",
           "Nib",
-          "Bug Lab"
+          "Bug Lab",
+          "Era"
         ]
       },
       "about": {
@@ -188,6 +189,13 @@
           "de": "Bug Lab",
           "fr": "Bug Lab",
           "es": "Bug Lab"
+        },
+        "1.2.15": {
+          "nl": "Era",
+          "en": "Era",
+          "de": "Era",
+          "fr": "Era",
+          "es": "Era"
         }
       }
     },
@@ -1024,6 +1032,21 @@
         "1.0.0": {
           "en": "new: 36 insects and a build-your-own bug",
           "nl": "nieuw: 36 insecten en je eigen beest bouwen"
+        }
+      }
+    },
+    "era": {
+      "name": "Era",
+      "match": "^Era-",
+      "group": "media",
+      "short": {
+        "nl": "Een foto of het web door 27 schermen van vroeger: rekenmachines, vroege computers, telefoons, spelmachines en voertuiginstrumenten, met werkende toetsen.",
+        "en": "A picture or the web through 27 screens of the past: calculators, early computers, phones, game machines and vehicle instruments, with working keys."
+      },
+      "changes": {
+        "1.0.0": {
+          "en": "new: 27 old screens for pictures and browsing",
+          "nl": "nieuw: 27 oude schermen voor foto's en browsen"
         }
       }
     }

@@ -836,6 +836,10 @@
         "1.2.1": {
           "en": "New name: RosyFields Touchscreen and Drawpad M1 drivers",
           "nl": "Nieuwe naam: RosyFields Touchscreen and Drawpad M1 drivers"
+        },
+        "1.2.2": {
+          "en": "Less input lag: background page check, lighter smoothing, no disk writes while touching",
+          "nl": "Minder invoervertraging: paginacontrole op de achtergrond, lichter gladstrijken, geen schijfwerk tijdens aanraken"
         }
       }
     },

@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.2.12",
+        "version": "1.2.13",
         "apps": [
           "Playground",
           "Playverse",
@@ -91,7 +91,8 @@
           "Multitool",
           "Inkwell",
           "Pocket Table",
-          "Mashcade"
+          "Mashcade",
+          "Nib"
         ]
       },
       "about": {
@@ -172,6 +173,13 @@
           "de": "Mashcade",
           "fr": "Mashcade",
           "es": "Mashcade"
+        },
+        "1.2.13": {
+          "nl": "Nib",
+          "en": "Nib",
+          "de": "Nib",
+          "fr": "Nib",
+          "es": "Nib"
         }
       }
     },
@@ -978,6 +986,21 @@
         "1.0.0": {
           "en": "new: four mashed-up arcade games",
           "nl": "nieuw: vier gemixte arcadespellen"
+        }
+      }
+    },
+    "nib": {
+      "name": "Nib",
+      "match": "^Nib-",
+      "group": "image",
+      "short": {
+        "nl": "Kalligrafie voor de S Pen: zeven pennen en elf manieren van schrijven, van gewone inkt tot veelkleurig, druip, glitch, pixel, vloeibaar, zand, neon en chroom.",
+        "en": "Calligraphy for the S Pen: seven nibs and eleven ways of writing, from plain ink to multicolour, drip, glitch, pixel, liquid, sand, neon and chrome."
+      },
+      "changes": {
+        "1.0.0": {
+          "en": "new: calligraphy with seven nibs and eleven effects",
+          "nl": "nieuw: kalligrafie met zeven pennen en elf effecten"
         }
       }
     }

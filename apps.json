@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.2.8",
+        "version": "1.2.9",
         "apps": [
           "Playground",
           "Playverse",
@@ -87,7 +87,8 @@
           "SloppyPixelRadio Poster",
           "RADROUL",
           "KashyJiffy",
-          "Pixel Reel"
+          "Pixel Reel",
+          "Multitool"
         ]
       },
       "about": {
@@ -140,6 +141,13 @@
           "de": "Pixel Reel",
           "fr": "Pixel Reel",
           "es": "Pixel Reel"
+        },
+        "1.2.9": {
+          "nl": "Multitool",
+          "en": "Multitool",
+          "de": "Multitool",
+          "fr": "Multitool",
+          "es": "Multitool"
         }
       }
     },
@@ -886,6 +894,21 @@
         "1.0.0": {
           "en": "new: video player with 19 live pixel filters, also on web pages and YouTube",
           "nl": "nieuw: videospeler met 19 live pixelfilters, ook op webpagina's en YouTube"
+        }
+      }
+    },
+    "multitool": {
+      "name": "Multitool",
+      "match": "^Multitool-",
+      "group": "suites",
+      "short": {
+        "nl": "Zakmes vol kleine tools in één rustig overzicht: zaklamp, SOS, schermlamp, waterpas, kompas, timers, stopwatch, wekkers, herinneringen, rekenmachine, omrekenen, liniaal, teller, geluidsmeter en dobbelstenen. Tegels verbergen, verschuiven en vergroten.",
+        "en": "Swiss knife of small tools in one clean overview: flashlight, SOS, screen light, bubble level, compass, timers, stopwatch, alarms, reminders, calculator, converter, ruler, counter, sound meter and dice. Hide, reorder and resize the tiles."
+      },
+      "changes": {
+        "1.0.0": {
+          "en": "new: 15 tools in one app, alarms and timers that ring with the app closed",
+          "nl": "nieuw: 15 tools in één app, wekkers en timers die afgaan met de app dicht"
         }
       }
     }

@@ -229,3 +229,7 @@ h1.site .pfi:hover { opacity:.75; }
 .plogo { display:inline-flex; vertical-align:middle; margin-right:6px; -webkit-text-fill-color:initial; }
 .plogo img { width:34px; height:34px; display:block; }
 .bar > .plogo img { width:30px; height:30px; margin-right:10px; }
+.blk.app:not(.pinned) .icon { width:min(50cqw, 32cqh); height:min(50cqw, 32cqh); }
+.blk.app:not(.pinned) .name { font-size:clamp(9px, 8cqw, 14px); -webkit-line-clamp:2; }
+.blk.app:not(.pinned) .tlink { padding:6px 4px 24px; gap:3px; }
+.pfl { width:20px; height:18px; }

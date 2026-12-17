@@ -122,9 +122,10 @@ function fitBento() {
   const el = document.querySelector(".bento"); if (!el) return;
   const gap = 10, selPf = decodeURIComponent(location.hash.slice(1)).split("+")[0];
   el.style.removeProperty("--cols");
-  let cols = parseInt(getComputedStyle(el).getPropertyValue("--cols")) || 6, minRow = 40;
+  let cols = parseInt(getComputedStyle(el).getPropertyValue("--cols")) || 6, minRow = 40, rowK = 1;
   // one platform page (#apk / #html / #mac): choose as many columns as needed so every app fits on one screen
   if (window.innerWidth >= 500) {
+    const K = 1.35;
     const bl = [...el.querySelectorAll(".blk:not(.filtered):not(.howto)")].map(b => { const m = /span min\((\d+)/.exec(b.style.gridColumn) || [0, 1], r = /span (\d+)/.exec(b.style.gridRow) || [0, 2]; return { w: +m[1], h: +r[1] }; });
     const how = el.querySelector(".howto:not(.filtered)"), howH = how ? how.scrollHeight + gap : 0;
     const avail = window.innerHeight - (el.getBoundingClientRect().top + scrollY) - 56 - howH;
@@ -138,12 +139,12 @@ function fitBento() {
         maxr = Math.max(maxr, r + b.h); cc += w; }
       return maxr; };
     let pick = 0;
-    for (let c = cols; c <= 40; c++) { const cw0 = (el.clientWidth - gap * (c - 1)) / c, rw = (cw0 - gap) / 2; if (rw < 22) break;
+    for (let c = cols; c <= 40; c++) { const cw0 = (el.clientWidth - gap * (c - 1)) / c, rw = (cw0 - gap) / 2 * K; if (rw / K < 22) break;
       if (rowsFor(c) * (rw + gap) <= avail) { pick = c; break; } }
-    if (pick) { cols = pick; el.style.setProperty("--cols", cols); minRow = 22; }
+    if (pick) { cols = pick; el.style.setProperty("--cols", cols); minRow = 22; rowK = K; }
   }
   const cw = (el.clientWidth - gap * (cols - 1)) / cols;
-  const row = Math.max(minRow, (cw - gap) / 2);
+  const row = Math.max(minRow, (cw - gap) / 2) * rowK;
   el.style.setProperty("--row", row + "px");
   // the install help grows with its text: give it as many grid rows as it needs
   // the Hangar block grows when its text doesn't fit (narrow phones, long names)

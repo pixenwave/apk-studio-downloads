@@ -38,7 +38,7 @@ function draw(apps, status, isErr) {
   document.title = g.name + " · " + t("siteTitle");
   document.getElementById("title").textContent = g.name;
   document.getElementById("title").dataset.edit = g.slug + "|name";
-  const ic = document.getElementById("icon"); ic.onerror = () => ic.hidden = true; ic.onload = () => ic.hidden = false; ic.src = "/icons/" + g.slug + ".svg";
+  const ic = document.getElementById("icon"); ic.onerror = () => { if (/\.svg$/.test(ic.src)) ic.src = ic.src.replace(/\.svg$/, ".png"); else ic.hidden = true; }; ic.onload = () => ic.hidden = false; ic.src = "/icons/" + g.slug + ".svg";
   const l = g.files[0], older = g.files.slice(1);
   const v = f => f.version ? "v" + esc(f.version) : esc(f.name);
   const change = f => txt(g.changes[f.version]);

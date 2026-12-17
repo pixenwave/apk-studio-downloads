@@ -17,7 +17,7 @@
 <main id="grid"></main>
 <div id="msg" class="foot"></div>
 <script src="/common.js"></script>
-<script>window.fbIcon = img => { img.onerror = null; const nm = img.dataset.name || "?", w = nm.replace(/[^\p{L}\p{N} ]/gu, "").trim().split(/\s+/), ini = ((w[0] || "?")[0] + (w.length > 1 ? w[1][0] : "")).toUpperCase();
+<script>window.fbIcon = img => { if (/\.svg$/.test(img.src) && !img.dataset.png) { img.dataset.png = 1; img.onerror = () => fbIcon(img); img.src = img.src.replace(/\.svg$/, ".png"); return; } img.onerror = null; const nm = img.dataset.name || "?", w = nm.replace(/[^\p{L}\p{N} ]/gu, "").trim().split(/\s+/), ini = ((w[0] || "?")[0] + (w.length > 1 ? w[1][0] : "")).toUpperCase();
   let h = 0; for (const ch of nm) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   const sp = document.createElement("span"); sp.className = img.className + " fb"; sp.textContent = ini; sp.style.background = `hsl(${h % 360},55%,38%)`; img.replaceWith(sp); };</script>
 <script>if (window.GENERAL) document.body.classList.add("general");</script>

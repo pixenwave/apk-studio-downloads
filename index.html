@@ -83,7 +83,7 @@ function draw(apps, status, isErr) {
   const pfl = p => { const f = p.files[0], nm = p.platform === "apk" ? "Android" : p.platform === "html" ? "HTML" : "Mac";
     return f.web ? `<a class="pfl pf-${p.platform}" href="${esc(f.url)}" target="_blank" rel="noopener" draggable="false" title="${nm} · ${esc(t("open"))}">${ico(p)}</a>`
       : `<a class="pfl pf-${p.platform}" href="${esc(f.url)}" download draggable="false" title="${nm} · ${esc(f.name)} · ${mb(f.size)}">${ico(p)}</a>`; };
-  const fresh = Date.now() - 14 * 864e5;
+  const fresh = Date.now() - 3 * 864e5;
   const tile = g => { const plats = (g.plats || [g]).slice().sort((x, y) => PF.indexOf(x.platform) - PF.indexOf(y.platform)), sh = txt(g.short), gone = HIDE.has(g.slug) ? " gone" : "";
     const isNew = new Date(newest(g)).getTime() > fresh;
     return `<div class="blk app ct${gone}" data-bid="${g.slug}" data-slug="${g.slug}" data-n="${esc(g.name.toLowerCase())}">

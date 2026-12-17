@@ -1560,6 +1560,7 @@
     "free-the-pixels": {
       "name": "Free the Pixels! Roulette",
       "url": "https://pixenwave.vercel.app/web/free-the-pixels/",
+      "icon": "freethepixelsroulette",
       "group": "glitch",
       "short": {
         "en": "An homage to Lloyd Newell (OD NIWR) and the Free the Pixels spirit: the open source digital art group he started in 2014 with Joelle Duval, where…",

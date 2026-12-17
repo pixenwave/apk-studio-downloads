@@ -316,3 +316,9 @@ body.general h1.site .plogo img { width:28px; height:28px; display:block; }
 #grid .howto { margin:0 0 10px; padding:10px 14px; border:1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius:14px; background:color-mix(in srgb, var(--accent) 8%, var(--card)); font-size:14px; }
 #grid .howto summary { display:none; } #grid .howto ol { margin:4px 0; padding-left:22px; } #grid .howto p { margin:6px 0 0; color:var(--muted); font-size:13px; }
 @media (max-width:600px) { #grid .hstrip .short { display:none; } #grid .hstrip .hq { font-size:11px; max-width:90px; } #grid .bento { grid-template-columns:repeat(3, 1fr); } #grid .bento.list { grid-template-columns:1fr; } }
+#grid .bento { grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)); }
+#grid .ct .pfrow { flex-wrap:wrap; height:auto; min-height:28px; gap:3px; padding:0 2px 7px; }
+#grid .ct .pfl { width:auto; height:20px; padding:0 5px; border-radius:10px; font:700 10px/20px ui-monospace,Menlo,sans-serif; letter-spacing:-.01em; background:transparent; border:1px solid currentColor; white-space:nowrap; }
+#grid .ct .pfl.pf-apk { color:#3ddc84; } #grid .ct .pfl.pf-html { color:#5aa9ff; } #grid .ct .pfl.pf-mac { color:#c9ced6; }
+#grid .ct .pfl:hover { background:currentColor; } #grid .ct .pfl:hover { color:#0b0d10; }
+#grid .ct .pfl .arr { font:700 10px/18px inherit; }

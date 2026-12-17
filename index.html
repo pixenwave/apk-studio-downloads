@@ -49,11 +49,11 @@ function draw(apps, status, isErr) {
   const inPf = apps.filter(g => !selPf || g.platform === selPf);
   const usedGroups = [...groups.filter(gr => inPf.some(g => !g.pinned && g.group === gr.key)), ...(inPf.some(g => !g.pinned && grpOf(g) === "_other") ? [{ key: "_other", other: true }] : [])];
   const grName = gr => gr.other ? tt("otherGroup") : `<span data-gedit="${gr.key}">${esc(txt(gr.name))}</span>`;
-  const I18N = { nl: ["Zoek apps", "Raster", "Lijst", "A–Z", "Nieuwste", "nieuw", "Hoe installeer ik dit?", "Niets gevonden"], en: ["Search apps", "Grid", "List", "A–Z", "Newest", "new", "How to install", "Nothing found"],
-    de: ["Apps suchen", "Raster", "Liste", "A–Z", "Neueste", "neu", "Installieren?", "Nichts gefunden"], fr: ["Chercher des apps", "Grille", "Liste", "A–Z", "Récentes", "nouveau", "Comment installer", "Aucun résultat"], es: ["Buscar apps", "Cuadrícula", "Lista", "A–Z", "Recientes", "nuevo", "Cómo instalar", "Sin resultados"] };
+  const I18N = { nl: ["Zoek apps", "Raster", "Lijst", "A–Z", "Nieuwste", "nieuw", "Hoe installeer ik dit?", "Niets gevonden", "Download"], en: ["Search apps", "Grid", "List", "A–Z", "Newest", "new", "How to install", "Nothing found", "Download"],
+    de: ["Apps suchen", "Raster", "Liste", "A–Z", "Neueste", "neu", "Installieren?", "Nichts gefunden", "Laden"], fr: ["Chercher des apps", "Grille", "Liste", "A–Z", "Récentes", "nouveau", "Comment installer", "Aucun résultat", "Télécharger"], es: ["Buscar apps", "Cuadrícula", "Lista", "A–Z", "Recientes", "nuevo", "Cómo instalar", "Sin resultados", "Descargar"] };
   const X = I18N[lang] || I18N.en;
   const view = localStorage.getItem("view") === "list" ? "list" : "grid", sortMode = localStorage.getItem("sortMode") === "new" ? "new" : "az";
-  const EMO = { suites: "🧰", media: "🎞️", image: "🖼️", play: "🎮", life: "📓", audio: "🎧", _other: "✨" };
+  const EMO = { suites: "🧰", archive: "🗄️", player: "🎧", glitch: "⚡", compose: "✂️", toys: "🎨", media: "🎞️", image: "🖼️", play: "🎮", life: "📓", audio: "🎧", _other: "✨" };
   const emo = k => EMO[k] || (/game|play/.test(k) ? "🎮" : /audio|sound|music/.test(k) ? "🎧" : /image|photo|pic/.test(k) ? "🖼️" : "🔹");
   const q = window.__Q || "";
   const tabs = `<nav class="tabs">${[["", tt("allApps"), apps.length], ...PF.map(k => [k, tt("pf" + k), pfCount(k)])].filter(x => x[2]).map(([k, n, cnt]) =>
@@ -79,7 +79,7 @@ function draw(apps, status, isErr) {
   const pfIco = { apk: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>',
     mac: '<svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="6.5" y="19" width="11" height="2" rx="1" fill="currentColor"/></svg>',
     html: '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>' };
-  const ico = p => selPf ? `<b class="arr">${p.files[0].web ? "↗" : "↓"}</b>` : pfIco[p.platform];
+  const ico = p => selPf ? `<b class="arr">${p.files[0].web ? "↗ " + esc(t("open")) : "↓ " + esc(X[8])}</b>` : (p.platform === "apk" ? "Android" : p.platform === "html" ? "HTML" : "Mac");
   const pfl = p => { const f = p.files[0], nm = p.platform === "apk" ? "Android" : p.platform === "html" ? "HTML" : "Mac";
     return f.web ? `<a class="pfl pf-${p.platform}" href="${esc(f.url)}" target="_blank" rel="noopener" draggable="false" title="${nm} · ${esc(t("open"))}">${ico(p)}</a>`
       : `<a class="pfl pf-${p.platform}" href="${esc(f.url)}" download draggable="false" title="${nm} · ${esc(f.name)} · ${mb(f.size)}">${ico(p)}</a>`; };

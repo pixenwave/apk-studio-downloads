@@ -48,7 +48,7 @@
           "es": "primera versión Android"
         }
       },
-      "group": "media",
+      "group": "archive",
       "short": {
         "nl": "Draai het rad: willekeurig bestand.",
         "en": "Spin the wheel: random file.",
@@ -288,7 +288,7 @@
     "fileplayer-next": {
       "name": "FilePlayer Next",
       "match": "^FilePlayer-v1\\.",
-      "group": "media",
+      "group": "player",
       "short": {
         "nl": "Simpele mappen-muziekspeler.",
         "en": "Simple folder music player.",
@@ -301,7 +301,7 @@
     "fileplayer2-next": {
       "name": "FilePlayer 2 Next",
       "match": "^FilePlayer2-",
-      "group": "media",
+      "group": "player",
       "short": {
         "nl": "Mappen, muziek, video en foto's.",
         "en": "Folders, music, video and photos.",
@@ -323,7 +323,7 @@
     "fileplayer2": {
       "name": "FilePlayer 2 (original)",
       "match": "^FilePlayer-v3\\.",
-      "group": "media",
+      "group": "player",
       "short": {
         "nl": "Het originele FilePlayer 2.",
         "en": "The original FilePlayer 2.",
@@ -335,7 +335,7 @@
     "cropstudio-next": {
       "name": "Crop Studio Next",
       "match": "^CropStudio-v2\\.([7-9]|\\d\\d)",
-      "group": "image",
+      "group": "compose",
       "short": {
         "nl": "Bijsnijden, draaien, exporteren.",
         "en": "Crop, rotate, export.",
@@ -356,7 +356,7 @@
     "cropstudio": {
       "name": "Crop Studio (original)",
       "match": "^CropStudio-v2\\.[0-6]\\.",
-      "group": "image",
+      "group": "compose",
       "short": {
         "nl": "Het originele Crop Studio.",
         "en": "The original Crop Studio.",
@@ -590,7 +590,7 @@
     "baobapp": {
       "name": "XAIV's BAOBAPP",
       "match": "^XAIVs-BAOBAPP-",
-      "group": "image",
+      "group": "compose",
       "short": {
         "nl": "Beelden kiezen, croppen, naar stream sturen",
         "en": "Pick, crop, send images to a stream",
@@ -616,7 +616,7 @@
         "nl": "Een donkere mozaïekwand van je archief in willekeurige volgorde. Druk S om opnieuw te schudden. (Heette eerder Archief Collage.)",
         "en": "A dark mosaic wall of your archive in random order. Press S to shuffle again and be surprised. (Formerly Archief Collage.)"
       },
-      "group": "media"
+      "group": "archive"
     },
     "archiefmappen": {
       "name": "Archive Folders",
@@ -625,7 +625,7 @@
         "nl": "Blader door je archief zoals het op schijf staat: mappenboom met aantallen, een raster en een inspector met groot beeld. (Heette eerder Archief Mappen.)",
         "en": "Browse your archive as it sits on disk: folder tree with counts, a grid and an inspector with a large preview and details. (Formerly Archief Mappen.)"
       },
-      "group": "media"
+      "group": "archive"
     },
     "archiefraster": {
       "name": "Archive Grid",
@@ -634,7 +634,7 @@
         "nl": "Je hele beeldarchief in één groot, snel raster: zoek op naam of map, sorteer, kies de grootte en open een beeld groot of in Quick Look. (Heette eerder Archief Raster.)",
         "en": "Your whole image archive in one big, fast grid: search by name or folder, sort, pick a size, open an image large or in Quick Look. (Formerly Archief Raster.)"
       },
-      "group": "media"
+      "group": "archive"
     },
     "archieftijdlijn": {
       "name": "Archive Timeline",
@@ -643,7 +643,7 @@
         "nl": "Je archief als tijdlijn: een sectie per jaar met een vaste jaarkop en een jaarliniaal om meteen naar een jaar te springen. (Heette eerder Archief Tijdlijn.)",
         "en": "Your archive as a timeline: a section per year with a sticky year header and a year ruler to jump straight to any year. (Formerly Archief Tijdlijn.)"
       },
-      "group": "media"
+      "group": "archive"
     },
     "archivestats": {
       "name": "Archive Stats",
@@ -652,7 +652,7 @@
         "nl": "Getallen en diagrammen over je beeldarchief: beelden en grootte per jaar, mappen, bestandstypes, groei, kalenders en meer. Alleen-lezen.",
         "en": "Numbers and diagrams about your image archive: images and size per year, folders, file types, growth, calendars and more. Read-only."
       },
-      "group": "media"
+      "group": "archive"
     },
     "beeldtaal": {
       "name": "Visual Language",
@@ -661,7 +661,7 @@
         "nl": "Leg kunststijlen uit de kunstgeschiedenis als filters over je beeld, stapel ze en exporteer op volle resolutie. (Heette eerder Beeldtaal.)",
         "en": "Lay styles from art history over your image as filters, stack them and export at full resolution. (Formerly Beeldtaal.)"
       },
-      "group": "image"
+      "group": "glitch"
     },
     "cadavreexquisroulette": {
       "name": "Cadavre Exquis Roulette",
@@ -670,7 +670,7 @@
         "nl": "Het surrealistische vouwspel: stroken of een raster, elk stuk uit een ander beeld. Zet stukken vast, versleep de lijnen, laat randen overvloeien.",
         "en": "The surrealist folding game: strips or a grid, each piece from a different image. Lock pieces, drag the lines, let edges jitter and blend."
       },
-      "group": "image"
+      "group": "compose"
     },
     "collageroulette": {
       "name": "Collage Roulette",
@@ -679,7 +679,7 @@
         "nl": "Kiest 3 tot 7 willekeurige beelden uit je mappen en knipt ze met een willekeurig recept tot een nieuwe collage.",
         "en": "Picks 3 to 7 random images from your folders and cuts them into a new collage with a random recipe."
       },
-      "group": "image"
+      "group": "compose"
     },
     "computationalnoiseroulette": {
       "name": "Computational Noise Roulette",
@@ -688,7 +688,7 @@
         "nl": "Puur berekende ruis, geen beelden nodig: elke spin mengt 13 rekenmethodes, een seed, een mengmodus, een kleurbehandeling en een vorm.",
         "en": "Purely computed noise, no images needed: every spin mixes 13 computation methods, a seed, a blend mode, a colour treatment and a shape."
       },
-      "group": "image"
+      "group": "glitch"
     },
     "glitchdata": {
       "name": "Glitch Data",
@@ -697,7 +697,7 @@
         "nl": "Echte datacorruptie: Datamosh met kapotte JPEG-bytes, JPEG Crush en Bit Rot. Het rad kiest het beeld.",
         "en": "Real data corruption: Datamosh with broken JPEG bytes, JPEG Crush and Bit Rot. The wheel picks the image."
       },
-      "group": "image"
+      "group": "glitch"
     },
     "glitchkanaal": {
       "name": "Glitch Channel",
@@ -706,7 +706,7 @@
         "nl": "Spelen met kleurkanalen: RGB Shift, Kanaalwissel, Inversiebanden, Bitwise en Valse kleur. Het rad kiest het beeld. (Heette eerder Glitch Kanaal.)",
         "en": "Playing with colour channels: RGB Shift, Channel Swap, Inversion Bands, Bitwise and False Colour. The wheel picks the image. (Formerly Glitch Kanaal.)"
       },
-      "group": "image"
+      "group": "glitch"
     },
     "glitchraster": {
       "name": "Glitch Raster",
@@ -715,7 +715,7 @@
         "nl": "Minder kleuren, grovere pixels: Bitcrush, Mosaic en Dither (Bayer, Floyd–Steinberg, Atkinson, Game Boy, CGA, duotoon).",
         "en": "Fewer colours, coarser pixels: Bitcrush, Mosaic and Dither (Bayer, Floyd–Steinberg, Atkinson, Game Boy, CGA, duotone)."
       },
-      "group": "image"
+      "group": "glitch"
     },
     "glitchroulette": {
       "name": "Glitch Roulette",
@@ -724,7 +724,7 @@
         "nl": "Het rad kiest een willekeurig beeld uit je mappen; daarna stapel je glitches met sliders. Alle 26 glitches op één pagina.",
         "en": "The wheel picks a random image from your folders, then you stack glitches with sliders. All 26 glitches on one page."
       },
-      "group": "image"
+      "group": "glitch"
     },
     "glitchshift": {
       "name": "Glitch Shift",
@@ -733,7 +733,7 @@
         "nl": "Glitches die pixels verschuiven: slices, blokken, golven, stride en spiegel. Het rad kiest het beeld.",
         "en": "Glitches that shift pixels: slices, blocks, waves, stride and mirror. The wheel picks the image."
       },
-      "group": "image"
+      "group": "glitch"
     },
     "glitchsignaal": {
       "name": "Glitch Signal",
@@ -742,7 +742,7 @@
         "nl": "Kapot tv-signaal over je archief: VHS, CRT, scanlines, feedback en ruis. Spin voor een willekeurig beeld met nieuwe glitches. (Heette eerder Glitch Signaal.)",
         "en": "Broken TV signal over your archive: VHS, CRT, scanlines, feedback and noise. Spin for a random image with new glitches. (Formerly Glitch Signaal.)"
       },
-      "group": "image"
+      "group": "glitch"
     },
     "glitchsort": {
       "name": "Glitch Sort",
@@ -751,7 +751,7 @@
         "nl": "Pixels sorteren en slepen: Pixel Sort, Sort Vlakken en Pixel Drag. Het rad kiest het beeld.",
         "en": "Sorting and dragging pixels: Pixel Sort, Sort Areas and Pixel Drag. The wheel picks the image."
       },
-      "group": "image"
+      "group": "glitch"
     },
     "limitationroulette": {
       "name": "Limitation Roulette",
@@ -760,7 +760,7 @@
         "nl": "Deelt 1 tot 3 echte creatieve beperkingen plus een tijdslimiet uit, gekoppeld aan een beeld uit je eigen archief.",
         "en": "Deals 1 to 3 real creative limitations plus a time limit, tied to an image from your own archive."
       },
-      "group": "image"
+      "group": "glitch"
     },
     "paletroulette": {
       "name": "Palette Roulette",
@@ -769,7 +769,7 @@
         "nl": "Een willekeurig beeld, zijn kleurpalet en een kleurstudie met alleen die kleuren. Klik een kleur om de hexcode te kopiëren. (Heette eerder Palet Roulette.)",
         "en": "A random image, its colour palette and a colour study using only those colours. Click a colour to copy its hex code. (Formerly Palet Roulette.)"
       },
-      "group": "image"
+      "group": "glitch"
     },
     "radioroulette": {
       "name": "Radio Roulette",
@@ -778,7 +778,7 @@
         "nl": "Shuffle internetradio van internet-radio.com: één knop kiest een willekeurige zender. Geschiedenis, favorieten, genrewolk, kaoss pad en opnemen.",
         "en": "Shuffle internet radio from internet-radio.com: one button picks a random station. History, favourites, a genre cloud, a kaoss pad and session recording."
       },
-      "group": "media"
+      "group": "player"
     },
     "rekenruis": {
       "name": "Calc Noise",
@@ -787,7 +787,7 @@
         "nl": "Vierkante ruisbeelden rechtstreeks uit getallen berekend: 13 methodes, elke seed geeft één vast beeld. Met de 116 originele voorbeelden. (Heette eerder Rekenruis.)",
         "en": "Square noise images computed straight from numbers: 13 methods, every seed gives one fixed image. With the 116 original samples. (Formerly Rekenruis.)"
       },
-      "group": "image"
+      "group": "glitch"
     },
     "sloppypixelradioposter": {
       "name": "SloppyPixelRadio Poster",
@@ -796,7 +796,7 @@
         "nl": "Post beelden met bijschrift op schema in een Telegram-chat of -kanaal, zonder bot: op de Mac door de Telegram-app te bedienen zoals iemand aan het toetsenbord, op Android via je eigen Telegram-app (Poster tikt op Verstuur, of jij vanuit een melding).",
         "en": "Posts pictures with captions to a Telegram chat or channel on a schedule, no bot: on the Mac by driving the Telegram app like a person at the keyboard, on Android through your own Telegram app (Poster taps Send, or you do from a notification)."
       },
-      "group": "media"
+      "group": "player"
     },
     "radroul": {
       "name": "RADROUL",
@@ -811,7 +811,7 @@
           "en": "rebuilt by Claude, keeps your favourites"
         }
       },
-      "group": "media"
+      "group": "player"
     },
     "zaadje": {
       "name": "Little Seed",
@@ -820,12 +820,12 @@
         "nl": "Typ een woord en er groeit een generatief patroon uit. Hetzelfde woord geeft altijd hetzelfde beeld, met kleuren uit je archief. (Heette eerder Zaadje.)",
         "en": "Type a word and a generative pattern grows out of it. The same word always gives the same picture, with colours from your archive. (Formerly Zaadje.)"
       },
-      "group": "image"
+      "group": "glitch"
     },
     "fileplayeroriginal": {
       "name": "FilePlayer (original)",
       "match": "^FilePlayerOriginal-",
-      "group": "media",
+      "group": "player",
       "short": {
         "en": "The very first FilePlayer",
         "nl": "De allereerste FilePlayer",
@@ -850,7 +850,7 @@
     "archivebrowser": {
       "name": "ArchiveBrowser",
       "match": "^ArchiveBrowser-",
-      "group": "media",
+      "group": "archive",
       "short": {
         "en": "Browse your image archive on Mac",
         "nl": "Blader door je beeldarchief op Mac",
@@ -862,7 +862,7 @@
     "apprianpickett": {
       "name": "ApprianPickett",
       "match": "^ApprianPickett-",
-      "group": "image",
+      "group": "compose",
       "short": {
         "nl": "Breek een vorm in scherven en patronen.",
         "en": "Shatter a shape into shards and patterns.",
@@ -884,7 +884,7 @@
     "appickett": {
       "name": "APPICKETT",
       "match": "^APPICKETT-",
-      "group": "image",
+      "group": "compose",
       "short": {
         "nl": "Luid pixelinstrument met glitches.",
         "en": "Loud pixel instrument with glitches.",
@@ -931,7 +931,7 @@
         "nl": "Bit Rot apart: rauwe pixelbytes rotten met bitflips, gekopieerde stukken en herhaalde patronen, met alle sliders. Het rad kiest het beeld.",
         "en": "Bit Rot on its own: raw pixel bytes rot with bit flips, copied chunks and repeating patterns, with every slider. The wheel picks the image."
       },
-      "group": "image"
+      "group": "glitch"
     },
     "scrollop": {
       "name": "scrollOP",
@@ -940,7 +940,7 @@
         "nl": "Op-art uit je eigen beeld: lijnen die meebuigen met het licht en dikker worden in het donker, zes patronen, 17 sliders, live scrollen en GIF-lussen.",
         "en": "Op-art from your own image: lines that bend with the light and thicken in the dark, six patterns, 17 sliders, live scrolling and GIF loops."
       },
-      "group": "image"
+      "group": "glitch"
     },
     "collageroulettebaobapp": {
       "name": "Collage Roulette BAOBAPP",
@@ -949,7 +949,7 @@
         "nl": "Collage Roulette, BAOBAPP edition: elke collage die je maakt gaat terug in de pot, met twee extra recepten, Baobab en Feed.",
         "en": "Collage Roulette, BAOBAPP edition: every collage you make goes back into the pool, with two extra recipes, Baobab and Feed."
       },
-      "group": "image"
+      "group": "compose"
     },
     "upscaleroulette": {
       "name": "Upscale Roulette",
@@ -958,7 +958,7 @@
         "nl": "Elke offline manier om een beeld groter of kleiner te maken, naast elkaar, tot 4096 x 2160: Lanczos, MetalFX, pixelart en meer, plus vervaging, JPEG-kraak en 4 pixels.",
         "en": "Every offline way to make an image bigger or smaller, side by side, up to 4096 x 2160: Lanczos, MetalFX, pixel art and more, plus blur, JPEG crunch and 4-pixel downscales."
       },
-      "group": "image"
+      "group": "glitch"
     },
     "txtmd": {
       "name": "txtmd",
@@ -967,7 +967,7 @@
         "nl": "Een donkere editor voor platte tekst in .txt en .md: geen opmaak, één schuif voor de lettergrootte, snel opslaan op het bureaublad met versienummers, autosave na een minuut en export naar html, doc, docx, odt, rtf en pdf.",
         "en": "A dark, plain-text editor for .txt and .md: no markup, one font-size slider, quick saves to the Desktop with version numbers, autosave after a minute, and export to html, doc, docx, odt, rtf and pdf."
       },
-      "group": "media"
+      "group": "archive"
     },
     "pixenwavetouch": {
       "name": "RosyFields Touchscreen and Drawpad M1 drivers",
@@ -976,7 +976,7 @@
         "en": "Mac touchscreen driver for Apple silicon, as a normal app: touch like a tablet with one-finger scrolling and momentum, or use the screen as a trackpad, a mouse or for finger and stylus painting. Also drives the Wacom Bamboo.",
         "nl": "Mac-touchscreendriver voor Apple silicon, als gewone app: aanraken als op een tablet met scrollen met één vinger en vaart, of het scherm gebruiken als trackpad, muis of om te schilderen met vinger of stylus. Stuurt ook de Wacom Bamboo aan."
       },
-      "group": "media",
+      "group": "player",
       "changes": {
         "1.2.0": {
           "en": "New name; Touch, Trackpad, Mouse and Draw modes; one-finger scrolling with momentum; smoothing",
@@ -999,7 +999,7 @@
         "nl": "Maakt een GIF van de beelden in een map: stel beeldsnelheid, kwaliteit, breedte en herhaling in, of een maximale bestandsgrootte, met een live schatting.",
         "en": "Makes a GIF from the images in a folder: set frame rate, quality, width and loop, or a maximum file size, with a live size estimate."
       },
-      "group": "media",
+      "group": "player",
       "changes": {
         "0.1.0": {
           "en": "new on Android: same GIF maker as the Mac",
@@ -1010,7 +1010,7 @@
     "pixenwavecam": {
       "name": "Pixenwave Cam",
       "match": "^PixenwaveCam-",
-      "group": "src",
+      "group": "glitch",
       "short": {
         "nl": "Companion voor de Canon EOS 400D: kies een look (Picture Style, witbalans, WB-verschuiving, ISO, belichting) uit voorinstellingen of willekeurig, de Mac zet hem via USB op de camera, maakt de foto en haalt hem binnen. Daarna fisheye, ASCII, glitch, pixel sort, halftoon, CRT en dither op de Mac. Of fotografeer met de knop van de camera zelf (tethered).",
         "en": "Companion voor de Canon EOS 400D: kies een look (Picture Style, witbalans, WB-verschuiving, ISO, belichting) uit voorinstellingen of willekeurig, de Mac zet hem via USB op de camera, maakt de foto en haalt hem binnen. Daarna fisheye, ASCII, glitch, pixel sort, halftoon, CRT en dither op de Mac. Of fotografeer met de knop van de camera zelf (tethered)."
@@ -1019,7 +1019,7 @@
     "pixelreel": {
       "name": "Pixel Reel",
       "match": "^PixelReel-",
-      "group": "media",
+      "group": "archive",
       "short": {
         "nl": "Videospeler met live pixelfilters: pixels, blur-stretch, CRT, dither, caleidoscoop en nog 14, in twee lagen. Speelt je video's of een link, en filtert webpagina's en YouTube live in Webmodus. Eén tik stuurt het gefilterde beeld naar Telegram.",
         "en": "Video player with live pixel filters: pixels, blur stretch, CRT, dither, kaleidoscope and 14 more, two layers deep. Plays your videos or a link, and filters web pages and YouTube live in Web mode. One tap sends the filtered frame to Telegram."
@@ -1049,7 +1049,7 @@
     "inkwell": {
       "name": "Inkwell",
       "match": "^Inkwell-",
-      "group": "image",
+      "group": "compose",
       "short": {
         "nl": "Inktig, druipend tekenen op papier dat zich als papier gedraagt: 10 papiersoorten (rijstpapier, aquarel, krantenpapier, vloei, kraft, glans…) en 11 inkten die intrekken, uitvloeien, uitbloeien, met donkere randen drogen en druipen als je kantelt. S Pen-druk en -kanteling.",
         "en": "Inky, drippy drawing on paper that behaves like paper: 10 papers (rice, watercolour, newsprint, blotting, kraft, glossy…) and 11 inks that soak, feather, bloom, dry with dark rims and drip when you tilt. S Pen pressure and tilt."
@@ -1106,7 +1106,7 @@
     "nib": {
       "name": "Nib",
       "match": "^Nib-",
-      "group": "image",
+      "group": "compose",
       "short": {
         "nl": "Kalligrafie voor de S Pen: zeven pennen en elf manieren van schrijven, van gewone inkt tot veelkleurig, druip, glitch, pixel, vloeibaar, zand, neon en chroom.",
         "en": "Calligraphy for the S Pen: seven nibs and eleven ways of writing, from plain ink to multicolour, drip, glitch, pixel, liquid, sand, neon and chrome."
@@ -1144,7 +1144,7 @@
     "era": {
       "name": "Era",
       "match": "^Era-",
-      "group": "media",
+      "group": "archive",
       "short": {
         "nl": "Een foto of het web door 27 schermen van vroeger: rekenmachines, vroege computers, telefoons, spelmachines en voertuiginstrumenten, met werkende toetsen.",
         "en": "A picture or the web through 27 screens of the past: calculators, early computers, phones, game machines and vehicle instruments, with working keys."
@@ -1159,7 +1159,7 @@
     "voxsmith": {
       "name": "Voxsmith",
       "match": "^Voxsmith-",
-      "group": "image",
+      "group": "compose",
       "short": {
         "nl": "Geglitchte pixelfoto's als voxelobjecten: exporteer .vox, .obj of een Unreal Tournament-map (1999).",
         "en": "Glitched, pixelated pictures turned into voxel objects: export .vox, .obj or an Unreal Tournament (1999) map."
@@ -1208,7 +1208,7 @@
     "barebrowser": {
       "name": "Bare Browser",
       "match": "^BareBrowser-",
-      "group": "media",
+      "group": "archive",
       "short": {
         "nl": "Een donkere browser die een pagina als alleen tekst of alleen beeld kan tonen. Vasthouden om naar Telegram te sturen, of alle beelden als zip downloaden.",
         "en": "A dark browser that can show a page as plain text or as images only. Hold to send to Telegram, or download all images as a zip."
@@ -1223,7 +1223,7 @@
     "livelens": {
       "name": "Live Lens",
       "match": "^LiveLens-",
-      "group": "image",
+      "group": "glitch",
       "short": {
         "nl": "Live camerafilters, offline: anime-verf, uitsnede, zwart-wit, tint, pixel, ASCII, waas en echo, voor foto's en video zonder geluid.",
         "en": "Live camera filters, offline: anime paint, cutout, black and white, hue, pixel, ASCII, blur and echo, for photos and silent video."
@@ -1238,7 +1238,7 @@
     "cutoutroulette": {
       "name": "Cutout Roulette",
       "match": "^CutoutRoulette-",
-      "group": "image",
+      "group": "glitch",
       "short": {
         "nl": "Knip een onderwerp uit een afbeelding met 13 offline methodes en bewaar een transparante PNG of een stilstaande of geanimeerde sticker.",
         "en": "Cut a subject out of a picture with 13 offline methods, then save a transparent PNG or a still or animated sticker."
@@ -1253,7 +1253,7 @@
     "softcopy": {
       "name": "Softcopy",
       "match": "^Softcopy-",
-      "group": "image",
+      "group": "glitch",
       "short": {
         "nl": "Een kopie van een kopie: zachte, organische vervorming, generatie na generatie. Blader terug en exporteer een contactvel of GIF.",
         "en": "A copy of a copy: gentle, organic distortion, generation after generation. Scrub back through them, export a contact sheet or GIF."
@@ -1268,7 +1268,7 @@
     "dubbox": {
       "name": "Dub Box",
       "match": "^DubBox-",
-      "group": "media",
+      "group": "player",
       "short": {
         "nl": "Reggae/dub-geluidsmaker: dub-sirene met 8 presets, riddim-machine waar je onderdelen uit kunt laten vallen, 8 samplepads voor eigen geluiden en een Kaoss-pad, alles door tape-echo, galm en filter. Neemt op als WAV en stuurt naar Telegram.",
         "en": "Reggae / dub sound maker: a dub siren with 8 held presets, a riddim machine (one drop, rockers, steppers, digital) you can drop parts out of, 8 sample pads for your own sounds, and a Kaoss pad, all through a tempo-locked tape echo, reverb and filter. Records to WAV and sends to Telegram."
@@ -1287,7 +1287,7 @@
     "dubdecks": {
       "name": "Dub Decks",
       "match": "^DubDecks-",
-      "group": "media",
+      "group": "player",
       "short": {
         "nl": "DJ-mixer met twee decks voor je eigen muziek: crossfader, 3-bands EQ met kills, filter, echo-send en tempo per deck, BPM-meting en sync, beat-loops, cue, Kaoss-pad op de mix, galm, opnemen als WAV en naar Telegram sturen. Drie oefenplaten ingebouwd.",
         "en": "Two-deck DJ mixer for your own music: crossfader, 3-band EQ with kills, filter, echo send and tempo per deck, BPM detection and sync, beat loops, cue, a Kaoss pad on the mix, reverb, recording to WAV and send to Telegram. Three built-in practice records."
@@ -1310,7 +1310,7 @@
         "nl": "Een roulette voor je flatbedscanner: draai voor een scanografie-recept, scaneffecten en een mix, en scan. Met een Scan Timer voor time-lapses (cyanotypie, thermisch papier, petrischalen) met GIF en contactvel. Vereist sane-backends (brew install sane-backends).",
         "en": "A roulette for your flatbed scanner: spin for a scanography recipe, scan effects and a mix, then scan. Plus a Scan Timer for time-lapses (cyanotype, thermal paper, petri dishes) with GIF and contact sheet output. Needs sane-backends (brew install sane-backends)."
       },
-      "group": "media"
+      "group": "archive"
     },
     "scanner": {
       "name": "Scanner",
@@ -1319,7 +1319,7 @@
         "nl": "Scant met een usb-flatbedscanner op een Apple-silicon-Mac via de open SANE-drivers (gemaakt voor de Canon CanoScan LiDE 110, waar Canon geen M1-driver voor heeft): voorbeeld van het glas, kader slepen, kleur of grijs, resolutie en formaat. Vereist sane-backends (brew install sane-backends).",
         "en": "Scans with a USB flatbed scanner on an Apple-silicon Mac through the open-source SANE drivers (made for the Canon CanoScan LiDE 110, which has no M1 driver from Canon): preview the glass, drag a box, choose colour or grey, resolution and format. Needs sane-backends (brew install sane-backends)."
       },
-      "group": "media"
+      "group": "archive"
     },
     "freethepixelsroulette": {
       "name": "Free the Pixels! Roulette",
@@ -1328,10 +1328,64 @@
         "nl": "Een generatieve hommage aan Lloyd Newell (OD NIWR) en Free the Pixels: elke spin bevrijdt de pixels van 1 tot 3 van je eigen beelden.",
         "en": "A generative homage to Lloyd Newell (OD NIWR) and the Free the Pixels spirit: every spin frees the pixels of 1 to 3 of your own images."
       },
-      "group": "image"
+      "group": "glitch"
     }
   },
   "groups": {
+    "suites": {
+      "name": {
+        "nl": "Alles-in-één",
+        "en": "All-in-one",
+        "de": "Alles in einem",
+        "fr": "Tout-en-un",
+        "es": "Todo en uno"
+      }
+    },
+    "archive": {
+      "name": {
+        "nl": "Archief & bestanden",
+        "en": "Archive & files",
+        "de": "Archiv & Dateien",
+        "fr": "Archives & fichiers",
+        "es": "Archivo y archivos"
+      }
+    },
+    "player": {
+      "name": {
+        "nl": "Spelers & audio",
+        "en": "Players & audio",
+        "de": "Player & Audio",
+        "fr": "Lecteurs & audio",
+        "es": "Reproductores y audio"
+      }
+    },
+    "glitch": {
+      "name": {
+        "nl": "Glitch & effecten",
+        "en": "Glitch & effects",
+        "de": "Glitch & Effekte",
+        "fr": "Glitch & effets",
+        "es": "Glitch y efectos"
+      }
+    },
+    "compose": {
+      "name": {
+        "nl": "Collage & croppen",
+        "en": "Collage & crop",
+        "de": "Collage & Zuschnitt",
+        "fr": "Collage & recadrage",
+        "es": "Collage y recorte"
+      }
+    },
+    "toys": {
+      "name": {
+        "nl": "Kunstspeeltjes",
+        "en": "Art toys",
+        "de": "Kunstspielzeug",
+        "fr": "Jouets d'art",
+        "es": "Juguetes de arte"
+      }
+    },
     "play": {
       "name": {
         "nl": "Speeltuinen & voxels",
@@ -1350,33 +1404,6 @@
         "es": "Diario"
       }
     },
-    "suites": {
-      "name": {
-        "nl": "Alles-in-één",
-        "en": "All-in-one",
-        "de": "Alles in einem",
-        "fr": "Tout-en-un",
-        "es": "Todo en uno"
-      }
-    },
-    "media": {
-      "name": {
-        "nl": "Media & bestanden",
-        "en": "Media & files",
-        "de": "Medien & Dateien",
-        "fr": "Médias & fichiers",
-        "es": "Multimedia y archivos"
-      }
-    },
-    "image": {
-      "name": {
-        "nl": "Afbeeldingen",
-        "en": "Images",
-        "de": "Bilder",
-        "fr": "Images",
-        "es": "Imágenes"
-      }
-    },
     "overview": {
       "name": {
         "nl": "Overzicht",
@@ -1384,24 +1411,6 @@
         "de": "Übersicht",
         "fr": "Vue d'ensemble",
         "es": "Resumen"
-      }
-    },
-    "src": {
-      "name": {
-        "nl": "Met bronbeelden",
-        "en": "With source images",
-        "de": "Mit Quellbildern",
-        "fr": "Avec images sources",
-        "es": "Con imágenes de origen"
-      }
-    },
-    "nosrc": {
-      "name": {
-        "nl": "Zonder bronbeelden",
-        "en": "Without source images",
-        "de": "Ohne Quellbilder",
-        "fr": "Sans images sources",
-        "es": "Sin imágenes de origen"
       }
     }
   },
@@ -1537,7 +1546,7 @@
     "claude-roulette": {
       "name": "Claude Roulette IRL",
       "url": "https://pixenwave.vercel.app/web/claude-roulette/",
-      "group": "src",
+      "group": "compose",
       "short": {
         "en": "Claude Roulette IRL, een woordgrap op cloud: een wolk van al je eigen gereedschappen.",
         "nl": "Claude Roulette IRL, een woordgrap op cloud: een wolk van al je eigen gereedschappen."
@@ -1547,7 +1556,7 @@
     "free-the-pixels": {
       "name": "Free the Pixels! Roulette",
       "url": "https://pixenwave.vercel.app/web/free-the-pixels/",
-      "group": "src",
+      "group": "glitch",
       "short": {
         "en": "An homage to Lloyd Newell (OD NIWR) and the Free the Pixels spirit: the open source digital art group he started in 2014 with Joelle Duval, where…",
         "nl": "An homage to Lloyd Newell (OD NIWR) and the Free the Pixels spirit: the open source digital art group he started in 2014 with Joelle Duval, where…"
@@ -1556,7 +1565,7 @@
     "collage": {
       "name": "Collage Roulette",
       "url": "https://pixenwave.vercel.app/web/collage/",
-      "group": "src",
+      "group": "compose",
       "short": {
         "en": "Kiest 3 tot 7 willekeurige beelden uit je mappen en knipt ze met een willekeurig recept tot een nieuwe collage.",
         "nl": "Kiest 3 tot 7 willekeurige beelden uit je mappen en knipt ze met een willekeurig recept tot een nieuwe collage."
@@ -1566,7 +1575,7 @@
     "collage-baobapp": {
       "name": "Collage Roulette BAOBAPP",
       "url": "https://pixenwave.vercel.app/web/collage-baobapp/",
-      "group": "src",
+      "group": "compose",
       "short": {
         "en": "Collage Roulette, BAOBAPP edition: elke collage die je maakt gaat in de feed en komt terug in de pot, zodat het werk zichzelf opeet zoals Xavs…",
         "nl": "Collage Roulette, BAOBAPP edition: elke collage die je maakt gaat in de feed en komt terug in de pot, zodat het werk zichzelf opeet zoals Xavs…"
@@ -1576,7 +1585,7 @@
     "palette": {
       "name": "Palette Roulette",
       "url": "https://pixenwave.vercel.app/web/palette/",
-      "group": "src",
+      "group": "glitch",
       "short": {
         "en": "Een willekeurig beeld, zijn kleurpalet, en een kleurstudie met alleen die kleuren.",
         "nl": "Een willekeurig beeld, zijn kleurpalet, en een kleurstudie met alleen die kleuren."
@@ -1586,7 +1595,7 @@
     "visual-language": {
       "name": "Visual Language",
       "url": "https://pixenwave.vercel.app/web/visual-language/",
-      "group": "src",
+      "group": "glitch",
       "short": {
         "en": "Leg kunststijlen uit de kunstgeschiedenis als filters over je beeld, stapel ze, en exporteer op volle resolutie of stuur naar Telegram.",
         "nl": "Leg kunststijlen uit de kunstgeschiedenis als filters over je beeld, stapel ze, en exporteer op volle resolutie of stuur naar Telegram."
@@ -1596,7 +1605,7 @@
     "little-seed": {
       "name": "Little Seed",
       "url": "https://pixenwave.vercel.app/web/little-seed/",
-      "group": "src",
+      "group": "glitch",
       "short": {
         "en": "Typ een woord en er groeit een generatief patroon uit.",
         "nl": "Typ een woord en er groeit een generatief patroon uit."
@@ -1606,7 +1615,7 @@
     "cadavre": {
       "name": "Cadavre Exquis Roulette",
       "url": "https://pixenwave.vercel.app/web/cadavre/",
-      "group": "src",
+      "group": "compose",
       "short": {
         "en": "Het surrealistische vouwspel: stroken (liggend, staand of diagonaal) of een raster, elk stuk uit een ander beeld.",
         "nl": "Het surrealistische vouwspel: stroken (liggend, staand of diagonaal) of een raster, elk stuk uit een ander beeld."
@@ -1616,7 +1625,7 @@
     "limitation": {
       "name": "Limitation Roulette",
       "url": "https://pixenwave.vercel.app/web/limitation/",
-      "group": "src",
+      "group": "glitch",
       "short": {
         "en": "Deals 1 to 3 real limitations plus a time limit, tied to an image from your archive wherever possible: its own colours as swatches, an exact crop of…",
         "nl": "Deals 1 to 3 real limitations plus a time limit, tied to an image from your archive wherever possible: its own colours as swatches, an exact crop of…"
@@ -1626,7 +1635,7 @@
     "scrollop": {
       "name": "scrollOP",
       "url": "https://pixenwave.vercel.app/web/scrollop/",
-      "group": "src",
+      "group": "glitch",
       "short": {
         "en": "Op-art uit je eigen beeld: zwart-witte lijnen die meebuigen met het licht en dikker worden in het donker, zoals het Op-art (1964)-filter van Visual…",
         "nl": "Op-art uit je eigen beeld: zwart-witte lijnen die meebuigen met het licht en dikker worden in het donker, zoals het Op-art (1964)-filter van Visual…"
@@ -1636,7 +1645,7 @@
     "upscale": {
       "name": "Upscale Roulette",
       "url": "https://pixenwave.vercel.app/web/upscale/",
-      "group": "src",
+      "group": "glitch",
       "short": {
         "en": "Elke offline manier om een beeld groter of kleiner te maken, naast elkaar: dichtstbijzijnde pixel, bilineair, bicubisch, Lanczos, Lanczos met…",
         "nl": "Elke offline manier om een beeld groter of kleiner te maken, naast elkaar: dichtstbijzijnde pixel, bilineair, bicubisch, Lanczos, Lanczos met…"
@@ -1646,7 +1655,7 @@
     "baobapp": {
       "name": "XAIV's BAOBAPP",
       "url": "https://pixenwave.vercel.app/web/baobapp/",
-      "group": "src",
+      "group": "compose",
       "short": {
         "en": "Pick an image, crop it, send it.",
         "nl": "Pick an image, crop it, send it."
@@ -1656,7 +1665,7 @@
     "glitch": {
       "name": "Glitch Roulette",
       "url": "https://pixenwave.vercel.app/web/glitch/",
-      "group": "src",
+      "group": "glitch",
       "short": {
         "en": "Het rad kiest een willekeurig beeld uit je mappen; daarna stapel je glitches met sliders.",
         "nl": "Het rad kiest een willekeurig beeld uit je mappen; daarna stapel je glitches met sliders."
@@ -1666,7 +1675,7 @@
     "glitch-shift": {
       "name": "Glitch Shift",
       "url": "https://pixenwave.vercel.app/web/glitch-shift/",
-      "group": "src",
+      "group": "glitch",
       "short": {
         "en": "Glitches die pixels verschuiven: slices, blokken, golven, stride en spiegel.",
         "nl": "Glitches die pixels verschuiven: slices, blokken, golven, stride en spiegel."
@@ -1676,7 +1685,7 @@
     "glitch-sort": {
       "name": "Glitch Sort",
       "url": "https://pixenwave.vercel.app/web/glitch-sort/",
-      "group": "src",
+      "group": "glitch",
       "short": {
         "en": "Pixels sorteren en slepen: Pixel Sort, Sort Vlakken en Pixel Drag.",
         "nl": "Pixels sorteren en slepen: Pixel Sort, Sort Vlakken en Pixel Drag."
@@ -1686,7 +1695,7 @@
     "glitch-data": {
       "name": "Glitch Data",
       "url": "https://pixenwave.vercel.app/web/glitch-data/",
-      "group": "src",
+      "group": "glitch",
       "short": {
         "en": "Echte datacorruptie: Datamosh met kapotte JPEG-bytes, JPEG Crush en Bit Rot.",
         "nl": "Echte datacorruptie: Datamosh met kapotte JPEG-bytes, JPEG Crush en Bit Rot."
@@ -1696,7 +1705,7 @@
     "bit-rot": {
       "name": "Bit Rot",
       "url": "https://pixenwave.vercel.app/web/bit-rot/",
-      "group": "src",
+      "group": "glitch",
       "short": {
         "en": "Een eigen app voor Bit Rot uit Glitch Data: rauwe pixelbytes rotten weg met bitflips, gekopieerde stukken en herhaalde patronen, met alle sliders.",
         "nl": "Een eigen app voor Bit Rot uit Glitch Data: rauwe pixelbytes rotten weg met bitflips, gekopieerde stukken en herhaalde patronen, met alle sliders."
@@ -1706,7 +1715,7 @@
     "glitch-channel": {
       "name": "Glitch Channel",
       "url": "https://pixenwave.vercel.app/web/glitch-channel/",
-      "group": "src",
+      "group": "glitch",
       "short": {
         "en": "Spelen met kleurkanalen: RGB Shift, Kanaalwissel, Inversiebanden, Bitwise en Valse kleur.",
         "nl": "Spelen met kleurkanalen: RGB Shift, Kanaalwissel, Inversiebanden, Bitwise en Valse kleur."
@@ -1716,7 +1725,7 @@
     "glitch-raster": {
       "name": "Glitch Raster",
       "url": "https://pixenwave.vercel.app/web/glitch-raster/",
-      "group": "src",
+      "group": "glitch",
       "short": {
         "en": "Minder kleuren, grovere pixels: Bitcrush, Mosaic en Dither (Bayer, Floyd–Steinberg, Atkinson, Game Boy, CGA, duotoon).",
         "nl": "Minder kleuren, grovere pixels: Bitcrush, Mosaic en Dither (Bayer, Floyd–Steinberg, Atkinson, Game Boy, CGA, duotoon)."
@@ -1726,7 +1735,7 @@
     "glitch-signal": {
       "name": "Glitch Signal",
       "url": "https://pixenwave.vercel.app/web/glitch-signal/",
-      "group": "src",
+      "group": "glitch",
       "short": {
         "en": "Kapot tv-signaal over je archief: VHS, CRT, scanlines, feedback en ruis.",
         "nl": "Kapot tv-signaal over je archief: VHS, CRT, scanlines, feedback en ruis."
@@ -1736,7 +1745,7 @@
     "noise": {
       "name": "Computational Noise Roulette",
       "url": "https://pixenwave.vercel.app/web/noise/",
-      "group": "nosrc",
+      "group": "toys",
       "short": {
         "en": "Purely computed noise, no archive images.",
         "nl": "Purely computed noise, no archive images."
@@ -1746,7 +1755,7 @@
     "calc-noise": {
       "name": "Calc Noise",
       "url": "https://pixenwave.vercel.app/web/calc-noise/",
-      "group": "nosrc",
+      "group": "glitch",
       "short": {
         "en": "Vierkante ruisbeelden die rechtstreeks uit getallen worden berekend: 13 rekenmethodes, elke seed geeft één vast beeld.",
         "nl": "Vierkante ruisbeelden die rechtstreeks uit getallen worden berekend: 13 rekenmethodes, elke seed geeft één vast beeld."
@@ -1756,7 +1765,7 @@
     "radio": {
       "name": "Radio Roulette",
       "url": "https://pixenwave.vercel.app/web/radio/",
-      "group": "nosrc",
+      "group": "player",
       "short": {
         "en": "Shuffle internet radio from internet-radio.com: one button picks a random station.",
         "nl": "Shuffle internet radio from internet-radio.com: one button picks a random station."
@@ -1766,7 +1775,7 @@
     "archive-grid": {
       "name": "Archive Grid",
       "url": "https://pixenwave.vercel.app/web/archive-grid/",
-      "group": "src",
+      "group": "archive",
       "short": {
         "en": "Je hele beeldarchief in één groot, snel raster.",
         "nl": "Je hele beeldarchief in één groot, snel raster."
@@ -1776,7 +1785,7 @@
     "archive-timeline": {
       "name": "Archive Timeline",
       "url": "https://pixenwave.vercel.app/web/archive-timeline/",
-      "group": "src",
+      "group": "archive",
       "short": {
         "en": "Je archief als tijdlijn: een sectie per jaar met een vaste jaarkop, en een jaarliniaal links om meteen naar een jaar te springen.",
         "nl": "Je archief als tijdlijn: een sectie per jaar met een vaste jaarkop, en een jaarliniaal links om meteen naar een jaar te springen."
@@ -1786,7 +1795,7 @@
     "archive-collage": {
       "name": "Archive Collage",
       "url": "https://pixenwave.vercel.app/web/archive-collage/",
-      "group": "src",
+      "group": "archive",
       "short": {
         "en": "Een donkere mozaïekwand van je archief in willekeurige volgorde.",
         "nl": "Een donkere mozaïekwand van je archief in willekeurige volgorde."
@@ -1796,7 +1805,7 @@
     "archive-folders": {
       "name": "Archive Folders",
       "url": "https://pixenwave.vercel.app/web/archive-folders/",
-      "group": "src",
+      "group": "archive",
       "short": {
         "en": "Blader door je archief zoals het op schijf staat: mappenboom met aantallen, een raster en een inspector met groot beeld en details.",
         "nl": "Blader door je archief zoals het op schijf staat: mappenboom met aantallen, een raster en een inspector met groot beeld en details."
@@ -1806,7 +1815,7 @@
     "archive-stats": {
       "name": "Archive Stats",
       "url": "https://pixenwave.vercel.app/web/archive-stats/",
-      "group": "src",
+      "group": "archive",
       "short": {
         "en": "Numbers and diagrams about your image archive, straight from the shared index: images and size per year folder, folders, file types, growth,…",
         "nl": "Numbers and diagrams about your image archive, straight from the shared index: images and size per year folder, folders, file types, growth,…"
@@ -1816,7 +1825,7 @@
     "archive-roulette": {
       "name": "Archive Roulette",
       "url": "https://pixenwave.vercel.app/web/archive-roulette/",
-      "group": "src",
+      "group": "archive",
       "icon": "archiveroulette",
       "short": {
         "en": "Spin your image archive: a wheel picks the picture.",
@@ -1826,7 +1835,7 @@
     "art-frozen-particle-painting-1": {
       "name": "Frozen Particle Painting I",
       "url": "https://pixenwave.vercel.app/art/frozen-particle-painting-1.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2023-12-30",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -1836,7 +1845,7 @@
     "art-frozen-particle-painting-2": {
       "name": "Frozen Particle Painting II",
       "url": "https://pixenwave.vercel.app/art/frozen-particle-painting-2.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2023-12-30",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -1846,7 +1855,7 @@
     "art-frozen-particle-painting-3": {
       "name": "Frozen Particle Painting III",
       "url": "https://pixenwave.vercel.app/art/frozen-particle-painting-3.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2023-12-30",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -1856,7 +1865,7 @@
     "art-frozen-particle-painting-4": {
       "name": "Frozen Particle Painting IV",
       "url": "https://pixenwave.vercel.app/art/frozen-particle-painting-4.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2023-12-29",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -1866,7 +1875,7 @@
     "art-frozen-particle-painting-5": {
       "name": "Frozen Particle Painting V",
       "url": "https://pixenwave.vercel.app/art/frozen-particle-painting-5.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -1876,7 +1885,7 @@
     "art-frozen-particle-painting-6": {
       "name": "Frozen Particle Painting VI",
       "url": "https://pixenwave.vercel.app/art/frozen-particle-painting-6.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -1886,7 +1895,7 @@
     "art-generative-abstract-art-1": {
       "name": "Generative Abstract Art I",
       "url": "https://pixenwave.vercel.app/art/generative-abstract-art-1.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -1896,7 +1905,7 @@
     "art-generative-abstract-art-2": {
       "name": "Generative Abstract Art II",
       "url": "https://pixenwave.vercel.app/art/generative-abstract-art-2.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -1906,7 +1915,7 @@
     "art-glitch-generator-wide": {
       "name": "Glitch Generator (wide range)",
       "url": "https://pixenwave.vercel.app/art/glitch-generator-wide.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -1916,7 +1925,7 @@
     "art-glitch-generator": {
       "name": "Glitch Generator",
       "url": "https://pixenwave.vercel.app/art/glitch-generator.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2024-01-24",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -1926,7 +1935,7 @@
     "art-interactive-art-generator": {
       "name": "Interactive Art Generator",
       "url": "https://pixenwave.vercel.app/art/interactive-art-generator.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2023-12-30",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -1936,7 +1945,7 @@
     "art-kaleidoscope-1": {
       "name": "Interactive Kaleidoscope I",
       "url": "https://pixenwave.vercel.app/art/kaleidoscope-1.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -1946,7 +1955,7 @@
     "art-kaleidoscope-2": {
       "name": "Interactive Kaleidoscope II",
       "url": "https://pixenwave.vercel.app/art/kaleidoscope-2.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -1956,7 +1965,7 @@
     "art-levende-kunst-studio": {
       "name": "Levende Kunst Studio",
       "url": "https://pixenwave.vercel.app/art/levende-kunst-studio.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -1966,7 +1975,7 @@
     "art-magnetic-fields-controls": {
       "name": "Magnetic Fields with Controls",
       "url": "https://pixenwave.vercel.app/art/magnetic-fields-controls.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -1976,7 +1985,7 @@
     "art-magnetic-fields-oscillating-trails": {
       "name": "Magnetic Fields: Oscillating Trails",
       "url": "https://pixenwave.vercel.app/art/magnetic-fields-oscillating-trails.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -1986,7 +1995,7 @@
     "art-magnetic-fields-persistent-trails": {
       "name": "Magnetic Fields: Persistent Trails",
       "url": "https://pixenwave.vercel.app/art/magnetic-fields-persistent-trails.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -1996,7 +2005,7 @@
     "art-magnetic-particles-1": {
       "name": "Magnetic Particles I",
       "url": "https://pixenwave.vercel.app/art/magnetic-particles-1.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -2006,7 +2015,7 @@
     "art-magnetic-particles-2": {
       "name": "Magnetic Particles II",
       "url": "https://pixenwave.vercel.app/art/magnetic-particles-2.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2023-12-30",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -2016,7 +2025,7 @@
     "art-magnetic-particles-3": {
       "name": "Magnetic Particles III",
       "url": "https://pixenwave.vercel.app/art/magnetic-particles-3.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -2026,7 +2035,7 @@
     "art-particle-explosion": {
       "name": "Particle Explosion",
       "url": "https://pixenwave.vercel.app/art/particle-explosion.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2023-12-30",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -2036,7 +2045,7 @@
     "art-perspectives-on-time": {
       "name": "Perspectives on Time",
       "url": "https://pixenwave.vercel.app/art/perspectives-on-time.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2024-01-01",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -2046,7 +2055,7 @@
     "art-shosple": {
       "name": "Shosple: Live Text Cipher",
       "url": "https://pixenwave.vercel.app/art/shosple.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2026-11-13",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -2056,7 +2065,7 @@
     "art-swirly-fields-irregular-motion": {
       "name": "Swirly Fields: Irregular Motion",
       "url": "https://pixenwave.vercel.app/art/swirly-fields-irregular-motion.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -2066,7 +2075,7 @@
     "art-swirly-fields-oscillating-trails": {
       "name": "Swirly Fields: Oscillating Trails",
       "url": "https://pixenwave.vercel.app/art/swirly-fields-oscillating-trails.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -2076,7 +2085,7 @@
     "art-vj-pulse": {
       "name": "VJ Pulse: Live Visual System",
       "url": "https://pixenwave.vercel.app/art/vj-pulse.html",
-      "group": "nosrc",
+      "group": "toys",
       "date": "2026-11-13",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
@@ -2086,7 +2095,7 @@
     "kashyjiffy": {
       "name": "KashyJiffy",
       "url": "https://pixenwave.vercel.app/web/kashyjiffy/",
-      "group": "media",
+      "group": "player",
       "short": {
         "en": "Make a GIF from a pile of images in your browser: frame rate, quality, width, loop, order and a maximum file size with a live estimate. Nothing is uploaded.",
         "nl": "Maak in je browser een GIF van een stapel beelden: beeldsnelheid, kwaliteit, breedte, herhaling, volgorde en een maximale bestandsgrootte met live schatting. Er wordt niets geüpload."

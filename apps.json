@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.2.24",
+        "version": "1.2.25",
         "apps": [
           "Playground",
           "Playverse",
@@ -101,7 +101,8 @@
           "Bare Browser",
           "Live Lens",
           "Cutout Roulette",
-          "Softcopy"
+          "Softcopy",
+          "Dub Box"
         ]
       },
       "about": {
@@ -266,6 +267,13 @@
           "de": "Inkwell",
           "fr": "Inkwell",
           "es": "Inkwell"
+        },
+        "1.2.25": {
+          "nl": "Dub Box",
+          "en": "Dub Box",
+          "de": "Dub Box",
+          "fr": "Dub Box",
+          "es": "Dub Box"
         }
       }
     },
@@ -1238,6 +1246,21 @@
         "1.0.0": {
           "en": "new: gentle generation-by-generation morphing",
           "nl": "nieuw: zachte vervorming per generatie"
+        }
+      }
+    },
+    "dubbox": {
+      "name": "Dub Box",
+      "match": "^DubBox-",
+      "group": "media",
+      "short": {
+        "nl": "Reggae/dub-geluidsmaker: dub-sirene met 8 presets, riddim-machine waar je onderdelen uit kunt laten vallen, 8 samplepads voor eigen geluiden en een Kaoss-pad, alles door tape-echo, galm en filter. Neemt op als WAV en stuurt naar Telegram.",
+        "en": "Reggae / dub sound maker: a dub siren with 8 held presets, a riddim machine (one drop, rockers, steppers, digital) you can drop parts out of, 8 sample pads for your own sounds, and a Kaoss pad, all through a tempo-locked tape echo, reverb and filter. Records to WAV and sends to Telegram."
+      },
+      "changes": {
+        "1.0.0": {
+          "en": "new: dub siren, riddim machine, sample pads and kaoss pad with tape echo",
+          "nl": "nieuw: dub-sirene, riddim-machine, samplepads en kaoss-pad met tape-echo"
         }
       }
     }

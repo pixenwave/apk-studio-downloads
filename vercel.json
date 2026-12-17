@@ -4,7 +4,7 @@
     { "source": "/web", "destination": "/web/index.html" },
     { "source": "/radio", "destination": "/radio/index.html" },
     { "source": "/updates", "destination": "/updates/index.html" },
-    { "source": "/collection", "destination": "/index.html" },
+    { "source": "/collection", "destination": "/index" },
     { "source": "/api/admin", "destination": "/api/radio-admin" },
     { "source": "/:slug([a-z0-9-]+)", "destination": "/app" }
   ],

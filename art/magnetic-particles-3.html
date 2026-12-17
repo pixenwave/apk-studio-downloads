@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background-color: #0c0c0c;
+      font-family: 'Arial', sans-serif;
+    }
+
+    canvas {
+      display: block;
+      border: 2px solid white;
+      border-radius: 8px;
+    }
+
+    #particleSizeContainer {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      color: white;
+    }
+
+    #particleSizeSlider {
+      width: 150px;
+      margin-right: 10px;
+    }
+
+    #particleSizeValue {
+      display: inline-block;
+      width: 30px;
+    }
+  </style>
+  <title>Magnetic Particles with Merging, Bouncing, Hue Change, and User Interaction</title>
+</head>
+<body>
+  <canvas id="particleCanvas"></canvas>
+  <div id="particleSizeContainer">
+    <label for="particleSizeSlider">Particle Size:</label>
+    <input type="range" id="particleSizeSlider" min="5" max="50" value="25">
+    <span id="particleSizeValue">25</span>
+  </div>
+  <script>
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    const particles = [];
+    const magneticStrength = 0.2;
+    const friction = 0.98;
+
+    class Particle {
+      constructor(x, y, size) {
+        this.x = x;
+        this.y = y;
+        this.radius = size;
+        this.color = this.getRandomColor();
+        this.velocity = {
+          x: (Math.random() - 0.5) * 2,
+          y: (Math.random() - 0.5) * 2,
+        };
+      }
+
+      getRandomColor() {
+        const hue = Math.floor(Math.random() * 360);
+        return `hsla(${hue}, 70%, 70%, 0.8)`;
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+
+      applyMagneticForce(otherParticle) {
+        const dx = otherParticle.x - this.x;
+        const dy = otherParticle.y - this.y;
+        const distance = Math.sqrt(dx ** 2 + dy ** 2);
+
+        const force = magneticStrength * (this.radius * otherParticle.radius) / distance ** 2;
+
+        const forceVector = {
+          x: force * (dx / distance),
+          y: force * (dy / distance),
+        };
+
+        this.velocity.x += forceVector.x;
+        this.velocity.y += forceVector.y;
+      }
+
+      mergeWith(otherParticle) {
+        this.radius = Math.sqrt(this.radius ** 2 + otherParticle.radius ** 2);
+      }
+
+      checkOverlap(otherParticle) {
+        const dx = otherParticle.x - this.x;
+        const dy = otherParticle.y - this.y;
+        const distance = Math.sqrt(dx ** 2 + dy ** 2);
+
+        return distance < this.radius + otherParticle.radius;
+      }
+
+      bounceOff(otherParticle) {
+        const dx = otherParticle.x - this.x;
+        const dy = otherParticle.y - this.y;
+        const distance = Math.sqrt(dx ** 2 + dy ** 2);
+
+        const overlap = this.radius + otherParticle.radius - distance;
+
+        if (overlap > 0) {
+          const angle = Math.atan2(dy, dx);
+          const targetX = this.x - overlap * Math.cos(angle) * 0.5;
+          const targetY = this.y - overlap * Math.sin(angle) * 0.5;
+
+          this.x = targetX;
+          this.y = targetY;
+
+          const normalX = dx / distance;
+          const normalY = dy / distance;
+          const relativeVelocity = {
+            x: this.velocity.x - otherParticle.velocity.x,
+            y: this.velocity.y - otherParticle.velocity.y,
+          };
+
+          const impactSpeed = relativeVelocity.x * normalX + relativeVelocity.y * normalY;
+
+          if (impactSpeed < 0) {
+            this.velocity.x -= impactSpeed * normalX;
+            this.velocity.y -= impactSpeed * normalY;
+          }
+        }
+      }
+
+      update() {
+        this.x += this.velocity.x;
+        this.y += this.velocity.y;
+
+        // Bounce off the walls
+        this.x = Math.max(this.radius, Math.min(this.x, canvas.width - this.radius));
+        this.y = Math.max(this.radius, Math.min(this.y, canvas.height - this.radius));
+
+        // Apply friction
+        this.velocity.x *= friction;
+        this.velocity.y *= friction;
+      }
+
+      changeColor() {
+        const currentHue = this.extractHue(this.color);
+        const newHue = (currentHue + 36) % 360; // +10% hue change
+        this.color = `hsla(${newHue}, 70%, 70%, 0.8)`;
+      }
+
+      extractHue(color) {
+        const match = color.match(/(\d+)/);
+        return match ? parseInt(match[0]) : 0;
+      }
+    }
+
+    function createParticles() {
+      particles.push(new Particle(canvas.width / 2, canvas.height / 2, parseInt(document.getElementById('particleSizeSlider').value)));
+      particles.push(new Particle(Math.random() * canvas.width, Math.random() * canvas.height, parseInt(document.getElementById('particleSizeSlider').value)));
+    }
+
+    function updateParticles() {
+      particles.forEach((particle, index) => {
+        particle.draw();
+
+        particles.forEach((otherParticle, otherIndex) => {
+          if (particle !== otherParticle) {
+            particle.applyMagneticForce(otherParticle);
+
+            if (particle.color === otherParticle.color && particle.checkOverlap(otherParticle)) {
+              particle.mergeWith(otherParticle);
+              particles.splice(otherIndex, 1);
+            }
+
+            particle.bounceOff(otherParticle);
+          }
+        });
+
+        particle.update();
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      updateParticles();
+      requestAnimationFrame(animate);
+    }
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      particles.forEach(particle => {
+        particle.x = Math.max(particle.radius, Math.min(particle.x, canvas.width - particle.radius));
+        particle.y = Math.max(particle.radius, Math.min(particle.y, canvas.height - particle.radius));
+      });
+    }
+
+    function handleMouseClick(event) {
+      const mouseX = event.clientX - canvas.getBoundingClientRect().left;
+      const mouseY = event.clientY - canvas.getBoundingClientRect().top;
+
+      let clickedOnParticle = false;
+
+      particles.forEach((particle, index) => {
+        const dx = mouseX - particle.x;
+        const dy = mouseY - particle.y;
+        const distance = Math.sqrt(dx ** 2 + dy ** 2);
+
+        if (distance < particle.radius) {
+          clickedOnParticle = true;
+          removeParticle(particle.x, particle.y);
+        }
+      });
+
+      if (!clickedOnParticle) {
+        particles.push(new Particle(mouseX, mouseY, parseInt(document.getElementById('particleSizeSlider').value)));
+      }
+    }
+
+    function removeParticle(x, y) {
+      particles.forEach((particle, index) => {
+        const dx = x - particle.x;
+        const dy = y - particle.y;
+        const distance = Math.sqrt(dx ** 2 + dy ** 2);
+
+        if (distance < particle.radius) {
+          particles.splice(index, 1);
+        }
+      });
+    }
+
+    function updateParticleSize() {
+      const newSize = parseInt(document.getElementById('particleSizeSlider').value);
+      document.getElementById('particleSizeValue').textContent = newSize;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('click', handleMouseClick);
+    document.getElementById('particleSizeSlider').addEventListener('input', updateParticleSize);
+
+    resizeCanvas();
+    createParticles(); // Initial particle creation
+    animate();
+  </script>
+</body>
+</html>

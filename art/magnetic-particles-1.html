@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background-color: #0c0c0c;
+    }
+
+    canvas {
+      display: block;
+      border: 2px solid white;
+      border-radius: 8px;
+    }
+  </style>
+  <title>Magnetic Particles with Merging, Bouncing, Hue Change, and User Interaction</title>
+</head>
+<body>
+  <canvas id="particleCanvas" width="800" height="600"></canvas>
+  <script>
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    const particles = [];
+    const magneticStrength = 0.2;
+    const friction = 0.98;
+
+    class Particle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.radius = Math.random() * 20 + 5;
+        this.color = this.getRandomColor();
+        this.velocity = {
+          x: (Math.random() - 0.5) * 2,
+          y: (Math.random() - 0.5) * 2,
+        };
+      }
+
+      getRandomColor() {
+        const hue = Math.floor(Math.random() * 360);
+        return `hsla(${hue}, 70%, 70%, 0.8)`;
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+
+      applyMagneticForce(otherParticle) {
+        const dx = otherParticle.x - this.x;
+        const dy = otherParticle.y - this.y;
+        const distance = Math.sqrt(dx ** 2 + dy ** 2);
+
+        const force = magneticStrength * (this.radius * otherParticle.radius) / distance ** 2;
+
+        const forceVector = {
+          x: force * (dx / distance),
+          y: force * (dy / distance),
+        };
+
+        this.velocity.x += forceVector.x;
+        this.velocity.y += forceVector.y;
+      }
+
+      mergeWith(otherParticle) {
+        this.radius = Math.sqrt(this.radius ** 2 + otherParticle.radius ** 2);
+      }
+
+      checkOverlap(otherParticle) {
+        const dx = otherParticle.x - this.x;
+        const dy = otherParticle.y - this.y;
+        const distance = Math.sqrt(dx ** 2 + dy ** 2);
+
+        return distance < this.radius + otherParticle.radius;
+      }
+
+      bounceOff(otherParticle) {
+        const dx = otherParticle.x - this.x;
+        const dy = otherParticle.y - this.y;
+        const distance = Math.sqrt(dx ** 2 + dy ** 2);
+
+        const overlap = this.radius + otherParticle.radius - distance;
+
+        if (overlap > 0) {
+          const angle = Math.atan2(dy, dx);
+          const targetX = this.x - overlap * Math.cos(angle) * 0.5;
+          const targetY = this.y - overlap * Math.sin(angle) * 0.5;
+
+          this.x = targetX;
+          this.y = targetY;
+
+          const normalX = dx / distance;
+          const normalY = dy / distance;
+          const relativeVelocity = {
+            x: this.velocity.x - otherParticle.velocity.x,
+            y: this.velocity.y - otherParticle.velocity.y,
+          };
+
+          const impactSpeed = relativeVelocity.x * normalX + relativeVelocity.y * normalY;
+
+          if (impactSpeed < 0) {
+            this.velocity.x -= impactSpeed * normalX;
+            this.velocity.y -= impactSpeed * normalY;
+          }
+        }
+      }
+
+      update() {
+        this.x += this.velocity.x;
+        this.y += this.velocity.y;
+
+        // Bounce off the walls
+        if (this.x - this.radius < 0 || this.x + this.radius > canvas.width) {
+          if (Math.abs(this.velocity.x) > 1) { // Check speed before changing color
+            this.velocity.x = -this.velocity.x;
+            this.changeColor();
+          }
+        }
+
+        if (this.y - this.radius < 0 || this.y + this.radius > canvas.height) {
+          if (Math.abs(this.velocity.y) > 1) { // Check speed before changing color
+            this.velocity.y = -this.velocity.y;
+            this.changeColor();
+          }
+        }
+
+        // Apply friction
+        this.velocity.x *= friction;
+        this.velocity.y *= friction;
+      }
+
+      changeColor() {
+        const currentHue = this.extractHue(this.color);
+        const newHue = (currentHue + 36) % 360; // +10% hue change
+        this.color = `hsla(${newHue}, 70%, 70%, 0.8)`;
+      }
+
+      extractHue(color) {
+        const match = color.match(/(\d+)/);
+        return match ? parseInt(match[0]) : 0;
+      }
+    }
+
+    function createParticles() {
+      for (let i = 0; i < 30; i++) {
+        particles.push(new Particle(Math.random() * canvas.width, Math.random() * canvas.height));
+      }
+    }
+
+    function updateParticles() {
+      particles.forEach((particle, index) => {
+        particle.draw();
+
+        particles.forEach((otherParticle, otherIndex) => {
+          if (particle !== otherParticle) {
+            particle.applyMagneticForce(otherParticle);
+
+            if (particle.color === otherParticle.color && particle.checkOverlap(otherParticle)) {
+              particle.mergeWith(otherParticle);
+              particles.splice(otherIndex, 1);
+            }
+
+            particle.bounceOff(otherParticle);
+          }
+        });
+
+        particle.update();
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      updateParticles();
+      requestAnimationFrame(animate);
+    }
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      particles.length = 0; // Clear the particles array
+      createParticles();
+    }
+
+    function handleMouseClick(event) {
+      const mouseX = event.clientX - canvas.getBoundingClientRect().left;
+      const mouseY = event.clientY - canvas.getBoundingClientRect().top;
+
+      particles.push(new Particle(mouseX, mouseY));
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('click', handleMouseClick);
+
+    resizeCanvas();
+    createParticles(); // Initial particle creation
+    animate();
+  </script>
+</body>
+</html>

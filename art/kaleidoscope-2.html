@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            height: 100vh;
+            margin: 0;
+            background-color: #222;
+        }
+        canvas {
+            border: 2px solid #fff;
+        }
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #fff;
+            margin-left: 20px;
+        }
+    </style>
+    <title>Interactive Kaleidoscope</title>
+</head>
+<body>
+    <canvas id="kaleidoscopeCanvas" width="600" height="600"></canvas>
+    
+    <div class="controls">
+        <label for="rotationSpeed">Rotation Speed:</label>
+        <input type="range" id="rotationSpeed" min="0" max="100" step="1" value="0">
+
+        <label for="shapeSize">Shape Size:</label>
+        <input type="range" id="shapeSize" min="10" max="400" step="1" value="200">
+
+        <label for="sides">Number of Sides:</label>
+        <input type="range" id="sides" min="3" max="15" step="1" value="6">
+
+        <!-- Additional sliders -->
+        <label for="fragmentation">Fragmentation:</label>
+        <input type="range" id="fragmentation" min="1" max="30" step="1" value="10">
+
+        <label for="hue">Hue Variation:</label>
+        <input type="range" id="hue" min="0" max="360" step="1" value="180">
+
+        <label for="saturation">Saturation:</label>
+        <input type="range" id="saturation" min="0" max="100" step="1" value="50">
+
+        <label for="lightness">Lightness:</label>
+        <input type="range" id="lightness" min="0" max="100" step="1" value="50">
+
+        <label for="opacity">Opacity:</label>
+        <input type="range" id="opacity" min="0" max="1" step="0.01" value="1">
+
+        <label for="offset">Offset:</label>
+        <input type="range" id="offset" min="0" max="50" step="1" value="25">
+
+        <label for="scale">Scale:</label>
+        <input type="range" id="scale" min="0.1" max="2" step="0.1" value="1">
+    </div>
+
+    <script>
+        const canvas = document.getElementById('kaleidoscopeCanvas');
+        const ctx = canvas.getContext('2d');
+        const center = { x: canvas.width / 2, y: canvas.height / 2 };
+        let angle = 0;
+
+        function randomColor() {
+            const hue = parseFloat(document.getElementById('hue').value);
+            const saturation = parseFloat(document.getElementById('saturation').value);
+            const lightness = parseFloat(document.getElementById('lightness').value);
+            const opacity = parseFloat(document.getElementById('opacity').value);
+
+            return `hsla(${hue}, ${saturation}%, ${lightness}%, ${opacity})`;
+        }
+
+        function drawKaleidoscope() {
+            const rotationSpeed = parseFloat(document.getElementById('rotationSpeed').value);
+            const shapeSize = parseFloat(document.getElementById('shapeSize').value);
+            const sides = parseInt(document.getElementById('sides').value);
+            const fragmentation = parseFloat(document.getElementById('fragmentation').value);
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < 6; i++) {
+                ctx.save();
+                ctx.translate(center.x, center.y);
+                ctx.rotate((angle + i * 60) * (Math.PI / 180));
+
+                // Draw a fragmented shape
+                ctx.fillStyle = randomColor();
+                ctx.beginPath();
+                for (let j = 0; j < sides; j++) {
+                    const angleStep = (Math.PI * 2) / sides;
+                    const x = Math.cos(j * angleStep) * shapeSize + Math.random() * fragmentation - fragmentation / 2;
+                    const y = Math.sin(j * angleStep) * shapeSize + Math.random() * fragmentation - fragmentation / 2;
+                    ctx.lineTo(x, y);
+                }
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            angle += rotationSpeed;
+            requestAnimationFrame(drawKaleidoscope);
+        }
+
+        drawKaleidoscope();
+
+        // Add event listeners to update the kaleidoscope on slider changes
+        document.getElementById('rotationSpeed').addEventListener('input', drawKaleidoscope);
+        document.getElementById('shapeSize').addEventListener('input', drawKaleidoscope);
+        document.getElementById('sides').addEventListener('input', drawKaleidoscope);
+        document.getElementById('fragmentation').addEventListener('input', drawKaleidoscope);
+        document.getElementById('hue').addEventListener('input', drawKaleidoscope);
+        document.getElementById('saturation').addEventListener('input', drawKaleidoscope);
+        document.getElementById('lightness').addEventListener('input', drawKaleidoscope);
+        document.getElementById('opacity').addEventListener('input', drawKaleidoscope);
+        document.getElementById('offset').addEventListener('input', drawKaleidoscope);
+        document.getElementById('scale').addEventListener('input', drawKaleidoscope);
+    </script>
+</body>
+</html>

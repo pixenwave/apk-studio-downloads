@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #222;
+        }
+        canvas {
+            border: 2px solid #fff;
+        }
+    </style>
+    <title>Frozen Interactive Particle Painting</title>
+</head>
+<body>
+    <canvas id="particleCanvas" width="600" height="400"></canvas>
+
+    <script>
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        const particles = [];
+        const maxParticles = 200; // Maximum number of particles
+        const frozenImages = [];
+        const maxFrozenImages = 5; // Maximum number of frozen images
+
+        canvas.addEventListener('mousemove', createParticle);
+        canvas.addEventListener('click', freezeImage);
+
+        function createParticle(event) {
+            const particleX = event.clientX - canvas.getBoundingClientRect().left;
+            const particleY = event.clientY - canvas.getBoundingClientRect().top;
+
+            particles.push(createParticleObject(particleX, particleY));
+        }
+
+        function createParticleObject(x, y) {
+            return {
+                x,
+                y,
+                radius: Math.random() * 5 + 1,
+                color: getRandomColor(),
+                velocity: {
+                    x: (Math.random() - 0.5) * 2,
+                    y: (Math.random() - 0.5) * 2
+                }
+            };
+        }
+
+        function getRandomColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+
+        function freezeImage() {
+            // Save a copy of the current canvas as an image
+            const frozenImage = new Image();
+            frozenImage.src = canvas.toDataURL();
+
+            // Push the frozen image into the array
+            frozenImages.unshift(frozenImage); // Add to the beginning of the array
+
+            // Limit the number of stored frozen images
+            if (frozenImages.length > maxFrozenImages) {
+                frozenImages.pop(); // Remove the last element
+            }
+
+            // Change line color for variety
+            ctx.strokeStyle = getRandomColor();
+
+            // Remove excess particles to maintain performance
+            if (particles.length > maxParticles) {
+                particles.splice(0, particles.length - maxParticles);
+            }
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw frozen images
+            for (let i = 0; i < frozenImages.length; i++) {
+                ctx.drawImage(frozenImages[i], 0, 0);
+            }
+
+            // Connect particles with lines
+            if (particles.length > 1) {
+                ctx.beginPath();
+                ctx.moveTo(particles[0].x, particles[0].y);
+                for (let i = 1; i < particles.length; i++) {
+                    ctx.lineTo(particles[i].x, particles[i].y);
+                }
+                ctx.stroke();
+            }
+
+            // Draw moving particles
+            for (let i = 0; i < particles.length; i++) {
+                const particle = particles[i];
+
+                ctx.beginPath();
+                ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                ctx.fillStyle = particle.color;
+                ctx.fill();
+
+                // Update particle position based on velocity
+                particle.x += particle.velocity.x;
+                particle.y += particle.velocity.y;
+
+                // Generate new particles randomly for a less complex structure
+                if (Math.random() > 0.98) {
+                    particles.push(createParticleObject(particle.x, particle.y));
+                }
+
+                // Remove particles that move outside the canvas
+                if (
+                    particle.x < -particle.radius ||
+                    particle.x > canvas.width + particle.radius ||
+                    particle.y < -particle.radius ||
+                    particle.y > canvas.height + particle.radius
+                ) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+
+            requestAnimationFrame(drawParticles);
+        }
+
+        drawParticles();
+    </script>
+</body>
+</html>

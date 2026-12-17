@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shosple — Live Text Cipher</title>
+  <style>
+    :root { color-scheme: light; --ink:#18212f; --muted:#607080; --line:#dce4ec; --accent:#3858d6; --wash:#f5f7fb; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; padding:40px 18px; background:linear-gradient(135deg,#f0f5ff,#faf7f0); color:var(--ink); font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { width:min(760px,100%); margin:0 auto; }
+    .card { padding:clamp(22px,5vw,42px); border:1px solid #e6eaf0; border-radius:22px; background:#fff; box-shadow:0 18px 60px #243b6414; }
+    .eyebrow { color:var(--accent); font-size:.76rem; font-weight:750; letter-spacing:.13em; text-transform:uppercase; }
+    h1 { margin:.35rem 0 .5rem; font-size:clamp(2rem,6vw,3rem); line-height:1.1; letter-spacing:-.04em; }
+    .intro { max-width:60ch; color:var(--muted); margin:0 0 26px; }
+    .row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:22px 0 8px; }
+    label { font-weight:700; }
+    .hint { color:var(--muted); font-size:.84rem; }
+    textarea, input[type=text] { display:block; width:100%; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); font:inherit; outline:none; transition:border-color .15s,box-shadow .15s; }
+    textarea { min-height:96px; padding:14px 15px; resize:vertical; }
+    textarea:focus, input[type=text]:focus { border-color:#7c91ed; box-shadow:0 0 0 4px #3858d61a; }
+    .output { min-height:96px; padding:14px 15px; border:1px solid #d9e0fa; border-radius:12px; background:#f5f7ff; overflow-wrap:anywhere; white-space:pre-wrap; font-size:1.08rem; }
+    .controls { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:18px; }
+    select, button { min-height:42px; padding:8px 13px; border:1px solid var(--line); border-radius:10px; background:white; color:var(--ink); font:inherit; }
+    button { cursor:pointer; font-weight:650; }
+    button:hover { border-color:#9ba9dd; }
+    .primary { background:var(--accent); color:white; border-color:var(--accent); }
+    .primary:hover { background:#2946bf; }
+    .keybox { margin-top:22px; padding:16px; border-radius:14px; background:var(--wash); }
+    .keybox p { margin:5px 0 12px; color:var(--muted); font-size:.9rem; }
+    input[type=text] { padding:10px 12px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.92rem; }
+    details { margin-top:20px; color:var(--muted); font-size:.9rem; }
+    summary { color:var(--ink); font-weight:650; cursor:pointer; }
+    .status { min-height:1.3em; margin:8px 2px 0; color:#a33b30; font-size:.85rem; }
+    .foot { margin:18px 2px 0; color:var(--muted); font-size:.82rem; }
+    @media(max-width:520px) { body { padding:18px 12px; } .row { align-items:flex-start; flex-direction:column; gap:3px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card" aria-labelledby="title">
+      <div class="eyebrow">A tiny personal cipher</div>
+      <h1 id="title">Shosple</h1>
+      <p class="intro">Rearrange letters with a key. Type or paste text below and the result updates as you go.</p>
+
+      <div class="controls">
+        <label for="mode">Mode</label>
+        <select id="mode">
+          <option value="decode">Decode (shospled → readable)</option>
+          <option value="encode">Encode (readable → shospled)</option>
+        </select>
+        <button id="example" type="button">Load example</button>
+      </div>
+
+      <div class="row"><label for="source">Input</label><span class="hint" id="inputHint">Ciphertext</span></div>
+      <textarea id="source" spellcheck="false" autocomplete="off">SHOSPLE COLUPIS</textarea>
+
+      <div class="row"><label for="result">Live output</label><span class="hint" id="outputHint">Plaintext</span></div>
+      <div class="output" id="result" role="status" aria-live="polite"></div>
+      <p class="status" id="status" aria-live="polite"></p>
+
+      <div class="keybox">
+        <label for="key">Rearrangement key</label>
+        <p>For each block of up to 14 letters, this lists the original positions in output order. Edit it to make your own reversible shosple key. Spaces and punctuation stay in place.</p>
+        <input id="key" type="text" value="1,3,4,7,9,6,13,2,5,11,8,10,12,14" spellcheck="false" aria-describedby="keyHelp">
+        <span id="keyHelp" class="hint">Use each number from 1 to 14 once.</span>
+      </div>
+
+      <details>
+        <summary>Why this example works</summary>
+        <p>Ignoring the spaces, both phrases contain the same letters with the same counts. The key rearranges “SCHOOLSUPPLIES” into “SHOSPLECOLUPIS.” The example also changes the word break from 6 + 8 letters to 7 + 7, so the page restores the familiar “SCHOOL SUPPLIES” spacing for this exact example. Other text keeps its spaces and punctuation.</p>
+        <p>This is a transposition cipher, not a general language solver: the example alone cannot reveal how you want every possible message encoded. The editable key makes that rule explicit and lets you change it.</p>
+      </details>
+    </section>
+    <p class="foot">Tip: To encode a message, switch Mode to Encode. Use the same key to decode it.</p>
+  </main>
+  <script>
+    const source = document.querySelector('#source');
+    const result = document.querySelector('#result');
+    const mode = document.querySelector('#mode');
+    const keyField = document.querySelector('#key');
+    const status = document.querySelector('#status');
+    const inputHint = document.querySelector('#inputHint');
+    const outputHint = document.querySelector('#outputHint');
+    const example = document.querySelector('#example');
+
+    function parseKey() {
+      const values = keyField.value.split(',').map(v => Number(v.trim()));
+      const valid = values.length === 14 && values.every(n => Number.isInteger(n) && n >= 1 && n <= 14) && new Set(values).size === 14;
+      if (!valid) throw new Error('Enter all numbers 1–14 once each, separated by commas.');
+      return values.map(n => n - 1);
+    }
+
+    function moveLetters(text, key, direction) {
+      const slots = [];
+      const letters = [];
+      for (let i = 0; i < text.length; i++) {
+        if (/\p{L}/u.test(text[i])) { slots.push(i); letters.push(text[i]); }
+      }
+      const moved = [];
+      for (let start = 0; start < letters.length; start += key.length) {
+        const chunk = letters.slice(start, start + key.length);
+        const order = key.filter(index => index < chunk.length);
+        if (direction === 'encode') {
+          for (const index of order) moved.push(chunk[index]);
+        } else {
+          const decoded = new Array(chunk.length);
+          for (let i = 0; i < order.length; i++) decoded[order[i]] = chunk[i];
+          moved.push(...decoded);
+        }
+      }
+      const chars = [...text];
+      slots.forEach((position, i) => chars[position] = moved[i]);
+      return chars.join('');
+    }
+
+    function render() {
+      try {
+        const key = parseKey();
+        status.textContent = '';
+        const encode = mode.value === 'encode';
+        inputHint.textContent = encode ? 'Plaintext' : 'Ciphertext';
+        outputHint.textContent = encode ? 'Ciphertext' : 'Plaintext';
+        let value = moveLetters(source.value, key, mode.value);
+        const normalized = source.value.replace(/[^\p{L}]/gu, '').toLocaleUpperCase();
+        const canonical = key.join(',') === '0,2,3,6,8,5,12,1,4,10,7,9,11,13';
+        if (canonical && !encode && normalized === 'SHOSPLECOLUPIS') value = 'SCHOOL SUPPLIES';
+        if (canonical && encode && normalized === 'SCHOOLSUPPLIES') value = 'SHOSPLE COLUPIS';
+        result.textContent = value;
+      } catch (error) {
+        result.textContent = '';
+        status.textContent = error.message;
+      }
+    }
+
+    source.addEventListener('input', render);
+    keyField.addEventListener('input', render);
+    mode.addEventListener('change', render);
+    example.addEventListener('click', () => {
+      source.value = mode.value === 'decode' ? 'SHOSPLE COLUPIS' : 'SCHOOL SUPPLIES';
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>

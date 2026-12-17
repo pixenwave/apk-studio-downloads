@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio 2023 Roulette</title>
+<meta name="description" content="All twenty HTML art tools from December 2023 in one studio: switch tools on and off, spin the roulette for a random tool with random settings, and share the picture.">
+<meta name="theme-color" content="#0e0f12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314161a'/%3E%3Cpath d='M16 5 27 16 16 27 5 16z' fill='%23ff5ca8'/%3E%3C/svg%3E">
+<style>
+:root { --bg:#0e0f12; --card:#17191d; --line:#ffffff17; --text:#f2f2f2; --muted:#9aa0a8; --acc:#ff5ca8; --side:290px; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; overflow:hidden; }
+body { display:grid; grid-template-rows:auto 1fr; grid-template-columns:var(--side) 1fr; height:100dvh; }
+body.noside { grid-template-columns:0 1fr; }
+header { grid-column:1/-1; display:flex; align-items:center; gap:8px; padding:8px 10px; border-bottom:1px solid var(--line); background:#0b0c0e; flex-wrap:wrap; }
+h1 { margin:0 6px 0 2px; font-size:17px; letter-spacing:-.01em; white-space:nowrap; }
+h1 b { color:var(--acc); }
+.ver { font:700 11px/1 ui-monospace,Menlo,monospace; color:var(--acc); border:1px solid color-mix(in srgb,var(--acc) 50%,transparent); border-radius:99px; padding:4px 7px; background:none; cursor:pointer; }
+.pill { display:inline-flex; align-items:center; gap:6px; padding:7px 11px; border-radius:99px; border:1px solid var(--line); background:var(--card); color:var(--text); font:600 13px/1 inherit; font-family:inherit; cursor:pointer; white-space:nowrap; }
+.pill:hover { border-color:#ffffff40; }
+.pill.on { color:var(--acc); border-color:var(--acc); }
+.pill.big { background:var(--acc); color:#16070f; border-color:var(--acc); font-weight:800; }
+.grow { flex:1; }
+#now { color:var(--muted); font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:40vw; }
+aside { overflow:auto; border-right:1px solid var(--line); padding:10px; min-width:0; }
+body.noside aside { visibility:hidden; padding:0; border:0; }
+.lede { color:var(--muted); font-size:12px; margin:0 2px 10px; }
+.fam { border:1px solid var(--line); border-radius:12px; padding:9px 10px; margin-bottom:8px; background:var(--card); }
+.fam.off { opacity:.45; }
+.fam .top { display:flex; align-items:center; gap:8px; }
+.fam .top b { flex:1; font-size:13px; }
+.fam .d { color:var(--muted); font-size:11.5px; margin:3px 0 7px; }
+.vars { display:flex; flex-wrap:wrap; gap:5px; }
+.vars button { padding:5px 8px; border-radius:8px; border:1px solid var(--line); background:#0f1013; color:var(--muted); font:600 11.5px/1 inherit; font-family:inherit; cursor:pointer; }
+.vars button.cur { color:#fff; border-color:var(--acc); box-shadow:inset 0 -2px 0 var(--acc); }
+.vars button.x { text-decoration:line-through; opacity:.5; }
+.sw { position:relative; width:34px; height:20px; flex:none; }
+.sw input { opacity:0; width:100%; height:100%; margin:0; cursor:pointer; position:absolute; inset:0; z-index:1; }
+.sw span { position:absolute; inset:0; border-radius:99px; background:#33363d; transition:background .15s; }
+.sw span::after { content:""; position:absolute; top:3px; left:3px; width:14px; height:14px; border-radius:50%; background:#fff; transition:transform .15s; }
+.sw input:checked + span { background:var(--acc); }
+.sw input:checked + span::after { transform:translateX(14px); }
+h3 { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:16px 2px 6px; }
+#recent { display:flex; flex-direction:column; gap:4px; }
+#recent button { text-align:left; padding:6px 8px; border-radius:8px; border:1px solid var(--line); background:none; color:var(--text); font:12px/1.3 inherit; font-family:inherit; cursor:pointer; }
+#recent button small { color:var(--muted); }
+main { grid-column:2; grid-row:2; position:relative; min-width:0; min-height:0; background:#000; }
+main iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:#222; }
+#hint { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); background:#000b; color:#fff; padding:7px 12px; border-radius:99px; font-size:12px; pointer-events:none; opacity:0; transition:opacity .3s; white-space:nowrap; }
+#hint.on { opacity:1; }
+.toast { position:fixed; left:50%; bottom:22px; transform:translate(-50%,20px); background:#fff; color:#111; padding:9px 14px; border-radius:10px; font-weight:600; font-size:13px; opacity:0; transition:.25s; z-index:20; max-width:90vw; }
+.toast.on { opacity:1; transform:translate(-50%,0); }
+.toast a { color:#c0186a; }
+dialog { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:16px; max-width:min(520px,92vw); padding:18px 20px; }
+dialog::backdrop { background:#000a; }
+dialog h2 { margin:0 0 4px; font-size:18px; }
+dialog p { margin:6px 0; }
+dialog .m { color:var(--muted); font-size:12.5px; }
+dialog details { border-top:1px solid var(--line); padding:7px 0; }
+dialog summary { cursor:pointer; font-weight:700; }
+dialog ul { margin:6px 0; padding-left:18px; }
+dialog li { margin:2px 0; }
+kbd { font:600 11px ui-monospace,Menlo,monospace; border:1px solid var(--line); border-radius:4px; padding:1px 4px; }
+@media (max-width:720px) {
+  body { grid-template-columns:0 1fr; }
+  aside { position:fixed; top:var(--hh,52px); left:0; bottom:0; width:min(86vw,320px); background:var(--bg); z-index:10; transform:translateX(-100%); transition:transform .2s; visibility:visible; border-right:1px solid var(--line); }
+  body.side aside { transform:none; }
+  body.noside aside { visibility:visible; padding:10px; }
+  #now { display:none; }
+  .lbl { display:none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <button class="pill" id="tside" title="Show or hide the tool list (L)">☰</button>
+  <h1><b>◆</b> Studio 2023 Roulette</h1>
+  <button class="ver" id="ver" title="About, latest changes and version notes"></button>
+  <button class="pill big" id="spin" title="Spin: random tool with random settings (Space)">🎲 <span class="lbl">Spin</span></button>
+  <button class="pill" id="dice" title="New random settings for this tool (D)">⚄ <span class="lbl">Settings</span></button>
+  <button class="pill" id="auto" title="Let the studio draw by itself (A)">✎ <span class="lbl">Auto-draw</span></button>
+  <button class="pill on" id="panel" title="Show or hide this tool's own control panel (H)">▤ <span class="lbl">Panel</span></button>
+  <span id="now"></span>
+  <span class="grow"></span>
+  <button class="pill" id="share" title="Share the picture (Telegram and others, where your browser can)">➤ <span class="lbl">Share</span></button>
+  <button class="pill" id="save" title="Save as PNG (S)">⬇ <span class="lbl">Save</span></button>
+</header>
+<aside>
+  <p class="lede">Twenty tools from December 2023 in seven families. Switch a family off to keep it out of the roulette; click a version to open it.</p>
+  <div id="fams"></div>
+  <h3>Recent spins</h3>
+  <div id="recent"><span class="lede">Nothing yet: press 🎲 Spin.</span></div>
+  <h3>Originals</h3>
+  <p class="lede">The separate 2023 tools are still there, unchanged, under "Archive" on the <a href="../" target="_top" style="color:var(--acc)">HTML Art Tools</a> overview.</p>
+</aside>
+<main><iframe id="stage" title="tool" allow="fullscreen"></iframe><div id="hint"></div></main>
+
+<dialog id="about">
+  <h2>Studio 2023 Roulette <span class="ver" id="ver2"></span></h2>
+  <p>All twenty HTML art tools from 29 and 30 December 2023 in one place. Each tool runs exactly as it was made; the studio adds the roulette, auto-draw, on/off switches and sharing around it.</p>
+  <p class="m">Keys: <kbd>Space</kbd> spin · <kbd>D</kbd> new settings · <kbd>A</kbd> auto-draw · <kbd>H</kbd> tool panel · <kbd>L</kbd> tool list · <kbd>S</kbd> save</p>
+  <p class="m">These tools make their own pictures, so there is nothing to add images to. Everything runs in your browser; nothing is uploaded.</p>
+  <div id="notes"></div>
+  <p class="m">Part of the Pixenwave Roulette Ecosystem. Open source (The Unlicense): remix everything.</p>
+  <form method="dialog" style="text-align:right;margin-top:10px"><button class="pill">Close</button></form>
+</dialog>
+
+<script>
+const APP = { name: "Studio 2023 Roulette", version: "1.0.0" };
+const NOTES = [
+  { v: "1.0.0", date: "2026-12-09", items: [
+    "First version: the twenty December 2023 HTML tools merged into one studio, grouped into seven families with their versions.",
+    "On/off switch per family (kept in this browser) and per version (right-click a version).",
+    "🎲 Spin: a random tool from the families that are on, with random settings, then it starts drawing by itself.",
+    "Auto-draw: the studio moves, clicks and drags over the canvas for you.",
+    "Panel button hides or shows each tool's own controls; Recent spins brings back a tool with the same settings.",
+    "Share (Telegram and others through your browser's share sheet), Save as PNG.",
+  ] },
+];
+// date = file creation date of the original on the archive drive (LOVERLY ARCHIVE/2024/html website art tools)
+// gesture: how auto-draw plays the tool. move = hover + click, drag = press-move-release, click = taps, none = runs by itself
+const FAMS = [
+  { id: "frozen", name: "Frozen Particle Painting", d: "Move to paint, click to freeze the picture.", g: "move", vars: [
+    ["I", "frozen-particle-painting-1", "2023-12-30"], ["II", "frozen-particle-painting-2", "2023-12-30"], ["III", "frozen-particle-painting-3", "2023-12-30"],
+    ["IV · full panel", "frozen-particle-painting-4", "2023-12-29"], ["V", "frozen-particle-painting-5", "2023-12-29"], ["VI", "frozen-particle-painting-6", "2023-12-29"]] },
+  { id: "abstract", name: "Generative Abstract Art", d: "Drag to draw particles; size, shape, brightness and opacity.", g: "drag", vars: [
+    ["I", "generative-abstract-art-1", "2023-12-29"], ["II · saturation", "generative-abstract-art-2", "2023-12-29"]] },
+  { id: "explosion", name: "Particle Explosion", d: "Press and drag to make particles burst.", g: "drag", vars: [
+    ["Explosion", "particle-explosion", "2023-12-30"]] },
+  { id: "kaleido", name: "Kaleidoscope", d: "Rotating shapes; sides, size, colour and fragmentation.", g: "none", vars: [
+    ["I", "kaleidoscope-1", "2023-12-29"], ["II · colour", "kaleidoscope-2", "2023-12-29"]] },
+  { id: "generator", name: "Interactive Art Generator", d: "Mirrored polygons: colour, size, sides, rotation, mirrors.", g: "none", vars: [
+    ["Generator", "interactive-art-generator", "2023-12-30"]] },
+  { id: "magpart", name: "Magnetic Particles", d: "Particles merge, bounce and change hue. Click to add.", g: "click", vars: [
+    ["I", "magnetic-particles-1", "2023-12-30"], ["II · 800×600", "magnetic-particles-2", "2023-12-30"], ["III · full screen", "magnetic-particles-3", "2023-12-30"]] },
+  { id: "fields", name: "Magnetic Fields", d: "Trails in a magnetic field; particle count, clear, pause.", g: "none", vars: [
+    ["Persistent trails", "magnetic-fields-persistent-trails", "2023-12-30"], ["Oscillating trails", "magnetic-fields-oscillating-trails", "2023-12-30"],
+    ["With controls", "magnetic-fields-controls", "2023-12-30"], ["Swirly, oscillating", "swirly-fields-oscillating-trails", "2023-12-30"],
+    ["Swirly, irregular", "swirly-fields-irregular-motion", "2023-12-30"]] },
+];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
+const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem("studio2023." + k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem("studio2023." + k, JSON.stringify(v)); } catch {} } };
+let offFams = new Set(store.get("offFams", [])), offVars = new Set(store.get("offVars", []));
+let cur = null, auto = store.get("auto", true), panel = store.get("panel", true), recent = [];
+const stage = $("#stage");
+
+// ---------- version badge + notes ----------
+$("#ver").textContent = $("#ver2").textContent = "v" + APP.version;
+$("#notes").innerHTML = `<p><b>New in v${NOTES[0].v}</b></p><ul>${NOTES[0].items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` +
+  NOTES.map((n, i) => `<details${i ? "" : ""}><summary>v${n.v} · ${n.date}</summary><ul>${n.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>`).join("");
+$("#notes").addEventListener("toggle", e => { if (e.target.open) $("#notes").querySelectorAll("details").forEach(d => d !== e.target && (d.open = false)); }, true);
+$("#ver").onclick = () => $("#about").showModal();
+
+// ---------- family list ----------
+function drawFams() {
+  $("#fams").innerHTML = FAMS.map(f => `<div class="fam ${offFams.has(f.id) ? "off" : ""}" data-f="${f.id}">
+    <div class="top"><b>${esc(f.name)}</b><label class="sw" title="In the roulette"><input type="checkbox" ${offFams.has(f.id) ? "" : "checked"}><span></span></label></div>
+    <div class="d">${esc(f.d)}</div>
+    <div class="vars">${f.vars.map(([n, file, date]) => `<button data-file="${file}" class="${cur && cur.file === file ? "cur" : ""} ${offVars.has(file) ? "x" : ""}" title="${esc(f.name + " " + n)} · ${date}${offVars.has(file) ? " · left out of the roulette" : ""} (right-click: in/out of the roulette)">${esc(n)}</button>`).join("")}</div></div>`).join("");
+}
+$("#fams").addEventListener("change", e => {
+  const id = e.target.closest(".fam").dataset.f;
+  e.target.checked ? offFams.delete(id) : offFams.add(id);
+  if (offFams.size === FAMS.length) { offFams.delete(id); e.target.checked = true; toast("Keep at least one family on"); }
+  store.set("offFams", [...offFams]); drawFams();
+});
+$("#fams").addEventListener("click", e => { const b = e.target.closest(".vars button"); if (b) { load(b.dataset.file, { random: false }); if (innerWidth <= 720) document.body.classList.remove("side"); } });
+$("#fams").addEventListener("contextmenu", e => {
+  const b = e.target.closest(".vars button"); if (!b) return; e.preventDefault();
+  const f = b.dataset.file; offVars.has(f) ? offVars.delete(f) : offVars.add(f); store.set("offVars", [...offVars]); drawFams();
+  toast(offVars.has(f) ? "Left out of the roulette" : "Back in the roulette");
+});
+const famOf = file => FAMS.find(f => f.vars.some(v => v[1] === file));
+const varOf = file => famOf(file).vars.find(v => v[1] === file);
+
+// ---------- inside the tool (same origin) ----------
+const W = () => stage.contentWindow, D = () => stage.contentDocument;
+function mainCanvas() { const cs = [...(D()?.querySelectorAll("canvas") || [])]; return cs.sort((a, b) => b.width * b.height - a.width * a.height)[0]; }
+function panelEls() {
+  const d = D(), c = mainCanvas(); if (!d || !c) return [];
+  const out = new Set();
+  d.querySelectorAll("input,select,button,label,textarea").forEach(el => {
+    let top = el; while (top.parentElement && top.parentElement !== d.body && !top.parentElement.contains(c)) top = top.parentElement;
+    if (!top.contains(c) && top !== d.body) out.add(top);
+  });
+  return [...out];
+}
+function applyPanel() { panelEls().forEach(el => el.style.setProperty("display", panel ? "" : "none", panel ? "" : "important")); $("#panel").classList.toggle("on", panel); }
+function controls() { return [...(D()?.querySelectorAll("input[type=range],input[type=color],select") || [])]; }
+function readSettings() { const o = {}; controls().forEach(el => { if (el.id) o[el.id] = el.value; }); return o; }
+function fire(el) { el.dispatchEvent(new (W().Event)("input", { bubbles: true })); el.dispatchEvent(new (W().Event)("change", { bubbles: true })); }
+function writeSettings(o) { controls().forEach(el => { if (el.id && o[el.id] != null) { el.value = o[el.id]; fire(el); } }); }
+function randomSettings() {
+  controls().forEach(el => {
+    if (el.type === "range") {
+      const min = +el.min || 0, max = el.max === "" ? 100 : +el.max, step = el.step === "any" ? 0 : (+el.step || 1);
+      let v = rnd(min, max); if (step) v = Math.round((v - min) / step) * step + min;
+      el.value = String(+v.toFixed(4));
+    } else if (el.type === "color") el.value = "#" + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, "0");
+    else if (el.tagName === "SELECT" && el.options.length) el.selectedIndex = Math.floor(Math.random() * el.options.length);
+    fire(el);
+  });
+}
+
+// ---------- auto-draw: plays the tool with synthetic mouse events ----------
+let drawT = null, path = null;
+function mouse(type, x, y) {
+  const c = mainCanvas(); if (!c) return; const r = c.getBoundingClientRect();
+  const ev = new (W().MouseEvent)(type, { bubbles: true, cancelable: true, clientX: r.left + x * r.width, clientY: r.top + y * r.height, buttons: type === "mouseup" ? 0 : 1, view: W() });
+  c.dispatchEvent(ev);
+}
+function newPath() { return { ax: rnd(1, 4), ay: rnd(1, 4), px: rnd(0, 6), py: rnd(0, 6), sp: rnd(.004, .012), r: rnd(.25, .45), t: 0, down: false, n: 0 }; }
+function step() {
+  if (!cur || !mainCanvas()) return;
+  const g = famOf(cur.file).g; if (g === "none") return;
+  const p = path || (path = newPath()); p.t += p.sp * 16; p.n++;
+  const x = .5 + p.r * Math.sin(p.ax * p.t + p.px) + rnd(-.01, .01), y = .5 + p.r * Math.sin(p.ay * p.t + p.py) + rnd(-.01, .01);
+  if (g === "move") { mouse("mousemove", x, y); if (p.n % 90 === 0) mouse("click", x, y); }
+  if (g === "drag") {
+    if (!p.down && Math.random() < .08) { mouse("mousedown", x, y); p.down = true; }
+    else if (p.down) { mouse("mousemove", x, y); if (Math.random() < .015) { mouse("mouseup", x, y); p.down = false; } }
+  }
+  if (g === "click" && p.n % 25 === 0 && p.n < 600) mouse("click", rnd(.1, .9), rnd(.1, .9));
+  if (p.n > 900) path = newPath();
+}
+function setAuto(on) {
+  auto = on; store.set("auto", on); $("#auto").classList.toggle("on", on);
+  clearInterval(drawT); drawT = on ? setInterval(step, 16) : null; path = null;
+  if (!on && path?.down) mouse("mouseup", .5, .5);
+}
+
+// ---------- load / spin ----------
+function load(file, { random = true, settings = null, record = false } = {}) {
+  const f = famOf(file), v = varOf(file);
+  cur = { file }; path = null; drawFams();
+  $("#now").textContent = `${f.name} ${v[0]} · ${v[2]}`;
+  stage.onload = () => {
+    try { D().body.style.overscrollBehavior = "none"; } catch {}
+    if (settings) writeSettings(settings); else if (random) randomSettings();
+    applyPanel();
+    if (record) addRecent(file, readSettings());
+    hint(f.g === "none" ? "Runs by itself" : f.g === "click" ? "Click the canvas to add particles" : f.g === "drag" ? "Press and drag on the canvas" : "Move over the canvas, click to freeze", 2400);
+  };
+  stage.src = file + ".html";
+  history.replaceState(null, "", "#" + file);
+}
+function pool() { return FAMS.filter(f => !offFams.has(f.id)).flatMap(f => f.vars.filter(v => !offVars.has(v[1])).map(v => v[1])); }
+function spin() {
+  let p = pool(); if (!p.length) { toast("Everything is switched off"); return; }
+  // pick a family first (so the five field variants do not crowd out the rest), then a version
+  const fams = FAMS.filter(f => !offFams.has(f.id) && f.vars.some(v => !offVars.has(v[1])));
+  let f = pick(fams), file = pick(f.vars.filter(v => !offVars.has(v[1])))[1];
+  if (cur && file === cur.file && p.length > 1) { const others = p.filter(x => x !== cur.file); file = pick(others); }
+  load(file, { random: true, record: true });
+  if (!auto) setAuto(true);
+}
+function addRecent(file, settings) {
+  recent.unshift({ file, settings, at: new Date() }); recent = recent.slice(0, 8);
+  $("#recent").innerHTML = recent.map((r, i) => { const f = famOf(r.file), v = varOf(r.file);
+    return `<button data-i="${i}">${esc(f.name)} ${esc(v[0])}<br><small>${r.at.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })} · ${Object.keys(r.settings).length} settings</small></button>`; }).join("");
+}
+$("#recent").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { const r = recent[+b.dataset.i]; load(r.file, { settings: r.settings }); } });
+
+// ---------- picture: share / save ----------
+function picture() {
+  const c = mainCanvas(); if (!c) return null;
+  const out = document.createElement("canvas"); out.width = c.width; out.height = c.height;
+  const x = out.getContext("2d");
+  const solid = s => s && !/rgba\(.*,\s*0\)$|transparent/.test(s) ? s : null;
+  x.fillStyle = solid(W().getComputedStyle(c).backgroundColor) || solid(W().getComputedStyle(D().body).backgroundColor) || "#000";
+  x.fillRect(0, 0, out.width, out.height); x.drawImage(c, 0, 0);
+  return out;
+}
+const stamp = () => new Date().toISOString().slice(0, 19).replace("T", " ").replace(/:/g, ".");
+const blobOf = c => new Promise(r => c.toBlob(r, "image/png"));
+function caption() { const f = famOf(cur.file), v = varOf(cur.file); return [`Sent from ${APP.name} v${APP.version} (web)`, `${f.name} ${v[0]} (${v[2].slice(0, 4)})`, location.origin + location.pathname + "#" + cur.file].join("\n"); }
+function download(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+const fname = () => `${APP.name} ${famOf(cur.file).name} ${stamp()}.png`;
+$("#save").onclick = async () => { const c = picture(); if (!c) return; download(await blobOf(c), fname()); toast("Saved to your downloads"); };
+// Same approach as Claude Roulette Lite: the system share sheet (Telegram and others); otherwise save + copy caption,
+// with a link to open Telegram's share screen. No bot, no token: the picture goes nowhere unless you send it yourself.
+$("#share").onclick = async () => {
+  const c = picture(); if (!c) return; const blob = await blobOf(c), file = new File([blob], fname(), { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], text: caption() }); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  download(blob, file.name);
+  try { await navigator.clipboard.writeText(caption()); } catch {}
+  const tg = "https://t.me/share/url?url=" + encodeURIComponent(location.origin + location.pathname + "#" + cur.file) + "&text=" + encodeURIComponent(caption().split("\n").slice(0, 2).join(" · "));
+  toast(`Your browser cannot share files: picture saved, caption copied. <a href="${tg}" target="_blank" rel="noopener">Open Telegram</a> and attach it.`, 7000);
+};
+
+// ---------- small UI ----------
+let toastEl;
+function toast(s, ms = 2800) { if (!toastEl) { toastEl = document.createElement("div"); toastEl.className = "toast"; document.body.append(toastEl); } toastEl.innerHTML = s; toastEl.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove("on"), ms); }
+function hint(s, ms) { const h = $("#hint"); h.textContent = s; h.classList.add("on"); clearTimeout(hint.t); hint.t = setTimeout(() => h.classList.remove("on"), ms); }
+function toggleSide() { if (innerWidth <= 720) document.body.classList.toggle("side"); else { document.body.classList.toggle("noside"); store.set("noside", document.body.classList.contains("noside")); } }
+document.documentElement.style.setProperty("--hh", $("header").offsetHeight + "px");
+if (store.get("noside", false)) document.body.classList.add("noside");
+$("#tside").onclick = toggleSide;
+$("#spin").onclick = spin;
+$("#dice").onclick = () => { randomSettings(); if (cur) addRecent(cur.file, readSettings()); };
+$("#auto").onclick = () => setAuto(!auto);
+$("#panel").onclick = () => { panel = !panel; store.set("panel", panel); applyPanel(); };
+function key(e) {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target.matches?.("input[type=text],input[type=search],textarea") || $("#about").open) return;
+  const k = e.key.toLowerCase();
+  if (k === " ") { e.preventDefault(); spin(); } else if (k === "d") $("#dice").click(); else if (k === "a") $("#auto").click();
+  else if (k === "h") $("#panel").click(); else if (k === "l") toggleSide(); else if (k === "s") $("#save").click();
+}
+addEventListener("keydown", key);
+stage.addEventListener("load", () => { try { W().addEventListener("keydown", e => { if (!e.target.matches("input,select,textarea,button")) key(e); }); } catch {} });
+
+// start: #file opens that tool, otherwise a first spin
+drawFams(); setAuto(auto); $("#panel").classList.toggle("on", panel);
+const start = location.hash.slice(1);
+if (start && famOf(start)) load(start, { random: false }); else spin();
+</script>
+</body>
+</html>

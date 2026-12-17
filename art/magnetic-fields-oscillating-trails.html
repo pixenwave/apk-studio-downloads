@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnetic Fields with Oscillating Trails</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        #controls {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 1;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="controls">
+        <label for="particleSlider">Number of Particles: </label>
+        <input type="range" id="particleSlider" min="1" max="50" value="3">
+        <button id="clearButton">Clear and Restart</button>
+    </div>
+
+    <canvas id="magneticCanvas"></canvas>
+    
+    <script>
+        const canvas = document.getElementById('magneticCanvas');
+        const ctx = canvas.getContext('2d');
+        const particleSlider = document.getElementById('particleSlider');
+        const clearButton = document.getElementById('clearButton');
+
+        let particles = [];
+
+        // Particle class
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.radius = 20;
+                this.color = this.generateColor(); // Start with a darker color
+                this.velocity = {
+                    x: Math.random() - 0.5,
+                    y: Math.random() - 0.5
+                };
+                this.mass = Math.random() * 5 + 1;
+                this.trailCanvas = document.createElement('canvas');
+                this.trailCanvas.width = canvas.width;
+                this.trailCanvas.height = canvas.height;
+                this.trailCtx = this.trailCanvas.getContext('2d');
+                this.fadeSteps = 1200; // Slower fade (20 times slower)
+                this.fadeDirection = 1; // 1 for fading lighter, -1 for fading darker
+            }
+
+            generateColor() {
+                const initialBrightness = Math.random() * 30 + 70; // Start with a darker color
+                const r = Math.random() * initialBrightness;
+                const g = Math.random() * initialBrightness;
+                const b = Math.random() * initialBrightness;
+                return `rgba(${r},${g},${b},1)`;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+
+            resetTrailCanvas() {
+                this.trailCanvas.width = canvas.width;
+                this.trailCanvas.height = canvas.height;
+                this.trailCtx = this.trailCanvas.getContext('2d');
+            }
+
+            update(particles) {
+                for (let i = 0; i < particles.length; i++) {
+                    if (this === particles[i]) continue;
+                    const distance = Math.hypot(this.x - particles[i].x, this.y - particles[i].y);
+
+                    const force = (distance - 120) / 1000;
+                    const forceX = (this.x - particles[i].x) / distance * force;
+                    const forceY = (this.y - particles[i].y) / distance * force;
+
+                    if (distance < 120) {
+                        particles[i].velocity.x += forceX;
+                        particles[i].velocity.y += forceY;
+                    }
+                }
+
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+
+                if (this.x - this.radius <= 0 || this.x + this.radius >= canvas.width) {
+                    this.velocity.x = -this.velocity.x;
+                }
+
+                if (this.y - this.radius <= 0 || this.y + this.radius >= canvas.height) {
+                    this.velocity.y = -this.velocity.y;
+                }
+
+                this.trailCtx.beginPath();
+                this.trailCtx.arc(this.x, this.y, this.radius * 0.2, 0, Math.PI * 2, false);
+                this.trailCtx.fillStyle = this.color;
+                this.trailCtx.fill();
+
+                // Update the color for the next frame (fade lighter or darker)
+                this.color = this.fadeColor(this.color);
+            }
+
+            drawTrail() {
+                // Draw the trail canvas onto the main canvas
+                ctx.drawImage(this.trailCanvas, 0, 0);
+            }
+
+            fadeColor(color) {
+                const rgba = color.slice(5, -1).split(',');
+                const r = this.clamp(parseFloat(rgba[0]) + this.fadeDirection * 0.1, 0, 255);
+                const g = this.clamp(parseFloat(rgba[1]) + this.fadeDirection * 0.1, 0, 255);
+                const b = this.clamp(parseFloat(rgba[2]) + this.fadeDirection * 0.1, 0, 255);
+
+                // Change fade direction when reaching brightness limits
+                if (r === 255 || r === 0 || g === 255 || g === 0 || b === 255 || b === 0) {
+                    this.fadeDirection *= -1;
+                }
+
+                return `rgba(${r},${g},${b},1)`;
+            }
+
+            clamp(value, min, max) {
+                return Math.min(Math.max(value, min), max);
+            }
+        }
+
+        function init() {
+            particles = [];
+            for (let i = 0; i < particleSlider.value; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const particle = new Particle(x, y);
+                particle.resetTrailCanvas();
+                particles.push(particle);
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(particle => {
+                particle.update(particles);
+            });
+
+            particles.forEach(particle => {
+                particle.draw();
+            });
+
+            particles.forEach(particle => {
+                particle.drawTrail();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function restartSimulation() {
+            clearCanvas();
+            init();
+            animate();
+        }
+
+        particleSlider.addEventListener('input', () => {
+            init();
+            animate();
+        });
+
+        clearButton.addEventListener('click', () => {
+            restartSimulation();
+        });
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            init();
+            animate();
+        });
+
+        init();
+        animate();
+    </script>
+</body>
+</html>

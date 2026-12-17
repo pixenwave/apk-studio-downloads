@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            height: 100vh;
+            margin: 0;
+            background-color: #222;
+        }
+        canvas {
+            border: 2px solid #fff;
+        }
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #fff;
+            margin-left: 20px;
+        }
+    </style>
+    <title>Interactive Kaleidoscope</title>
+</head>
+<body>
+    <canvas id="kaleidoscopeCanvas" width="600" height="600"></canvas>
+    
+    <div class="controls">
+        <label for="rotationSpeed">Rotation Speed:</label>
+        <input type="range" id="rotationSpeed" min="0" max="100" step="1" value="0">
+
+        <label for="shapeSize">Shape Size:</label>
+        <input type="range" id="shapeSize" min="10" max="400" step="1" value="200">
+
+        <label for="sides">Number of Sides:</label>
+        <input type="range" id="sides" min="3" max="15" step="1" value="6">
+    </div>
+
+    <script>
+        const canvas = document.getElementById('kaleidoscopeCanvas');
+        const ctx = canvas.getContext('2d');
+        const center = { x: canvas.width / 2, y: canvas.height / 2 };
+        let angle = 0;
+
+        function randomColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+
+        function drawKaleidoscope() {
+            const rotationSpeed = parseFloat(document.getElementById('rotationSpeed').value);
+            const shapeSize = parseFloat(document.getElementById('shapeSize').value);
+            const sides = parseInt(document.getElementById('sides').value);
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < 6; i++) {
+                ctx.save();
+                ctx.translate(center.x, center.y);
+                ctx.rotate((angle + i * 60) * (Math.PI / 180));
+
+                // Draw a fragmented shape
+                ctx.fillStyle = randomColor();
+                ctx.beginPath();
+                for (let j = 0; j < sides; j++) {
+                    const angleStep = (Math.PI * 2) / sides;
+                    const x = Math.cos(j * angleStep) * shapeSize + Math.random() * 20 - 10;
+                    const y = Math.sin(j * angleStep) * shapeSize + Math.random() * 20 - 10;
+                    ctx.lineTo(x, y);
+                }
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            angle += rotationSpeed;
+            requestAnimationFrame(drawKaleidoscope);
+        }
+
+        drawKaleidoscope();
+
+        // Add event listeners to update the kaleidoscope on slider changes
+        document.getElementById('rotationSpeed').addEventListener('input', drawKaleidoscope);
+        document.getElementById('shapeSize').addEventListener('input', drawKaleidoscope);
+        document.getElementById('sides').addEventListener('input', drawKaleidoscope);
+    </script>
+</body>
+</html>

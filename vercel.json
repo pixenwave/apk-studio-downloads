@@ -1,6 +1,31 @@
 {
   "cleanUrls": true,
   "rewrites": [
+    { "source": "/web", "destination": "/web/index.html" },
+    { "source": "/radio", "destination": "/radio/index.html" },
+    { "source": "/updates", "destination": "/updates/index.html" },
+    { "source": "/collection", "destination": "/index.html" },
+    { "source": "/api/admin", "destination": "/api/radio-admin" },
     { "source": "/:slug([a-z0-9-]+)", "destination": "/app" }
+  ],
+  "redirects": [
+    { "source": "/web/:slug((?!shared$)[a-z0-9-]+)", "destination": "/web/:slug/" },
+    { "source": "/radio/", "destination": "/radio", "permanent": false },
+    { "source": "/updates/", "destination": "/updates", "permanent": false },
+    { "source": "/web/archief-raster/", "destination": "/web/archive-grid/" },
+    { "source": "/web/archief-tijdlijn/", "destination": "/web/archive-timeline/" },
+    { "source": "/web/archief-collage/", "destination": "/web/archive-collage/" },
+    { "source": "/web/archief-mappen/", "destination": "/web/archive-folders/" },
+    { "source": "/web/palet/", "destination": "/web/palette/" },
+    { "source": "/web/zaadje/", "destination": "/web/little-seed/" },
+    { "source": "/web/glitch-kanaal/", "destination": "/web/glitch-channel/" },
+    { "source": "/web/glitch-signaal/", "destination": "/web/glitch-signal/" },
+    { "source": "/web/rekenruis/", "destination": "/web/calc-noise/" },
+    { "source": "/web/beeldtaal/", "destination": "/web/visual-language/" }
+  ],
+  "headers": [
+    { "source": "/web/shared/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400" }] },
+    { "source": "/updates/updates.json", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }, { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
+    { "source": "/art/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }] }
   ]
 }

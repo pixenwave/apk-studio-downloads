@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perspectives On Time</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: black;
+            display: flex;
+            flex-wrap: wrap;
+            height: 100vh;
+        }
+
+        .box {
+            box-sizing: border-box;
+            width: calc(50% - 20px);
+            height: calc(50% - 20px);
+            border: 5px solid #0000FF;
+            margin: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            font-size: 2em;
+            color: #3498db;
+            position: relative;
+        }
+
+        .box:hover {
+            opacity: 1;
+        }
+
+.overlay-text {
+    position: absolute;
+    color: rgba(95,158,160, 1);
+    font-size: 1.8em;
+    opacity: 0.05;
+    transition: opacity 2s ease-in-out, background-color 1s ease-in-out; /* Added background-color transition */
+    text-align: center;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0 20px;
+    background-color: rgba(52, 152, 219, 0.1); /* Semi-transparent background */
+}
+
+.box:hover .overlay-text {
+    opacity: 1;
+    background-color: rgba(00,00,00, 1); /* Darker background on hover */
+}
+
+        .box:nth-child(even) {
+            border-left: 0;
+        }
+
+        .box:nth-child(n+3) {
+            border-top: 0;
+        }
+
+        .box-title {
+            font-size: 1.5em;
+            margin-bottom: 5px;
+            color: #191970;
+			opacity: 0.5;
+        }
+
+        /* Adjust date text style */
+        .date-text {
+            font-size: 2em; /* Reduced date text size */
+            color: #4169E1; /* Subtle color for date text */
+        }
+      
+    </style>
+</head>
+<body>
+    <div class="box" id="box1">
+        <div class="box-title">Now Today</div>
+        <div class="date-text" id="date1"></div>
+        <div class="overlay-text">Live in the present moment.</div>
+    </div>
+    <div class="box" id="box2">
+        <div class="box-title">Full Wave</div>
+        <div class="date-text" id="date2"></div>
+        <div class="overlay-text">Ride the positive energy of the universe.</div>
+    </div>
+    <div class="box" id="box3">
+        <div class="box-title">Lunar Flow</div>
+        <div class="date-text" id="date3"></div>
+        <div class="overlay-text">Embrace the cycles of change and intuition.</div>
+    </div>
+    <div class="box" id="box4">
+        <div class="box-title">Full Cycle</div>
+        <div class="date-text" id="date4"></div>
+        <div class="overlay-text">Complete the cycles of personal growth.</div>
+    </div>
+
+    <script>
+        function updateDate(elementId, daysToAdd) {
+            const today = new Date();
+            today.setDate(today.getDate() + daysToAdd);
+            const formattedDate = today.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: '2-digit' });
+            document.getElementById(elementId).querySelector('.date-text').innerText = formattedDate;
+        }
+
+        function updateAllDates() {
+            updateDate('box1', 0); // Today
+            updateDate('box2', 12); // 13 days from today
+            updateDate('box3', 27); // 28 days from today
+            updateDate('box4', 259); // 260 days from today
+        }
+
+        // Initial update
+        updateAllDates();
+
+        // Real-time update every second
+        setInterval(updateAllDates, 1000);
+    </script>
+</body>
+</html>

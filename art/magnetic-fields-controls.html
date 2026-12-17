@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnetic Fields with Controls</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        #controls {
+            position: absolute;
+            bottom: 20px;
+            background-color: rgba(159, 155, 255, 0.8);
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="magneticCanvas"></canvas>
+    <div id="controls">
+        <label for="particleSlider">Particles:</label>
+        <input type="range" id="particleSlider" min="1" max="69" value="20">
+        <button id="pauseButton">Pause/Play</button>
+        <button id="clearButton">Refresh</button>
+    </div>
+    <script>
+        const canvas = document.getElementById('magneticCanvas');
+        const ctx = canvas.getContext('2d');
+        const particleSlider = document.getElementById('particleSlider');
+        const pauseButton = document.getElementById('pauseButton');
+        const clearButton = document.getElementById('clearButton');
+
+        let particles = [];
+        let animationId;
+        let isPaused = false;
+
+        // Particle class
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.radius = 20;
+                this.color = `rgba(${Math.random() * 255},${Math.random() * 255},${Math.random() * 255},1)`;
+                this.velocity = {
+                    x: Math.random() - 0.5,
+                    y: Math.random() - 0.5
+                };
+                this.mass = Math.random() * 5 + 1;
+                this.trailCanvas = document.createElement('canvas');
+                this.trailCanvas.width = canvas.width;
+                this.trailCanvas.height = canvas.height;
+                this.trailCtx = this.trailCanvas.getContext('2d');
+            }
+
+            draw() {
+                // Draw the particle on the main canvas
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+
+                // Draw the trail on the particle's trail canvas
+                this.trailCtx.beginPath();
+                this.trailCtx.arc(this.x, this.y, this.radius * 0.2, 0, Math.PI * 2, false);
+                this.trailCtx.fillStyle = this.color;
+                this.trailCtx.fill();
+            }
+
+            update(particles) {
+                this.draw();
+
+                for (let i = 0; i < particles.length; i++) {
+                    if (this === particles[i]) continue;
+                    const distance = Math.hypot(this.x - particles[i].x, this.y - particles[i].y);
+
+                    // Magnetic force
+                    const force = (distance - 120) / 1000;
+                    const forceX = (this.x - particles[i].x) / distance * force;
+                    const forceY = (this.y - particles[i].y) / distance * force;
+
+                    if (distance < 120) {
+                        particles[i].velocity.x += forceX;
+                        particles[i].velocity.y += forceY;
+                    }
+                }
+
+                // Update position based on velocity
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+
+                // Bounce off the walls
+                if (this.x - this.radius <= 0 || this.x + this.radius >= canvas.width) {
+                    this.velocity.x = -this.velocity.x;
+                }
+
+                if (this.y - this.radius <= 0 || this.y + this.radius >= canvas.height) {
+                    this.velocity.y = -this.velocity.y;
+                }
+
+                // Draw the trail canvas onto the main canvas
+                ctx.drawImage(this.trailCanvas, 0, 0);
+            }
+        }
+
+        function init() {
+            particles = [];
+            for (let i = 0; i < particleSlider.value; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                particles.push(new Particle(x, y));
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(particle => {
+                particle.update(particles);
+            });
+
+            animationId = requestAnimationFrame(animate);
+        }
+
+        function togglePause() {
+            isPaused = !isPaused;
+            if (isPaused) {
+                cancelAnimationFrame(animationId);
+            } else {
+                animate();
+            }
+        }
+
+        function clearCanvas() {
+            cancelAnimationFrame(animationId);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles = [];
+            init();
+            if (!isPaused) {
+                animate();
+            }
+        }
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            init();
+        });
+
+        particleSlider.addEventListener('input', () => {
+            clearCanvas();
+        });
+
+        pauseButton.addEventListener('click', () => {
+            togglePause();
+        });
+
+        clearButton.addEventListener('click', () => {
+            clearCanvas();
+        });
+
+        init();
+        animate();
+    </script>
+</body>
+</html>

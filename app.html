@@ -46,7 +46,7 @@ function draw(apps, status, isErr) {
     ${txt(g.short) || window.EDIT ? `<p class="about" style="margin:6px 0 0" data-edit="${g.slug}|short|${lang}">${esc(txt(g.short))}</p>` : ""}
     <div class="meta">${v(l)} · ${onlineText(l.date)}</div>
     <p style="margin:12px 0"><a class="dl" href="${esc(l.url)}" download>↓ ${tt("download")} ${v(l)} · ${mb(l.size)}</a></p>
-    ${WEB[g.slug] ? `<p style="margin:0 0 12px"><a href="https://clauderoulettelite.vercel.app/${WEB[g.slug]}/">🌐 ${WEBTXT[lang] || WEBTXT.en}</a></p>` : ""}
+    ${WEB[g.slug] ? `<p style="margin:0 0 12px"><a href="/web/${WEB[g.slug]}/">🌐 ${WEBTXT[lang] || WEBTXT.en}</a></p>` : ""}
     ${txt(g.about) || window.EDIT ? `<h2>${tt("about")}</h2><p class="about" data-edit="${g.slug}|about|${lang}">${esc(txt(g.about))}</p>` : ""}
     <div id="shots" class="shots"></div>
     ${change(l) || window.EDIT ? `<h2>${tt("whatsNew")} (${v(l)})</h2><p class="changes" data-edit="${g.slug}|changes:${l.version}|${lang}">${esc(change(l))}</p>` : ""}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            text-align: center;
+            margin: 50px;
+            background-color: #282c34;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        #glitchContainer {
+            position: relative;
+            width: 512px;
+            height: 512px;
+            margin: 20px auto;
+            overflow: hidden;
+            background-color: transparent; /* Set background color to transparent */
+            border-radius: 10px;
+            cursor: pointer;
+            display: inline-block;
+            vertical-align: top;
+        }
+
+        #glitchResult {
+            width: 100%;
+            height: 100%;
+        }
+
+        #controls {
+            display: inline-block;
+            vertical-align: top;
+            text-align: left;
+            padding-left: 20px; /* Add some space between the image and controls */
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input[type="range"] {
+            width: 80%;
+            margin: 5px auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="glitchContainer" onclick="copyToClipboard()">
+        <canvas id="glitchResult"></canvas>
+    </div>
+
+    <div id="controls">
+        <label for="intensity">Quantity:</label>
+        <input type="range" id="intensity" min="1" max="2000" value="7" oninput="generateGlitch()">
+
+        <label for="rotation">Rotation:</label>
+        <input type="range" id="rotation" min="-180" max="180" value="0" oninput="generateGlitch()">
+
+        <label for="width">Width:</label>
+        <input type="range" id="width" min="1" max="800" value="400" oninput="generateGlitch()">
+
+        <label for="height">Height:</label>
+        <input type="range" id="height" min="1" max="800" value="400" oninput="generateGlitch()">
+
+        <label for="horizontalPosition">Horizontal Position:</label>
+        <input type="range" id="horizontalPosition" min="-256" max="256" value="0" oninput="generateGlitch()">
+
+        <label for="verticalPosition">Vertical Position:</label>
+        <input type="range" id="verticalPosition" min="-256" max="256" value="0" oninput="generateGlitch()">
+    </div>
+
+    <script>
+        const glitchContainer = document.getElementById('glitchContainer');
+        const glitchResultCanvas = document.getElementById('glitchResult');
+        const glitchResultContext = glitchResultCanvas.getContext('2d');
+
+        function generateGlitch() {
+            glitchResultCanvas.width = glitchContainer.clientWidth;
+            glitchResultCanvas.height = glitchContainer.clientHeight;
+
+            const intensity = document.getElementById('intensity').value;
+            const rotation = document.getElementById('rotation').value;
+            const width = document.getElementById('width').value;
+            const height = document.getElementById('height').value;
+            const horizontalPosition = document.getElementById('horizontalPosition').value;
+            const verticalPosition = document.getElementById('verticalPosition').value;
+
+            glitchResultContext.clearRect(0, 0, glitchResultCanvas.width, glitchResultCanvas.height);
+
+            for (let i = 0; i < intensity; i++) {
+                glitchResultContext.save();
+                glitchResultContext.translate(
+                    Math.random() * glitchResultCanvas.width,
+                    Math.random() * glitchResultCanvas.height
+                );
+                glitchResultContext.rotate((Math.random() * rotation - rotation / 2) * (Math.PI / 180));
+                glitchResultContext.fillStyle = getRandomColor();
+                glitchResultContext.fillRect(
+                    -width / 2 + Math.random() * horizontalPosition,
+                    -height / 2 + Math.random() * verticalPosition,
+                    width,
+                    height
+                );
+                glitchResultContext.restore();
+            }
+        }
+
+        function getRandomColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+
+        function copyToClipboard() {
+            glitchResultCanvas.toBlob((blob) => {
+                const dataURL = URL.createObjectURL(blob);
+
+                const dummyInput = document.createElement('input');
+                document.body.appendChild(dummyInput);
+                dummyInput.value = dataURL;
+                dummyInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(dummyInput);
+            }, 'image/png');
+        }
+
+        // Initial glitch generation
+        generateGlitch();
+    </script>
+
+</body>
+</html>

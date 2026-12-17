@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Levende Kunst Studio</title>
+<style>
+:root{--g:rgba(12,10,20,.5);--b:rgba(255,255,255,.16);--t:#f4f1fa;--m:#a59fba;--ac:#ffb86b}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#000;overflow:hidden;font:13px/1.35 Georgia,"Iowan Old Style",serif;color:var(--t)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#p{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:300px;max-width:calc(100vw - 24px);overflow:auto;padding:16px;background:var(--g);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--b);border-radius:22px;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s;scrollbar-width:thin}
+#p.h{transform:translateX(120%);opacity:0;pointer-events:none}
+h1{font-size:19px;font-weight:400;font-style:italic;margin:0 0 12px;letter-spacing:.2px}
+h2{font-size:12px;font-weight:400;font-style:italic;color:var(--m);margin:16px 0 6px;border-bottom:1px solid var(--b);padding-bottom:4px}
+#tabs{display:flex;flex-wrap:wrap;gap:5px}
+button{font:inherit;color:var(--t);background:rgba(255,255,255,.08);border:1px solid var(--b);border-radius:999px;padding:5px 11px;cursor:pointer;transition:background .2s,border-color .2s}
+button:hover{background:rgba(255,255,255,.18)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.on{background:var(--ac);color:#1a1020;border-color:var(--ac)}
+.row{margin:7px 0}
+.row label{display:flex;justify-content:space-between;color:var(--m);font-size:12px}
+.row output{color:var(--t);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ac) var(--v,50%),rgba(255,255,255,.18) var(--v,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.18)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--ac)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-5.5px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 12px var(--ac)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 12px var(--ac)}
+#pal{display:flex;gap:6px;margin:4px 0 8px}
+#pal button{width:34px;height:34px;padding:0;border-radius:50%}
+#pal button.on{outline:2px solid #fff;outline-offset:2px}
+#act{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+#tg{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;width:40px;height:40px;padding:0;border-radius:50%;background:var(--g);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:17px}
+.auto{display:flex;gap:8px;align-items:center;margin-top:10px;color:var(--m)}
+small{display:block;color:var(--m);margin-top:12px;font-size:11px}
+#err{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:30px}
+</style></head><body>
+<canvas id="c"></canvas><div id="err">WebGL is niet beschikbaar in deze browser. Probeer Chrome, Safari of Firefox.</div>
+<button id="tg" title="Paneel tonen of verbergen (H)" aria-label="Paneel tonen of verbergen">✦</button>
+<div id="p"><h1>Levende Kunst Studio</h1><div id="tabs"></div><div id="g"></div>
+<label class="auto"><input type="checkbox" id="auto" checked> Zweef: parameters bewegen vanzelf</label>
+<div id="act"><button id="rb">Verras me</button><button id="pb">Pauze</button><button id="fb">Volledig scherm</button><button id="xb">Terug naar start</button></div>
+<small>Sneltoetsen: H paneel, spatie pauze, R verras me, 1–5 patroon, F volledig scherm. Beweeg je muis of vinger over het beeld.</small></div>
+<script>
+const $=s=>document.querySelector(s),cv=$('#c');
+const gl=cv.getContext('webgl',{antialias:false});
+if(!gl){$('#err').style.display='grid';throw 0}
+const FS=`precision highp float;
+uniform vec2 R,m;uniform float T,zoom,rot,sym,detail,warp,hue,freq,contrast,glow,grain,mi,A,B,C,D;uniform int mode;
+uniform vec3 pa,pb,pc,pd;
+mat2 rm(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<8;i++){if(float(i)>=detail)break;v+=a*nz(p);p=rm(.5)*p*2.02+7.;a*=.5;}return v;}
+vec3 pal(float t){return pa+pb*cos(6.28318*(pc*t+pd));}
+void main(){
+vec2 uv=(gl_FragCoord.xy-.5*R)/min(R.x,R.y);
+vec2 p=uv/zoom+(m-.5)*mi*1.5;
+p=rm(rot+T*.03)*p;
+if(sym>1.5){float a=atan(p.y,p.x),r=length(p),s=6.28318/sym;a=abs(mod(a,s)-s*.5);p=r*vec2(cos(a),sin(a));}
+p+=warp*.12*vec2(sin(3.*p.y+T*.5),cos(3.*p.x+T*.4));
+float v=0.;
+if(mode==0){
+ float sc=1.+A*4.;vec2 q0=rm(length(p)*C*3.)*p*sc;
+ vec2 q=vec2(fbm(q0+T*.2),fbm(q0+vec2(5.2,1.3)-T*.15));
+ vec2 r=vec2(fbm(q0+warp*4.*q+vec2(1.7,9.2)+T*.3),fbm(q0+warp*4.*q+vec2(8.3,2.8)-T*.25));
+ v=fbm(q0+warp*4.*r);v=mix(v,1.-abs(2.*v-1.),B);v+=D*.15*sin(v*40.);
+}else if(mode==1){
+ vec2 z=p*1.7;float a=6.28318*A+T*.1;vec2 c=(.3+.7*B)*vec2(cos(a),sin(a));
+ float n=2.+C*3.,mx=detail*14.,it=0.;bool esc=false;
+ for(int i=0;i<112;i++){if(float(i)>=mx)break;float r=length(z);if(r>16.){esc=true;break;}
+  float an=atan(z.y,z.x)*n;z=pow(r,n)*vec2(cos(an),sin(an))+c;it+=1.;}
+ v=esc?(it-log2(max(log2(dot(z,z)),1e-3))+4.)*.05:D;
+}else if(mode==2){
+ float N=floor(2.+detail),k=5.+A*55.,s=0.;
+ for(int i=0;i<10;i++){if(float(i)>=N)break;float a=6.28318*float(i)/N+T*C*.5;
+  s+=sin(length(p-(.1+B*.9)*.8*vec2(cos(a),sin(a)))*k-T*2.);}
+ s/=N;v=.5+.5*sign(s)*pow(abs(s),1.-.7*D);
+}else if(mode==3){
+ float N=3.+floor(B*9.),k=3.+A*30.,s=0.;
+ vec2 q=p+D*.3*vec2(sin(p.y*4.+T*.5),cos(p.x*4.+T*.4));
+ for(int i=0;i<12;i++){if(float(i)>=N)break;float a=3.14159*float(i)/N;s+=cos(k*dot(q,vec2(cos(a),sin(a)))+T*(.5+C*2.));}
+ v=.5+.5*clamp(s/sqrt(N)*.8,-1.,1.);
+}else{
+ float r=length(p),a=atan(p.y,p.x),arms=1.+floor(B*15.);
+ v=.5+.35*(sin((2.+A*30.)*r-T*1.5)*cos(arms*a+C*20.*r-T*.7)+min(1.,D*4.)*sin(D*20.*p.x*p.y+T*.6));
+}
+vec3 col=pal(v*freq+hue+T*.01);
+col=(col-.5)*contrast+.5;
+col+=glow*pow(max(col,0.),vec3(3.))*.6;
+col*=1.-.6*dot(uv,uv);
+col+=(h(gl_FragCoord.xy+T)-.5)*grain;
+gl_FragColor=vec4(max(col,0.),1.);}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o}
+const pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const U={};['R','m','T','zoom','rot','sym','detail','warp','hue','freq','contrast','glow','grain','mi','A','B','C','D','mode','pa','pb','pc','pd'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+
+// parameters: key, label, min, max, default, step
+const P={speed:['Snelheid',0,3,1,.01],zoom:['Zoom',.2,4,1,.01],rot:['Draaiing',0,6.283,0,.01],sym:['Spiegelsymmetrie',1,16,1,1],
+detail:['Detail',1,8,5,.1],warp:['Vervorming',0,1,.5,.01],mi:['Muisinvloed',0,1,.3,.01],
+hue:['Kleurverschuiving',0,1,0,.005],freq:['Kleurfrequentie',.2,4,1.5,.01],contrast:['Contrast',.5,2.5,1.2,.01],glow:['Gloed',0,2,.5,.01],grain:['Korrel',0,.2,.03,.002],
+q:['Scherpte van het beeld',.35,1,.7,.01]};
+const MODES=[
+{n:'Stroming',L:['Schaal','Rimpeling','Wervel','Marmer'],d:[.3,.2,.3,.2]},
+{n:'Julia',L:['Hoek van c','Straal van c','Macht van z','Binnenkleur'],d:[.1,.6,0,.1]},
+{n:'Golven',L:['Golfgetal','Bronstraal','Draaisnelheid','Scherpte'],d:[.4,.5,.3,.3]},
+{n:'Kwasikristal',L:['Golfgetal','Aantal golven','Drift','Kronkel'],d:[.3,.45,.3,.2]},
+{n:'Polair',L:['Radiale golven','Aantal armen','Spiraal','Ruitpatroon'],d:[.3,.35,.3,.15]}];
+const PAL=[['Regenboog',[.5,.5,.5],[.5,.5,.5],[1,1,1],[0,.33,.67]],['Vuur',[.5,.5,.5],[.5,.5,.5],[1,1,.5],[.8,.9,.3]],
+['Oceaan',[.5,.5,.5],[.5,.5,.5],[1,.7,.4],[0,.15,.2]],['Neon',[.5,.5,.5],[.5,.5,.5],[2,1,0],[.5,.2,.25]],
+['Zonsondergang',[.8,.5,.4],[.2,.4,.2],[2,1,1],[0,.25,.25]],['IJs',[.2,.5,.7],[.3,.3,.3],[1,1,1],[.5,.6,.7]]];
+['A','B','C','D'].forEach(k=>P[k]=['',0,1,.5,.005]);
+const st={mode:0,pal:0,paused:false,v:{}},sl={};
+for(const k in P)st.v[k]=P[k][3];
+const groups=[['Vorm en beweging',['speed','zoom','rot','sym','detail','warp','mi']],['Wiskunde',['A','B','C','D']],['Kleur en sfeer',['hue','freq','contrast','glow','grain']],['Prestaties',['q']]];
+const G=$('#g');
+groups.forEach(([t,keys])=>{
+ const h=document.createElement('h2');h.textContent=t;G.append(h);
+ if(t==='Kleur en sfeer'){const d=document.createElement('div');d.id='pal';
+  PAL.forEach((p,i)=>{const b=document.createElement('button');b.title=p[0];b.setAttribute('aria-label',p[0]);
+   const s=[];for(let j=0;j<=6;j++){const c=[0,1,2].map(n=>Math.round(255*Math.min(1,Math.max(0,p[1][n]+p[2][n]*Math.cos(6.28318*(p[3][n]*j/6+p[4][n]))))));s.push(`rgb(${c})`)}
+   b.style.background=`conic-gradient(${s.join(',')})`;b.onclick=()=>setPal(i);d.append(b)});G.append(d)}
+ keys.forEach(k=>{const [lb,mn,mx,df,stp]=P[k];const r=document.createElement('div');r.className='row';
+  r.innerHTML=`<label><span></span><output></output></label><input type="range" min="${mn}" max="${mx}" step="${stp}">`;
+  const inp=r.querySelector('input');sl[k]={inp,lab:r.querySelector('span'),out:r.querySelector('output')};sl[k].lab.textContent=lb;
+  inp.oninput=()=>setV(k,+inp.value);G.append(r);setV(k,df)})});
+function setV(k,x){st.v[k]=x;const s=sl[k],[,mn,mx]=P[k];s.inp.value=x;s.inp.style.setProperty('--v',(x-mn)/(mx-mn)*100+'%');s.out.textContent=(+x).toFixed(mx>=8?0:2)}
+function setPal(i){st.pal=i;document.querySelectorAll('#pal button').forEach((b,j)=>b.classList.toggle('on',j===i))}
+const tabs=$('#tabs');
+MODES.forEach((m,i)=>{const b=document.createElement('button');b.textContent=m.n;b.onclick=()=>setMode(i);tabs.append(b)});
+function setMode(i,keep){st.mode=i;[...tabs.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+ ['A','B','C','D'].forEach((k,n)=>{sl[k].lab.textContent=MODES[i].L[n];if(!keep)setV(k,MODES[i].d[n])})}
+const rd=(a,b)=>a+Math.random()*(b-a);
+function rnd(){setMode(Math.floor(rd(0,5)),true);['A','B','C','D'].forEach(k=>setV(k,rd(0,1)));
+ setV('hue',rd(0,1));setV('freq',rd(.6,3));setV('warp',rd(0,.9));setV('rot',rd(0,6.2));setV('glow',rd(0,1.2));
+ setV('sym',Math.random()<.5?1:Math.floor(rd(2,12)));setPal(Math.floor(rd(0,PAL.length)))}
+function reset(){for(const k in P)setV(k,P[k][3]);setMode(0);setPal(0)}
+function pause(){st.paused=!st.paused;$('#pb').textContent=st.paused?'Verder':'Pauze'}
+function full(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}
+const tp=()=>$('#p').classList.toggle('h');
+$('#rb').onclick=rnd;$('#pb').onclick=pause;$('#fb').onclick=full;$('#xb').onclick=reset;$('#tg').onclick=tp;
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='range')return;const k=e.key.toLowerCase();
+ if(k==='h')tp();else if(k==='r')rnd();else if(k==='f')full();else if(k===' '){e.preventDefault();pause()}else if(k>='1'&&k<='5')setMode(+k-1)});
+let tx=.5,ty=.5,mx=.5,my=.5;
+addEventListener('pointermove',e=>{if(e.target===cv){tx=e.clientX/innerWidth;ty=1-e.clientY/innerHeight}});
+reset();
+let last=0,T=0,W=0;
+function frame(ms){requestAnimationFrame(frame);const dt=Math.min((ms-last)/1000,.1);last=ms;
+ if(!st.paused){T+=dt*st.v.speed;W+=dt}
+ mx+=(tx-mx)*.06;my+=(ty-my)*.06;
+ const dpr=Math.min(devicePixelRatio||1,2)*st.v.q,w=Math.max(2,innerWidth*dpr|0),h=Math.max(2,innerHeight*dpr|0);
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
+ const au=$('#auto').checked,ef=(k,i)=>{const[,mn,mx]=P[k];return au?Math.min(mx,Math.max(mn,st.v[k]+.1*(mx-mn)*Math.sin(W*.17*(i+1)+i*2.1))):st.v[k]};
+ gl.uniform2f(U.R,w,h);gl.uniform2f(U.m,mx,my);gl.uniform1f(U.T,T);gl.uniform1i(U.mode,st.mode);
+ ['zoom','rot','sym','detail','hue','freq','contrast','glow','grain','mi'].forEach(k=>gl.uniform1f(U[k],st.v[k]));
+ gl.uniform1f(U.warp,ef('warp',4));['A','B','C','D'].forEach((k,i)=>gl.uniform1f(U[k],ef(k,i)));
+ const p=PAL[st.pal];gl.uniform3fv(U.pa,p[1]);gl.uniform3fv(U.pb,p[2]);gl.uniform3fv(U.pc,p[3]);gl.uniform3fv(U.pd,p[4]);
+ gl.drawArrays(gl.TRIANGLES,0,3)}
+requestAnimationFrame(frame);
+</script></body></html>

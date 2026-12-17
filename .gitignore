@@ -1,0 +1,7 @@
+.vercel
+.env*
+/web/
+/radio/
+/updates/
+/api/radio-admin.js
+/api/_projects.json

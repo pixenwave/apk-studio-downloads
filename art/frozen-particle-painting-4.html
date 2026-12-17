@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #222;
+        }
+        canvas {
+            border: 2px solid #fff;
+        }
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #fff;
+            margin-left: 20px;
+        }
+        label {
+            margin-bottom: 5px;
+        }
+    </style>
+    <title>Frozen Interactive Particle Painting</title>
+</head>
+<body>
+    <canvas id="particleCanvas" width="600" height="400"></canvas>
+
+    <div class="controls">
+        <!-- Sliders for various parameters -->
+        <label for="maxParticles">Max Particles:</label>
+        <input type="range" id="maxParticles" min="50" max="500" step="10" value="200">
+
+        <label for="maxTotalParticles">Max Total Visible Particles:</label>
+        <input type="range" id="maxTotalParticles" min="100" max="1000" step="10" value="500">
+
+        <label for="maxFrozenImages">Max Frozen Images:</label>
+        <input type="range" id="maxFrozenImages" min="1" max="20" step="1" value="5">
+
+        <label for="lineColorChange">Line Color Change:</label>
+        <input type="range" id="lineColorChange" min="1" max="100" step="1" value="20">
+
+        <label for="particleSize">Particle Size:</label>
+        <input type="range" id="particleSize" min="1" max="10" step="0.1" value="3">
+
+        <label for="particleVelocity">Particle Velocity:</label>
+        <input type="range" id="particleVelocity" min="0.1" max="5" step="0.1" value="2">
+
+        <label for="particleColorVariation">Particle Color Variation:</label>
+        <input type="range" id="particleColorVariation" min="1" max="100" step="1" value="50">
+
+        <label for="particleLifespan">Particle Lifespan:</label>
+        <input type="range" id="particleLifespan" min="1" max="200" step="1" value="100">
+
+        <label for="lineOpacity">Line Opacity:</label>
+        <input type="range" id="lineOpacity" min="0.1" max="1" step="0.01" value="0.5">
+
+        <label for="lineThickness">Line Thickness:</label>
+        <input type="range" id="lineThickness" min="0.1" max="5" step="0.1" value="1">
+
+        <label for="canvasClearRate">Canvas Clear Rate:</label>
+        <input type="range" id="canvasClearRate" min="0.1" max="10" step="0.1" value="2">
+
+        <label for="branchingProbability">Branching Probability:</label>
+        <input type="range" id="branchingProbability" min="0" max="100" step="1" value="2">
+
+        <label for="rotationSpeed">Rotation Speed:</label>
+        <input type="range" id="rotationSpeed" min="0" max="5" step="0.1" value="1">
+
+        <!-- Clear Canvas Button -->
+        <button id="clearCanvas">Clear Canvas</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        const particles = [];
+        const frozenImages = [];
+        let maxParticles = 200;
+        let maxTotalParticles = 500;
+        let maxFrozenImages = 5;
+        let lineColorChange = 20;
+        let particleSize = 3;
+        let particleVelocity = 2;
+        let particleColorVariation = 50;
+        let particleLifespan = 100;
+        let lineOpacity = 0.5;
+        let lineThickness = 1;
+        let canvasClearRate = 2;
+        let branchingProbability = 2;
+        let rotationSpeed = 1;
+
+        function updateMaxParticles() {
+            maxParticles = parseInt(document.getElementById('maxParticles').value);
+        }
+
+        function updateMaxTotalParticles() {
+            maxTotalParticles = parseInt(document.getElementById('maxTotalParticles').value);
+        }
+
+        function updateMaxFrozenImages() {
+            maxFrozenImages = parseInt(document.getElementById('maxFrozenImages').value);
+        }
+
+        function updateLineColorChange() {
+            lineColorChange = parseInt(document.getElementById('lineColorChange').value);
+        }
+
+        function updateParticleSize() {
+            particleSize = parseFloat(document.getElementById('particleSize').value);
+        }
+
+        function updateParticleVelocity() {
+            particleVelocity = parseFloat(document.getElementById('particleVelocity').value);
+        }
+
+        function updateParticleColorVariation() {
+            particleColorVariation = parseInt(document.getElementById('particleColorVariation').value);
+        }
+
+        function updateParticleLifespan() {
+            particleLifespan = parseInt(document.getElementById('particleLifespan').value);
+        }
+
+        function updateLineOpacity() {
+            lineOpacity = parseFloat(document.getElementById('lineOpacity').value);
+        }
+
+        function updateLineThickness() {
+            lineThickness = parseFloat(document.getElementById('lineThickness').value);
+        }
+
+        function updateCanvasClearRate() {
+            canvasClearRate = parseFloat(document.getElementById('canvasClearRate').value);
+        }
+
+        function updateBranchingProbability() {
+            branchingProbability = parseInt(document.getElementById('branchingProbability').value);
+        }
+
+        function updateRotationSpeed() {
+            rotationSpeed = parseFloat(document.getElementById('rotationSpeed').value);
+        }
+
+        // Add event listeners to update parameters on slider changes
+        document.getElementById('maxParticles').addEventListener('input', updateMaxParticles);
+        document.getElementById('maxTotalParticles').addEventListener('input', updateMaxTotalParticles);
+        document.getElementById('maxFrozenImages').addEventListener('input', updateMaxFrozenImages);
+        document.getElementById('lineColorChange').addEventListener('input', updateLineColorChange);
+        document.getElementById('particleSize').addEventListener('input', updateParticleSize);
+        document.getElementById('particleVelocity').addEventListener('input', updateParticleVelocity);
+        document.getElementById('particleColorVariation').addEventListener('input', updateParticleColorVariation);
+        document.getElementById('particleLifespan').addEventListener('input', updateParticleLifespan);
+        document.getElementById('lineOpacity').addEventListener('input', updateLineOpacity);
+        document.getElementById('lineThickness').addEventListener('input', updateLineThickness);
+        document.getElementById('canvasClearRate').addEventListener('input', updateCanvasClearRate);
+        document.getElementById('branchingProbability').addEventListener('input', updateBranchingProbability);
+        document.getElementById('rotationSpeed').addEventListener('input', updateRotationSpeed);
+
+        // Clear Canvas Button Event Listener
+        document.getElementById('clearCanvas').addEventListener('click', clearCanvas);
+
+        function createParticle(event) {
+            const { x, y } = getMousePos(event);
+            particles.push(createParticleObject(x, y));
+        }
+
+        function getMousePos(event) {
+            const rect = canvas.getBoundingClientRect();
+            return {
+                x: event.clientX - rect.left,
+                y: event.clientY - rect.top
+            };
+        }
+
+        function createParticleObject(x, y) {
+            return {
+                x,
+                y,
+                radius: Math.random() * particleSize + 1,
+                color: getRandomColor(),
+                velocity: {
+                    x: (Math.random() - 0.5) * particleVelocity,
+                    y: (Math.random() - 0.5) * particleVelocity
+                },
+                lifespan: particleLifespan,
+                age: 0
+            };
+        }
+
+        function getRandomColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+
+        function freezeImage() {
+            const frozenImage = new Image();
+            frozenImage.src = canvas.toDataURL();
+            frozenImages.unshift(frozenImage);
+
+            if (frozenImages.length > maxFrozenImages) {
+                frozenImages.pop();
+            }
+
+            if (Math.random() * 100 < lineColorChange) {
+                ctx.strokeStyle = getRandomColor();
+            }
+
+            if (particles.length > maxParticles) {
+                particles.splice(0, particles.length - maxParticles);
+            }
+        }
+
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            frozenImages.length = 0;
+            particles.length = 0; // Clear particles array
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < frozenImages.length; i++) {
+                ctx.drawImage(frozenImages[i], 0, 0);
+            }
+
+            if (particles.length > 1) {
+                ctx.beginPath();
+                ctx.moveTo(particles[0].x, particles[0].y);
+                for (let i = 1; i < particles.length; i++) {
+                    ctx.lineTo(particles[i].x, particles[i].y);
+                }
+                ctx.globalAlpha = lineOpacity;
+                ctx.lineWidth = lineThickness;
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+            }
+
+            for (let i = 0; i < particles.length; i++) {
+                const particle = particles[i];
+
+                ctx.beginPath();
+                ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                ctx.fillStyle = particle.color;
+                ctx.fill();
+
+                particle.x += particle.velocity.x;
+                particle.y += particle.velocity.y;
+
+                if (++particle.age >= particle.lifespan) {
+                    particles.splice(i, 1);
+                    i--;
+                } else if (Math.random() * 100 < branchingProbability) {
+                    particles.push(createParticleObject(particle.x, particle.y));
+                }
+
+                if (
+                    particle.x < -particle.radius ||
+                    particle.x > canvas.width + particle.radius ||
+                    particle.y < -particle.radius ||
+                    particle.y > canvas.height + particle.radius
+                ) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+
+            requestAnimationFrame(drawParticles);
+        }
+
+        canvas.addEventListener('mousemove', createParticle);
+        canvas.addEventListener('click', freezeImage);
+
+        drawParticles();
+    </script>
+</body>
+</html>

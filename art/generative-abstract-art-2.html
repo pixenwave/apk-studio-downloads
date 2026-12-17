@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        canvas {
+            display: block;
+            position: absolute;
+        }
+
+        #controlsContainer {
+            position: absolute;
+            top: 40px;
+            left: 10px;
+            color: white;
+            width: 270px;
+            display: none;
+            flex-direction: column;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border-radius: 5px;
+            z-index: 2;
+        }
+
+        #controlsContainer label {
+            margin-bottom: 5px;
+        }
+
+        #controlsContainer input {
+            width: calc(100% - 20px);
+        }
+
+        #toggleControls {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 3;
+            cursor: pointer;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        #clearCanvas {
+            position: absolute;
+            top: 10px;
+            left: 100px;
+            z-index: 3;
+            cursor: pointer;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px;
+            border-radius: 5px;
+            display: none; /* Initially hide the clear canvas button */
+        }
+    </style>
+    <title>Generative Abstract Art</title>
+</head>
+<body>
+
+<canvas id="generativeCanvas"></canvas>
+
+<div id="controlsContainer">
+    <label for="particleSize">Particle Size:</label>
+    <input type="range" id="particleSize" min="1" max="200" value="50">
+
+    <label for="colorBrightness">Color Brightness:</label>
+    <input type="range" id="colorBrightness" min="0" max="100" value="60">
+
+    <label for="colorSaturation">Color Saturation:</label>
+    <input type="range" id="colorSaturation" min="0" max="100" value="80">
+
+    <label for="particleOpacity">Particle Opacity:</label>
+    <input type="range" id="particleOpacity" min="1" max="100" value="100">
+
+    <label for="particleShape">Particle Shape:</label>
+    <input type="range" id="particleShape" min="0" max="6" value="0">
+</div>
+
+<div id="toggleControls">Show Tools</div>&nbsp;<div id="clearCanvas">Clear Canvas</div>
+
+<script>
+    const canvas = document.getElementById('generativeCanvas');
+    const context = canvas.getContext('2d');
+    const controlsContainer = document.getElementById('controlsContainer');
+    const toggleControlsButton = document.getElementById('toggleControls');
+    const clearCanvasButton = document.getElementById('clearCanvas');
+
+    // Set canvas size
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    // Array to store frames
+    const frames = [];
+
+    // Array to store frozen frames
+    const frozenFrames = [];
+
+    // Flag to check if the mouse button is down
+    let isMouseDown = false;
+
+    // Flag to check if controls are visible
+    let areControlsVisible = false;
+
+    // Particle size, color brightness, color saturation, particle opacity, and particle shape sliders
+    const particleSizeSlider = document.getElementById('particleSize');
+    const colorBrightnessSlider = document.getElementById('colorBrightness');
+    colorBrightnessSlider.addEventListener('input', function () {
+        this.style.background = 'linear-gradient(to right, #222 0%, #222 ' + this.value + '%, #fff ' + this.value + '%, white 100%)';
+    });
+    const colorSaturationSlider = document.getElementById('colorSaturation');
+    colorSaturationSlider.addEventListener('input', function () {
+        this.style.background = 'linear-gradient(to right, #222 0%, #222 ' + this.value + '%, #fff ' + this.value + '%, white 100%)';
+    });
+    const particleOpacitySlider = document.getElementById('particleOpacity');
+    particleOpacitySlider.addEventListener('input', function () {
+        this.style.background = 'linear-gradient(to right, #222 0%, #222 ' + this.value + '%, #fff ' + this.value + '%, white 100%)';
+    });
+    const particleShapeSlider = document.getElementById('particleShape');
+
+    // Function to create a particle
+    function createParticle(x, y) {
+        const particleSize = parseFloat(particleSizeSlider.value);
+        const colorBrightness = parseFloat(colorBrightnessSlider.value);
+        const colorSaturation = parseFloat(colorSaturationSlider.value);
+        const particleOpacity = parseFloat(particleOpacitySlider.value) / 100; // Normalize to range [0, 1]
+        const particleShapeValue = parseFloat(particleShapeSlider.value);
+
+        const shapes = [
+            'circle', 'square', 'triangle', 'pentagon', 'hexagon',
+            'heart', 'diamond'
+        ];
+
+        const shapeIndex = Math.floor(particleShapeValue);
+        const selectedShape = shapes[shapeIndex];
+
+        const initialSize = Math.random() * particleSize + 1;
+
+        return {
+            x,
+            y,
+            size: initialSize,
+            initialSize,
+            color: `hsla(${Math.random() * 360}, ${colorSaturation}%, ${colorBrightness}%, ${particleOpacity})`,
+            deltaX: (Math.random() - 0.5) * 2,
+            deltaY: (Math.random() - 0.5) * 2,
+            shape: selectedShape,
+        };
+    }
+
+    // Function to create a frame
+    function createFrame(mouseX, mouseY) {
+        const particles = [];
+        for (let i = 0; i < 5; i++) {
+            particles.push(createParticle(mouseX, mouseY));
+        }
+        frames.push(particles);
+        updateClearCanvasButtonVisibility(); // Check and update visibility of the "Clear Canvas" button
+    }
+
+    // Function to update particles
+    function updateParticles() {
+        for (let i = 0; i < frames.length; i++) {
+            const particles = frames[i];
+            if (particles) {
+                particles.forEach(particle => {
+                    particle.x += particle.deltaX;
+                    particle.y += particle.deltaY;
+
+                    // Shrink exponentially based on the initial size
+                    const shrinkRate = 0.98; // You can adjust the decay rate
+                    if (particle.size > 0.2) {
+                        particle.size *= shrinkRate;
+                    }
+                });
+            }
+        }
+    }
+
+    // Function to draw particles on the canvas
+    function drawParticles() {
+        context.fillStyle = "#222"; // Set background color
+        context.fillRect(0, 0, canvas.width, canvas.height); // Fill the canvas with background color
+
+        frozenFrames.forEach(particles => {
+            particles.forEach(particle => {
+                context.fillStyle = particle.color;
+                context.beginPath();
+                drawParticleShape(context, particle);
+                context.fill();
+            });
+        });
+
+        frames.forEach(particles => {
+            particles.forEach(particle => {
+                context.fillStyle = particle.color;
+                context.beginPath();
+                drawParticleShape(context, particle);
+                context.fill();
+            });
+        });
+    }
+
+    // Function to draw the particle shape
+    function drawParticleShape(ctx, particle) {
+        const halfSize = particle.size / 2;
+
+        switch (particle.shape) {
+            case 'circle':
+                ctx.arc(particle.x, particle.y, halfSize, 0, Math.PI * 2);
+                break;
+            case 'square':
+                ctx.rect(particle.x - halfSize, particle.y - halfSize, particle.size, particle.size);
+                break;
+            case 'triangle':
+                // Draw triangle logic here
+                ctx.moveTo(particle.x, particle.y - halfSize);
+                ctx.lineTo(particle.x - halfSize, particle.y + halfSize);
+                ctx.lineTo(particle.x + halfSize, particle.y + halfSize);
+                break;
+            case 'pentagon':
+                // Draw pentagon logic here
+                drawPolygon(ctx, particle, 5);
+                break;
+            case 'hexagon':
+                // Draw hexagon logic here
+                drawPolygon(ctx, particle, 6);
+                break;
+            case 'heart':
+                // Draw heart logic here
+                drawHeart(ctx, particle);
+                break;
+            case 'diamond':
+                // Draw diamond logic here
+                drawDiamond(ctx, particle);
+                break;
+            default:
+                ctx.arc(particle.x, particle.y, halfSize, 0, Math.PI * 2); // Default to circle
+        }
+    }
+
+    // Function to draw a polygon
+    function drawPolygon(ctx, particle, sides) {
+        const angle = (Math.PI * 2) / sides;
+        ctx.moveTo(particle.x + particle.size * Math.cos(0), particle.y + particle.size * Math.sin(0));
+
+        for (let i = 1; i < sides; i++) {
+            ctx.lineTo(
+                particle.x + particle.size * Math.cos(angle * i),
+                particle.y + particle.size * Math.sin(angle * i)
+            );
+        }
+
+        ctx.closePath();
+    }
+
+    // Function to draw a heart
+    function drawHeart(ctx, particle) {
+        const x = particle.x;
+        const y = particle.y;
+        const size = particle.size;
+
+        ctx.moveTo(x, y - size / 2);
+        ctx.bezierCurveTo(x + size / 2, y - size / 2, x + size / 2, y + size / 4, x, y + size);
+        ctx.bezierCurveTo(x - size / 2, y + size / 4, x - size / 2, y - size / 2, x, y - size / 2);
+    }
+
+    // Function to draw a diamond
+    function drawDiamond(ctx, particle) {
+        const x = particle.x;
+        const y = particle.y;
+        const size = particle.size;
+
+        ctx.moveTo(x, y - size / 2);
+        ctx.lineTo(x + size / 2, y);
+        ctx.lineTo(x, y + size / 2);
+        ctx.lineTo(x - size / 2, y);
+        ctx.closePath();
+    }
+
+    // Event listener for mouse movement and click on canvas
+    canvas.addEventListener('mousemove', event => {
+        if (isMouseDown) {
+            createFrame(event.clientX, event.clientY);
+        }
+    });
+
+    canvas.addEventListener('mousedown', () => {
+        isMouseDown = true;
+    });
+
+    canvas.addEventListener('mouseup', () => {
+        isMouseDown = false;
+        frozenFrames.push(...frames);
+        frames.length = 0; // Clear frames to start fresh
+    });
+
+    // Event listener for show/hide controls button
+    toggleControlsButton.addEventListener('click', () => {
+        areControlsVisible = !areControlsVisible;
+        controlsContainer.style.display = areControlsVisible ? 'flex' : 'none';
+        toggleControlsButton.textContent = areControlsVisible ? 'Hide Tools' : 'Show Tools';
+    });
+
+    // Event listener for clear canvas button
+    clearCanvasButton.addEventListener('click', () => {
+        frames.length = 0; // Clear frames
+        frozenFrames.length = 0; // Clear frozen frames
+        context.clearRect(0, 0, canvas.width, canvas.height); // Clear the canvas
+        updateClearCanvasButtonVisibility(); // Check and update visibility of the "Clear Canvas" button
+    });
+
+    // Function to check and update visibility of the "Clear Canvas" button
+    function updateClearCanvasButtonVisibility() {
+        clearCanvasButton.style.display = frames.length > 0 ? 'inline-block' : 'none';
+    }
+
+    // Main animation loop
+    function animate() {
+        updateParticles();
+        drawParticles();
+        requestAnimationFrame(animate);
+    }
+
+    // Start the animation loop
+    animate();
+</script>
+
+</body>
+</html>
+
+</body>
+</html>

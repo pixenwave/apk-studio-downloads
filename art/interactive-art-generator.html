@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            height: 100vh;
+            margin: 0;
+            background-color: #222;
+        }
+        canvas {
+            border: 2px solid #fff;
+        }
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #fff;
+            margin-left: 20px;
+        }
+    </style>
+    <title>Interactive Art Generator</title>
+</head>
+<body>
+    <canvas id="artCanvas" width="600" height="600"></canvas>
+    
+    <div class="controls">
+        <!-- Add your custom sliders here -->
+
+        <label for="color">Base Color:</label>
+        <input type="color" id="color" value="#ffcc00">
+
+        <label for="shapeSize">Shape Size:</label>
+        <input type="range" id="shapeSize" min="10" max="300" step="1" value="100">
+
+        <label for="sides">Number of Sides:</label>
+        <input type="range" id="sides" min="3" max="12" step="1" value="6">
+
+        <label for="rotationSpeed">Rotation Speed:</label>
+        <input type="range" id="rotationSpeed" min="-0.1" max="0.1" step="0.01" value="0.03">
+
+        <label for="offset">Offset:</label>
+        <input type="range" id="offset" min="0" max="50" step="1" value="25">
+
+        <label for="opacity">Opacity:</label>
+        <input type="range" id="opacity" min="0" max="1" step="0.01" value="1">
+
+        <label for="scale">Scale:</label>
+        <input type="range" id="scale" min="0.1" max="2" step="0.1" value="1">
+
+        <label for="mirrors">Number of Mirrors:</label>
+        <input type="range" id="mirrors" min="2" max="12" step="1" value="6">
+    </div>
+
+    <script>
+        const canvas = document.getElementById('artCanvas');
+        const ctx = canvas.getContext('2d');
+        const center = { x: canvas.width / 2, y: canvas.height / 2 };
+        let angle = 0;
+
+        function randomColor() {
+            return document.getElementById('color').value;
+        }
+
+        function drawArt() {
+            const rotationSpeed = parseFloat(document.getElementById('rotationSpeed').value);
+            const shapeSize = parseFloat(document.getElementById('shapeSize').value);
+            const sides = parseInt(document.getElementById('sides').value);
+            const mirrors = parseInt(document.getElementById('mirrors').value);
+            const offset = parseFloat(document.getElementById('offset').value);
+            const opacity = parseFloat(document.getElementById('opacity').value);
+            const scale = parseFloat(document.getElementById('scale').value);
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < mirrors; i++) {
+                ctx.save();
+                ctx.translate(center.x, center.y);
+                ctx.rotate((angle + i * (360 / mirrors)) * (Math.PI / 180));
+
+                // Draw a shape
+                ctx.fillStyle = randomColor();
+                ctx.globalAlpha = opacity;
+                ctx.globalCompositeOperation = 'source-over';
+
+                ctx.beginPath();
+                for (let j = 0; j < sides; j++) {
+                    const angleStep = (Math.PI * 2) / sides;
+                    const x = Math.cos(j * angleStep) * shapeSize + offset;
+                    const y = Math.sin(j * angleStep) * shapeSize + offset;
+                    ctx.lineTo(x, y);
+                }
+                ctx.closePath();
+
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            angle += rotationSpeed;
+            requestAnimationFrame(drawArt);
+        }
+
+        drawArt();
+
+        // Add event listeners to update the art on slider changes
+        document.getElementById('rotationSpeed').addEventListener('input', drawArt);
+        document.getElementById('shapeSize').addEventListener('input', drawArt);
+        document.getElementById('sides').addEventListener('input', drawArt);
+        document.getElementById('offset').addEventListener('input', drawArt);
+        document.getElementById('opacity').addEventListener('input', drawArt);
+        document.getElementById('scale').addEventListener('input', drawArt);
+        document.getElementById('mirrors').addEventListener('input', drawArt);
+        document.getElementById('color').addEventListener('input', drawArt);
+    </script>
+</body>
+</html>

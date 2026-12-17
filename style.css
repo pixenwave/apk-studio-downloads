@@ -239,3 +239,15 @@ h1.site .pfi:hover { opacity:.75; }
 body.general .stats a { flex:1 1 90px; background:#14161a; padding:10px 14px; display:flex; flex-direction:column; gap:2px; text-decoration:none; color:inherit; }
 body.general .stats a:hover { background:#1b1e24; }
 body.general .stats a:first-child b { color:var(--accent); }
+body.general h1.site { font-size:clamp(20px, 2.6vw, 28px); margin:8px 0 4px; flex-wrap:nowrap; align-items:center; }
+body.general h1.site small { flex-basis:auto; display:inline-flex; align-items:center; gap:2px; }
+.hstrip { display:flex; align-items:center; gap:12px; height:64px; padding:0 12px; margin:0 0 8px; border:2px solid var(--accent); border-radius:14px; background:var(--card); }
+.hstrip .tlink { flex:1; min-width:0; display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; }
+.hstrip .icon { width:48px; height:48px; flex:none; }
+.hstrip .tx { display:flex; flex-direction:column; min-width:0; }
+.hstrip .name { font-weight:700; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.hstrip .short { font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.hstrip .hq { flex:none; background:none; border:0; color:var(--accent); font:600 12px/1.2 inherit; font-family:inherit; cursor:pointer; padding:6px; max-width:200px; text-align:right; }
+.hstrip .dl { position:static; flex:none; display:inline-block; padding:10px 14px; border-radius:10px; }
+.howto { margin:0 0 8px; } .howto summary { display:none; }
+@media (max-width:600px) { .hstrip .hq { display:none; } .hstrip .short { display:none; } }

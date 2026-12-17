@@ -251,3 +251,4 @@ body.general h1.site small { flex-basis:auto; display:inline-flex; align-items:c
 .hstrip .dl { position:static; flex:none; display:inline-block; padding:10px 14px; border-radius:10px; }
 .howto { margin:0 0 8px; } .howto summary { display:none; }
 @media (max-width:600px) { .hstrip .hq { display:none; } .hstrip .short { display:none; } }
+.grlink { color:inherit; text-decoration:none; } .grlink:hover { color:var(--accent); }

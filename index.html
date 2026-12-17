@@ -86,7 +86,7 @@ function draw(apps, status, isErr) {
   const block = b => {
     const span = `grid-column:span min(${b.w}, var(--cols));grid-row:span ${b.h}`;
     const gone = HIDE.has(b.id) ? " gone" : "";
-    if (b.kind === "howto") return `<details class="blk txt howto${pfVisible("apk") && !selGrp ? "" : " filtered"}" data-bid="${b.id}" style="grid-column:1/-1"${/Android/i.test(navigator.userAgent) && !localStorage.getItem("howSeen") ? " open" : ""}><summary>${tt("howTitle")}</summary><ol>${[1, 2, 3, 4, 5].map(n => `<li>${tt("how" + n)}</li>`).join("")}</ol><p>${tt("howMac")}<br>${tt("howIos")}</p></details>`;
+    if (b.kind === "howto") return `<details class="blk txt howto${pfVisible("apk") && !selGrp ? "" : " filtered"}" data-bid="${b.id}" style="grid-column:1/-1"${!localStorage.getItem("howSeen") ? " open" : ""}><summary>${tt("howTitle")}</summary><ol>${[1, 2, 3, 4, 5].map(n => `<li>${tt("how" + n)}</li>`).join("")}</ol><p>${tt("howMac")}<br>${tt("howIos")}</p></details>`;
     if (b.kind === "grp") return `<div class="blk txt grp${blocks.some(x => x.kind === "app" && x.g.platform === b.pf && grpOf(x.g) === b.gr.key && visible.has(x.g.slug)) ? "" : " filtered"}${gone}" data-bid="${b.id}" data-grp="${b.gr.other ? "" : b.gr.key}" style="${span}"><h3 class="sect sub">${grName(b.gr)}</h3></div>`;
     if (b.kind === "text") return `<div class="blk txt${b.id === "t:sechangar" ? (selGrp || (selPf && selPf !== "apk") ? " filtered" : "") : pfVisible(b.pf) ? "" : " filtered"}${gone}" data-bid="${b.id}" style="${span}"><h2 class="sect">${tt(b.id.slice(2))}${b.link ? ` <a class="crlink" href="https://clauderoulette.vercel.app" target="_blank" rel="noopener" draggable="false">${tt("crLink")}</a>` : ""}</h2></div>`;
     const g = b.g, l = g.files[0], news = txt(g.changes[l.version]);
@@ -108,9 +108,30 @@ function draw(apps, status, isErr) {
 // square-ish cells: row height follows column width (h is in half-rows)
 function fitBento() {
   const el = document.querySelector(".bento"); if (!el) return;
-  const cols = parseInt(getComputedStyle(el).getPropertyValue("--cols")) || 6, gap = 10;
+  const gap = 10, selPf = decodeURIComponent(location.hash.slice(1)).split("+")[0];
+  el.style.removeProperty("--cols");
+  let cols = parseInt(getComputedStyle(el).getPropertyValue("--cols")) || 6, minRow = 40;
+  // one platform page (#apk / #html / #mac): choose as many columns as needed so every app fits on one screen
+  if (window.PLATFORMS && window.PLATFORMS.includes(selPf) && window.innerWidth >= 500) {
+    const bl = [...el.querySelectorAll(".blk:not(.filtered):not(.howto)")].map(b => { const m = /span min\((\d+)/.exec(b.style.gridColumn) || [0, 1], r = /span (\d+)/.exec(b.style.gridRow) || [0, 2]; return { w: +m[1], h: +r[1] }; });
+    const how = el.querySelector(".howto:not(.filtered)"), howH = how ? how.scrollHeight + gap : 0;
+    const avail = window.innerHeight - (el.getBoundingClientRect().top + scrollY) - 56 - howH;
+    const rowsFor = c => { // monotonic auto-flow placement, like CSS grid
+      const occ = new Set(); let r = 0, cc = 0, maxr = 0;
+      for (const b of bl) { const w = Math.min(b.w, c);
+        for (;;) { if (cc + w > c) { cc = 0; r++; continue; }
+          let free = true; for (let i = 0; i < b.h && free; i++) for (let j = 0; j < w; j++) if (occ.has((r + i) * 64 + cc + j)) { free = false; break; }
+          if (free) break; cc++; }
+        for (let i = 0; i < b.h; i++) for (let j = 0; j < w; j++) occ.add((r + i) * 64 + cc + j);
+        maxr = Math.max(maxr, r + b.h); cc += w; }
+      return maxr; };
+    let pick = 0;
+    for (let c = cols; c <= 40; c++) { const cw0 = (el.clientWidth - gap * (c - 1)) / c, rw = (cw0 - gap) / 2; if (rw < 22) break;
+      if (rowsFor(c) * (rw + gap) <= avail) { pick = c; break; } }
+    if (pick) { cols = pick; el.style.setProperty("--cols", cols); minRow = 22; }
+  }
   const cw = (el.clientWidth - gap * (cols - 1)) / cols;
-  const row = Math.max(40, (cw - gap) / 2);
+  const row = Math.max(minRow, (cw - gap) / 2);
   el.style.setProperty("--row", row + "px");
   // the install help grows with its text: give it as many grid rows as it needs
   // the Hangar block grows when its text doesn't fit (narrow phones, long names)

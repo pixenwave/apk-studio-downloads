@@ -134,8 +134,8 @@ a, button { -webkit-tap-highlight-color:transparent; touch-action:manipulation; 
 /* ---- bento blocks ---- */
 .bento { --cols:3; display:grid; grid-template-columns:repeat(var(--cols), 1fr); grid-auto-rows:var(--row, 50px); grid-auto-flow:row; gap:10px; margin-top:8px; }
 @media (min-width:600px) { .bento { --cols:6; } }
-@media (min-width:960px) { .bento { --cols:8; } }
-@media (min-width:1400px) { .bento { --cols:10; } }
+@media (min-width:960px) { .bento { --cols:10; } }
+@media (min-width:1400px) { .bento { --cols:12; } }
 .blk { position:relative; min-width:0; min-height:0; container-type:size; }
 .bento .blk.filtered { display:none; }
 .blk.txt { display:flex; align-items:flex-end; }

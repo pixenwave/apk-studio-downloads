@@ -607,8 +607,7 @@
         "fr": "Là où tout a commencé, l'app qui a semé les autres",
         "es": "Donde todo empezó, la app que sembró el resto"
       },
-      "cr": true,
-      "wide": true
+      "cr": true
     },
     "archiefcollage": {
       "name": "Archive Collage",
@@ -1416,7 +1415,6 @@
   "layout": {
     "order": [
       "hangar",
-      "archiveroulette-mac",
       "t:orSingle",
       "blockbloom",
       "clauderoulette",
@@ -1440,10 +1438,6 @@
     ],
     "size": {
       "hangar": [
-        3,
-        2
-      ],
-      "archiveroulette-mac": [
         3,
         2
       ],

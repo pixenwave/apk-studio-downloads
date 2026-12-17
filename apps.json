@@ -1081,6 +1081,10 @@
         "1.2.0": {
           "en": "new: Pool shows the whole shot live while you aim (bounces, other balls' paths, speed colours) and a heat map of where balls travelled",
           "nl": "nieuw: Pool toont de hele stoot live tijdens het richten (kaatsen, banen van andere ballen, snelheidskleuren) en een heatmap van waar de ballen liepen"
+        },
+        "1.2.1": {
+          "en": "Pool: the shot line stays solid colour, and letting go no longer nudges the aim",
+          "nl": "Pool: de stootlijn blijft egaal van kleur en loslaten verandert de richting niet meer"
         }
       }
     },

@@ -1304,6 +1304,15 @@
         "en": "Scans with a USB flatbed scanner on an Apple-silicon Mac through the open-source SANE drivers (made for the Canon CanoScan LiDE 110, which has no M1 driver from Canon): preview the glass, drag a box, choose colour or grey, resolution and format. Needs sane-backends (brew install sane-backends)."
       },
       "group": "media"
+    },
+    "freethepixelsroulette": {
+      "name": "Free the Pixels! Roulette",
+      "match": "^FreeThePixelsRoulette-",
+      "short": {
+        "nl": "Een generatieve hommage aan Lloyd Newell (OD NIWR) en Free the Pixels: elke spin bevrijdt de pixels van 1 tot 3 van je eigen beelden.",
+        "en": "A generative homage to Lloyd Newell (OD NIWR) and the Free the Pixels spirit: every spin frees the pixels of 1 to 3 of your own images."
+      },
+      "group": "image"
     }
   },
   "groups": {

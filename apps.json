@@ -1269,6 +1269,10 @@
         "1.0.0": {
           "en": "new: dub siren, riddim machine, sample pads and kaoss pad with tape echo",
           "nl": "nieuw: dub-sirene, riddim-machine, samplepads en kaoss-pad met tape-echo"
+        },
+        "1.0.1": {
+          "en": "click-free stops and lower levels; siren release/fall/rise, tempo sync, swoop pad, echo ride, echo cut, high-pass, reverb send and big-system mode; grab the last beats onto a pad, half/double and quantize for loop pads; Sweep effect",
+          "nl": "klikvrij stoppen en lagere niveaus; sirene met release/val/rise, tempo-sync, swoop-pad, echo ride, echo cut, hoogdoorlaat, galm-send en big-system-stand; pak de laatste beats naar een pad, halveren/verdubbelen en quantize voor looppads; Sweep-effect"
         }
       }
     },

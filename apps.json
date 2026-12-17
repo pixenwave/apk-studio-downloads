@@ -1085,6 +1085,10 @@
         "1.2.1": {
           "en": "Pool: the shot line stays solid colour, and letting go no longer nudges the aim",
           "nl": "Pool: de stootlijn blijft egaal van kleur en loslaten verandert de richting niet meer"
+        },
+        "1.2.2": {
+          "en": "Pool: aim in two steps (drag sets the direction, a power slider and a Shoot button fire the shot); lifting your finger never shoots",
+          "nl": "Pool: richten in twee stappen (slepen zet de richting, een vermogensslider en een Shoot-knop schieten); loslaten schiet nooit"
         }
       }
     },

@@ -96,7 +96,7 @@ function draw(apps, status, isErr) {
   const strip = hg ? `<div class="hstrip" data-slug="${hg.slug}"><a class="tlink" href="/${hg.slug}" draggable="false"><img class="icon" src="/icons/${hg.base || hg.slug}.svg" alt="" draggable="false" data-name="Pixenwave Hangar" onerror="fbIcon(this)"><span class="tx"><span class="name">Pixenwave Hangar</span><span class="short">${tt("hgL1")}</span><span class="short2">${tt("hgL2")}</span></span></a>
     <button type="button" class="hq" id="hq">? ${esc(X[6])}</button><a class="dl" href="${esc(hl.url)}" download draggable="false" title="${esc(hl.name)} · ${mb(hl.size)}">↓<span class="sz"> ${mb(hl.size)}</span></a></div>
     <details class="howto" id="how"><summary>${tt("howTitle")}</summary><p class="perks">✓ ${tt("hgPerks")}</p><ol>${[1, 2, 3, 4, 5].map(n => `<li>${tt("how" + n)}</li>`).join("")}</ol><p>${tt("howMac")}<br>${tt("howIos")}</p></details>` : "";
-  grid.innerHTML = chips + strip + `<div class="bento ${view}">${list.map((g, i) => { const h = tile(g); return sortMode === "type" && i && gOrd(g) !== gOrd(list[i - 1]) ? h.replace('class="blk app ct', 'class="blk app ct newcat') : h; }).join("")}</div><p class="empty" id="empty" hidden>${esc(X[7])}</p>`;
+  grid.innerHTML = chips + strip + `<div class="bento ${view}">${list.map(tile).join("")}</div><p class="empty" id="empty" hidden>${esc(X[7])}</p>`;
   const how = document.getElementById("how"), hq = document.getElementById("hq"); if (how && hq) hq.onclick = () => { how.open = !how.open; };
   const qi = document.getElementById("q");
   const applyQ = () => { window.__Q = qi.value; const v = qi.value.trim().toLowerCase(); let n = 0;

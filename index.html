@@ -46,15 +46,15 @@ function draw(apps, status, isErr) {
   const inPf = apps.filter(g => !selPf || g.platform === selPf);
   const usedGroups = [...groups.filter(gr => inPf.some(g => !g.pinned && g.group === gr.key)), ...(inPf.some(g => !g.pinned && grpOf(g) === "_other") ? [{ key: "_other", other: true }] : [])];
   const grName = gr => gr.other ? tt("otherGroup") : `<span data-gedit="${gr.key}">${esc(txt(gr.name))}</span>`;
-  const chips = `<nav class="chips pf">${[["", tt("allApps"), apps.length], ...PF.map(k => [k, tt("pf" + k), pfCount(k)])].filter(x => x[2]).map(([k, n, cnt]) =>
+  const chips = `<div class="chipbar"><nav class="chips pf">${[["", tt("allApps"), apps.length], ...PF.map(k => [k, tt("pf" + k), pfCount(k)])].filter(x => x[2]).map(([k, n, cnt]) =>
     `<a href="${href(k, selGrp)}" class="${k === selPf ? "on" : ""}" draggable="false">${n}<i>${cnt}</i></a>`).join("")}</nav>`
     + (usedGroups.length > 1 ? `<nav class="chips grp"><a href="${href(selPf, "")}" class="${!selGrp ? "on" : ""}" draggable="false">${tt("typeAll")}</a>${usedGroups.map(gr =>
-    `<a href="${href(selPf, gr.key)}" class="${gr.key === selGrp ? "on" : ""}" ${gr.other ? "" : `data-gedit="${gr.key}"`} draggable="false">${gr.other ? tt("otherGroup") : esc(txt(gr.name))}<i>${inPf.filter(g => !g.pinned && grpOf(g) === gr.key).length}</i></a>`).join("")}</nav>` : "");
+    `<a href="${href(selPf, gr.key)}" class="${gr.key === selGrp ? "on" : ""}" ${gr.other ? "" : `data-gedit="${gr.key}"`} draggable="false">${gr.other ? tt("otherGroup") : esc(txt(gr.name))}<i>${inPf.filter(g => !g.pinned && grpOf(g) === gr.key).length}</i></a>`).join("")}</nav>` : "") + `</div>`;
 
   const vers = apps.reduce((n, g) => n + g.files.length, 0);
   const latest = apps.reduce((m, g) => g.files[0].date > m ? g.files[0].date : m, "");
   const stats = `<div class="stats">${PF.map(k => [pfCount(k), k]).filter(x => x[0]).map(([n, k]) =>
-    `<div><b>${n}</b><span>${tt("st" + k)}</span></div>`).join("")}<div><b>${vers}</b><span>${tt("vers")}</span></div>${latest ? `<div><b>${esc(span(latest) || "0m")}</b><span>${tt("lastUpdate")}</span></div>` : ""}</div>`;
+    `<a href="${href(k, "")}" draggable="false"><b>${n}</b><span>${tt("st" + k)}</span></a>`).join("")}<div><b>${vers}</b><span>${tt("vers")}</span></div>${latest ? `<div><b>${esc(span(latest) || "0m")}</b><span>${tt("lastUpdate")}</span></div>` : ""}</div>`;
   // ---- blocks (bento grid). Sizes in grid units: w = columns, h = half-rows. Layout from apps.json "layout". ----
   // One section per platform (Hangar first, then APKs, Mac, Web); inside a section the apps are grouped by type.
   // Order inside a type: layout.sort = "az" (default) | "new" (newest update first) | "custom" (admin drag order).

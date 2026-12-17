@@ -234,3 +234,8 @@ h1.site .pfi:hover { opacity:.75; }
 .blk.app:not(.pinned) .tlink { padding:6px 4px 24px; gap:3px; }
 .pfl { width:20px; height:18px; }
 .pfl .arr { font-size:15px; line-height:1; font-weight:700; }
+.chipbar { position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:6px 0 2px; margin-bottom:6px; }
+.chipbar .chips { margin-bottom:4px; }
+body.general .stats a { flex:1 1 90px; background:#14161a; padding:10px 14px; display:flex; flex-direction:column; gap:2px; text-decoration:none; color:inherit; }
+body.general .stats a:hover { background:#1b1e24; }
+body.general .stats a:first-child b { color:var(--accent); }

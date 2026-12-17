@@ -1077,6 +1077,10 @@
         "1.1.0": {
           "en": "new: 9-ball for two players in Pool",
           "nl": "nieuw: 9-ball voor twee spelers in Pool"
+        },
+        "1.2.0": {
+          "en": "new: Pool shows the whole shot live while you aim (bounces, other balls' paths, speed colours) and a heat map of where balls travelled",
+          "nl": "nieuw: Pool toont de hele stoot live tijdens het richten (kaatsen, banen van andere ballen, snelheidskleuren) en een heatmap van waar de ballen liepen"
         }
       }
     },

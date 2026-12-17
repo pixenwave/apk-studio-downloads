@@ -1288,6 +1288,10 @@
         "1.0.0": {
           "en": "new: two decks, crossfader, eq, filter, tempo and sync, kaoss pad",
           "nl": "nieuw: twee decks, crossfader, eq, filter, tempo en sync, kaoss-pad"
+        },
+        "1.0.1": {
+          "en": "much more loops: 1/32 to 32 beats, in/out, half/double, move, reloop, roll, 4 saved loops, snap, auto sync, fade out, save loop, loop to other deck; Kaoss Sweep; quieter demos and no jumpy scrolling",
+          "nl": "veel meer loops: 1/32 tot 32 beats, in/uit, halveren/verdubbelen, schuiven, reloop, roll, 4 opgeslagen loops, snap, auto sync, uitfaden, loop bewaren, loop naar andere deck; Kaoss Sweep; zachtere demo's en geen springend scrollen"
         }
       }
     },

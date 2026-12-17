@@ -218,3 +218,14 @@ h1.site .pfi:hover { opacity:.75; }
 .blk.app.pinned .dl { top:auto; bottom:10px; right:10px; }
 .blk.app.pinned .tlink { padding-bottom:52px; align-items:flex-start; }
 .blk.app.pinned .defines span { white-space:normal; }
+
+/* merged list: platform badges per app */
+.blk.app:not(.pinned) .tlink { padding-bottom:26px; }
+.pfrow { position:absolute; left:4px; right:4px; bottom:4px; z-index:1; display:flex; gap:3px; justify-content:center; }
+.pfl { width:22px; height:20px; border-radius:6px; background:#ffffff14; display:grid; place-items:center; text-decoration:none; transition:background .15s; }
+.pfl:hover { background:#ffffff33; }
+.pfl svg { width:13px; height:13px; }
+.pfl.pf-apk { color:#3ddc84; } .pfl.pf-html { color:#7cc4ff; } .pfl.pf-mac { color:#e6e6e6; }
+.plogo { display:inline-flex; vertical-align:middle; margin-right:6px; -webkit-text-fill-color:initial; }
+.plogo img { width:34px; height:34px; display:block; }
+.bar > .plogo img { width:30px; height:30px; margin-right:10px; }

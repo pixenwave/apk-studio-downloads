@@ -1093,6 +1093,10 @@
         "1.3.0": {
           "en": "Pool (9-ball): new Suggest button finds the best next shots, cycle through them and press Shoot to play the one you see",
           "nl": "Pool (9-ball): nieuwe Suggest-knop vindt de beste volgende stoten, blader erdoor en druk op Shoot om de getoonde stoot te spelen"
+        },
+        "1.3.1": {
+          "en": "Pool (9-ball): suggestions are prepared in the background and ranked best first at full power with a good cue-ball spot for your next shot; drag the cue ball to place it (break and fouls); fine-aim slider and buttons",
+          "nl": "Pool (9-ball): suggesties worden op de achtergrond voorbereid en van beste naar minder goed getoond (volle kracht, goede plek voor het wit); wit slepen bij de break en na een foul; fijn-richten met slider en knoppen"
         }
       }
     },

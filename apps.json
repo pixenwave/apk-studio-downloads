@@ -1010,6 +1010,7 @@
     "pixenwavecam": {
       "name": "Pixenwave Cam",
       "match": "^PixenwaveCam-",
+      "group": "src",
       "short": {
         "nl": "Companion voor de Canon EOS 400D: kies een look (Picture Style, witbalans, WB-verschuiving, ISO, belichting) uit voorinstellingen of willekeurig, de Mac zet hem via USB op de camera, maakt de foto en haalt hem binnen. Daarna fisheye, ASCII, glitch, pixel sort, halftoon, CRT en dither op de Mac. Of fotografeer met de knop van de camera zelf (tethered).",
         "en": "Companion voor de Canon EOS 400D: kies een look (Picture Style, witbalans, WB-verschuiving, ISO, belichting) uit voorinstellingen of willekeurig, de Mac zet hem via USB op de camera, maakt de foto en haalt hem binnen. Daarna fisheye, ASCII, glitch, pixel sort, halftoon, CRT en dither op de Mac. Of fotografeer met de knop van de camera zelf (tethered)."

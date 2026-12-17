@@ -29,7 +29,7 @@ function draw(apps, status, isErr) {
   ({ apps, status, isErr } = last);
   const msg = document.getElementById("msg");
   msg.className = isErr ? "err" : ""; msg.textContent = isErr ? status : "";
-  if (window.GENERAL) { document.querySelectorAll("h1.site").forEach(h => h.innerHTML = `<a class="logo plogo" href="/" title="Pixenwave home" aria-label="Pixenwave home"><img src="/favicon.svg" alt="Pixenwave"></a> ${tt("genTitle")}<small><a class="pfi" href="#apk" title="Android" aria-label="Android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg></a><a class="pfi" href="#mac" title="Mac" aria-label="Mac"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M9 18.5h6l.8 2H8.2z"/><rect x="6.5" y="20" width="11" height="1.6" rx=".8" fill="currentColor"/></svg></a></small>`); document.title = t("genTitle"); }
+  if (window.GENERAL) { document.querySelectorAll("h1.site").forEach(h => h.innerHTML = `<a class="logo plogo" href="/" title="Pixenwave home" aria-label="Pixenwave home"><img src="/favicon.svg" alt="Pixenwave"></a> <span>${tt("genTitle")}</span>`); document.title = t("genTitle"); }
   else { applySiteTitle(); document.title = t("siteTitle"); }
   const SITE = "gen", HIDE = new Set(((window.HIDE || {})[SITE]) || []);
   const GONE = new Set(window.REMOVED || []); // fully deleted blocks: gone on every site, also in edit mode
@@ -49,122 +49,61 @@ function draw(apps, status, isErr) {
   const inPf = apps.filter(g => !selPf || g.platform === selPf);
   const usedGroups = [...groups.filter(gr => inPf.some(g => !g.pinned && g.group === gr.key)), ...(inPf.some(g => !g.pinned && grpOf(g) === "_other") ? [{ key: "_other", other: true }] : [])];
   const grName = gr => gr.other ? tt("otherGroup") : `<span data-gedit="${gr.key}">${esc(txt(gr.name))}</span>`;
-  const chips = `<div class="chipbar"><nav class="chips pf">${[["", tt("allApps"), apps.length], ...PF.map(k => [k, tt("pf" + k), pfCount(k)])].filter(x => x[2]).map(([k, n, cnt]) =>
-    `<a href="${href(k, selGrp)}" class="${k === selPf ? "on" : ""}" draggable="false">${n}<i>${cnt}</i></a>`).join("")}</nav>`
-    + (usedGroups.length > 1 ? `<nav class="chips grp"><a href="${href(selPf, "")}" class="${!selGrp ? "on" : ""}" draggable="false">${tt("typeAll")}</a>${usedGroups.map(gr =>
-    `<a href="${href(selPf, gr.key)}" class="${gr.key === selGrp ? "on" : ""}" ${gr.other ? "" : `data-gedit="${gr.key}"`} draggable="false">${gr.other ? tt("otherGroup") : esc(txt(gr.name))}<i>${inPf.filter(g => !g.pinned && grpOf(g) === gr.key).length}</i></a>`).join("")}</nav>` : "") + `</div>`;
+  const I18N = { nl: ["Zoek apps", "Raster", "Lijst", "A–Z", "Nieuwste", "nieuw", "Hoe installeer ik dit?", "Niets gevonden"], en: ["Search apps", "Grid", "List", "A–Z", "Newest", "new", "How to install", "Nothing found"],
+    de: ["Apps suchen", "Raster", "Liste", "A–Z", "Neueste", "neu", "Installieren?", "Nichts gefunden"], fr: ["Chercher des apps", "Grille", "Liste", "A–Z", "Récentes", "nouveau", "Comment installer", "Aucun résultat"], es: ["Buscar apps", "Cuadrícula", "Lista", "A–Z", "Recientes", "nuevo", "Cómo instalar", "Sin resultados"] };
+  const X = I18N[lang] || I18N.en;
+  const view = localStorage.getItem("view") === "list" ? "list" : "grid", sortMode = localStorage.getItem("sortMode") === "new" ? "new" : "az";
+  const EMO = { suites: "🧰", media: "🎞️", image: "🖼️", play: "🎮", life: "📓", audio: "🎧", _other: "✨" };
+  const emo = k => EMO[k] || (/game|play/.test(k) ? "🎮" : /audio|sound|music/.test(k) ? "🎧" : /image|photo|pic/.test(k) ? "🖼️" : "🔹");
+  const q = window.__Q || "";
+  const tabs = `<nav class="tabs">${[["", tt("allApps"), apps.length], ...PF.map(k => [k, tt("pf" + k), pfCount(k)])].filter(x => x[2]).map(([k, n, cnt]) =>
+    `<a href="${href(k, selGrp)}" class="${k === selPf ? "on" : ""}" draggable="false">${n}<i>${cnt}</i></a>`).join("")}</nav>`;
+  const ctl = `<div class="ctl"><input id="q" type="search" placeholder="${esc(X[0])}" aria-label="${esc(X[0])}" value="${esc(q)}" autocomplete="off">
+    <button type="button" class="seg" id="sortbtn" title="${esc(X[3] + " / " + X[4])}">${sortMode === "az" ? X[3] : X[4]}</button>
+    <button type="button" class="seg" id="viewbtn" title="${esc(X[1] + " / " + X[2])}">${view === "grid" ? "▦ " + X[1] : "☰ " + X[2]}</button></div>`;
+  const cats = usedGroups.length > 1 ? `<nav class="chips grp"><a href="${href(selPf, "")}" class="${!selGrp ? "on" : ""}" draggable="false">${tt("typeAll")}</a>${usedGroups.map(gr =>
+    `<a href="${href(selPf, gr.key)}" class="${gr.key === selGrp ? "on" : ""}" ${gr.other ? "" : `data-gedit="${gr.key}"`} draggable="false"><em>${emo(gr.key)}</em> ${gr.other ? tt("otherGroup") : esc(txt(gr.name))}<i>${inPf.filter(g => !g.pinned && grpOf(g) === gr.key).length}</i></a>`).join("")}</nav>` : "";
+  const chips = `<div class="chipbar"><div class="row1">${tabs}${ctl}</div>${cats}</div>`;
 
-  const vers = apps.reduce((n, g) => n + g.files.length, 0);
-  const latest = apps.reduce((m, g) => g.files[0].date > m ? g.files[0].date : m, "");
-  const stats0 = `<div class="stats">${PF.map(k => [pfCount(k), k]).filter(x => x[0]).map(([n, k]) =>
-    `<a href="${href(k, "")}" draggable="false"><b>${n}</b><span>${tt("st" + k)}</span></a>`).join("")}<div><b>${vers}</b><span>${tt("vers")}</span></div>${latest ? `<div><b>${esc(span(latest) || "0m")}</b><span>${tt("lastUpdate")}</span></div>` : ""}</div>`;
-  // ---- blocks (bento grid). Sizes in grid units: w = columns, h = half-rows. Layout from apps.json "layout". ----
-  // One section per platform (Hangar first, then APKs, Mac, Web); inside a section the apps are grouped by type.
-  // Order inside a type: layout.sort = "az" (default) | "new" (newest update first) | "custom" (admin drag order).
-  const L = window.LAYOUT || {}, sizes = L.size || {}, ord = L.order || window.APP_ORDER || [], mode = L.sort || "az";
+  // ---- tiles: one uniform grid, categories are filters only ----
   const byName = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base", numeric: true });
-  const cmp = mode === "new" ? (a, b) => new Date(b.files[0].date) - new Date(a.files[0].date) || byName(a, b)
-    : mode === "custom" ? (a, b) => { const x = ord.indexOf(a.slug), y = ord.indexOf(b.slug); return (x < 0 ? 1e4 : x) - (y < 0 ? 1e4 : y) || byName(a, b); } : byName;
-  const appBlk = g => { const b = { id: g.slug, kind: "app", g, w: g.wide ? 2 : 1, h: 2 }; const sz = sizes[b.id]; if (sz) { b.w = sz[0]; b.h = sz[1]; } return b; };
-  const blocks = [];
+  const newest = g => (g.plats || [g]).reduce((m, p) => p.files[0].date > m ? p.files[0].date : m, "");
+  const cmp = sortMode === "new" ? (a, b) => (newest(b) > newest(a) ? 1 : newest(b) < newest(a) ? -1 : 0) || byName(a, b) : byName;
   const solo = apps.filter(g => g.pinned && g.platform === "apk");
-  if (solo.length) {
-  }
-  // ONE combined list: an app that exists on several platforms is one card with one badge per platform
   const mergedBy = new Map(), prim = [];
   apps.filter(g => !solo.includes(g) && (!selPf || g.platform === selPf)).sort((x, y) => PF.indexOf(x.platform) - PF.indexOf(y.platform)).forEach(g => {
     const key = g.base || g.slug, m = mergedBy.get(key);
     if (!selPf && m && !m.plats.some(p => p.platform === g.platform)) m.plats.push(g);
     else { g.plats = [g]; mergedBy.set(key, g); prim.push(g); }
   });
-  {
-    const list = prim;
-    const gs = [...groups, { key: "_other", other: true }].map(gr => ({ gr, l: list.filter(g => grpOf(g) === gr.key).sort(cmp) })).filter(x => x.l.length);
-    for (const { gr, l } of gs) {
-      if (gs.length > 1 && !selPf && !selGrp) blocks.push({ id: "g:all:" + gr.key, kind: "grp", gr, pf: "", w: 99, h: 1 });
-      blocks.push(...l.map(appBlk));
-    }
-  }
-  for (let i = blocks.length - 1; i >= 0; i--) if (GONE.has(blocks[i].id) || (!window.EDIT && HIDE.has(blocks[i].id))) blocks.splice(i, 1);
-  const visible = new Set(blocks.filter(b => b.kind === "app" && shows(b.g)).map(b => b.g.slug));
-  const pfVisible = k => blocks.some(b => b.kind === "app" && (b.g.plats || [b.g]).some(p => p.platform === k) && visible.has(b.g.slug));
-
-  const block = b => {
-    const span = `grid-column:span min(${b.w}, var(--cols));grid-row:span ${b.h}`;
-    const gone = HIDE.has(b.id) ? " gone" : "";
-    if (b.kind === "howto") return `<details class="blk txt howto${pfVisible("apk") && !selGrp ? "" : " filtered"}" data-bid="${b.id}" style="grid-column:1/-1"${!localStorage.getItem("howSeen") ? " open" : ""}><summary>${tt("howTitle")}</summary><ol>${[1, 2, 3, 4, 5].map(n => `<li>${tt("how" + n)}</li>`).join("")}</ol><p>${tt("howMac")}<br>${tt("howIos")}</p></details>`;
-    if (b.kind === "grp") return `<div class="blk txt grp${blocks.some(x => x.kind === "app" && grpOf(x.g) === b.gr.key && visible.has(x.g.slug)) ? "" : " filtered"}${gone}" data-bid="${b.id}" data-grp="${b.gr.other ? "" : b.gr.key}" style="${span}"><h3 class="sect sub"><a class="grlink" href="${href(selPf, b.gr.other ? "_other" : b.gr.key)}" draggable="false">${grName(b.gr)}</a></h3></div>`;
-    if (b.kind === "text") return `<div class="blk txt${b.id === "t:sechangar" ? (selGrp || (selPf && selPf !== "apk") ? " filtered" : "") : pfVisible(b.pf) ? "" : " filtered"}${gone}" data-bid="${b.id}" style="${span}"><h2 class="sect">${tt(b.id.slice(2))}${b.link ? ` <a class="crlink" href="https://clauderoulette.vercel.app" target="_blank" rel="noopener" draggable="false">${tt("crLink")}</a>` : ""}</h2></div>`;
-    const g = b.g, l = g.files[0], news = txt(g.changes[l.version]);
-    const pfIco = { apk: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>',
-      mac: '<svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="6.5" y="19" width="11" height="2" rx="1" fill="currentColor"/></svg>',
-      html: '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>' };
-    const plats = (g.plats || [g]).slice().sort((x, y) => PF.indexOf(x.platform) - PF.indexOf(y.platform));
-    const ico = p => selPf ? `<b class="arr">${p.files[0].web ? "↗" : "↓"}</b>` : pfIco[p.platform];
-    const pfl = p => { const f = p.files[0], nm = p.platform === "apk" ? "Android" : p.platform === "html" ? "HTML" : "Mac";
-      return f.web ? `<a class="pfl pf-${p.platform}" href="${esc(f.url)}" target="_blank" rel="noopener" draggable="false" title="${nm} · ${esc(t("open"))}">${ico(p)}</a>`
-        : `<a class="pfl pf-${p.platform}" href="${esc(f.url)}" download draggable="false" title="${nm} · ${esc(f.name)} · ${mb(f.size)}">${ico(p)}</a>`; };
-    return `<div class="blk app${g.pinned ? " pinned" : ""}${visible.has(g.slug) ? "" : " filtered"}${gone}" data-bid="${g.slug}" data-slug="${g.slug}" style="${span}">
-      <a class="tlink" href="/${g.slug}" draggable="false" title="${esc(g.name)}"><img class="icon" src="/icons/${g.base || g.slug}.svg" alt="" draggable="false" data-name="${esc(g.name)}" onerror="fbIcon(this)">
-        <span class="tx"><span class="name" data-edit="${g.slug}|name">${esc(g.name)}</span>
-        ${txt(g.short) ? `<span class="short">${esc(txt(g.short))}</span>` : ""}
-        ${g.defines && g.defines.apps ? `<span class="defines" title="${esc(g.defines.apps.join(" · "))}"><b>${esc(t("defines").replace("{n}", g.defines.apps.length))}</b><span>${esc(t("inCollection"))}</span></span>` : ""}
-        ${news && g.pinned ? `<span class="news">${news.split(/\s*·\s*/).map(k => `<span class="kw">${esc(k)}</span>`).join("")}</span>` : ""}</span></a>
-      ${g.pinned ? `<span class="pfb pf-${g.platform}">APK</span><a class="dl" href="${esc(l.url)}" download draggable="false" title="${esc(l.name)} · ${mb(l.size)}">↓<span class="sz"> ${mb(l.size)}</span></a>`
-        : `<span class="pfrow">${plats.map(pfl).join("")}</span>`}</div>`;
-  };
-  const stats = "";
-  const hg = solo.find(shows);
-  const hl = hg && hg.files[0];
+  const pfIco = { apk: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>',
+    mac: '<svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="6.5" y="19" width="11" height="2" rx="1" fill="currentColor"/></svg>',
+    html: '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>' };
+  const ico = p => selPf ? `<b class="arr">${p.files[0].web ? "↗" : "↓"}</b>` : pfIco[p.platform];
+  const pfl = p => { const f = p.files[0], nm = p.platform === "apk" ? "Android" : p.platform === "html" ? "HTML" : "Mac";
+    return f.web ? `<a class="pfl pf-${p.platform}" href="${esc(f.url)}" target="_blank" rel="noopener" draggable="false" title="${nm} · ${esc(t("open"))}">${ico(p)}</a>`
+      : `<a class="pfl pf-${p.platform}" href="${esc(f.url)}" download draggable="false" title="${nm} · ${esc(f.name)} · ${mb(f.size)}">${ico(p)}</a>`; };
+  const fresh = Date.now() - 14 * 864e5;
+  const tile = g => { const plats = (g.plats || [g]).slice().sort((x, y) => PF.indexOf(x.platform) - PF.indexOf(y.platform)), sh = txt(g.short), gone = HIDE.has(g.slug) ? " gone" : "";
+    const isNew = new Date(newest(g)).getTime() > fresh;
+    return `<div class="blk app ct${gone}" data-bid="${g.slug}" data-slug="${g.slug}" data-n="${esc(g.name.toLowerCase())}">
+      <a class="tlink" href="/${g.slug}" draggable="false" title="${esc(g.name)}"><span class="ic"><img class="icon" src="/icons/${g.base || g.slug}.svg" alt="" draggable="false" data-name="${esc(g.name)}" onerror="fbIcon(this)">${isNew ? `<u class="newdot" title="${esc(X[5])}"></u>` : ""}</span>
+        <span class="tx"><span class="name" data-edit="${g.slug}|name">${esc(g.name)}</span>${sh ? `<span class="short">${esc(sh)}</span>` : ""}</span></a>
+      <span class="pfrow">${plats.map(pfl).join("")}</span></div>`; };
+  const list = prim.filter(shows).sort(cmp);
+  const hg = (!selGrp && (!selPf || selPf === "apk")) ? solo.find(g => shows(g)) : null, hl = hg && hg.files[0];
   const strip = hg ? `<div class="hstrip" data-slug="${hg.slug}"><a class="tlink" href="/${hg.slug}" draggable="false"><img class="icon" src="/icons/${hg.base || hg.slug}.svg" alt="" draggable="false" data-name="Pixenwave Hangar" onerror="fbIcon(this)"><span class="tx"><span class="name">Pixenwave Hangar</span><span class="short">${tt("allInOne")}</span></span></a>
-    <button type="button" class="hq" id="hq">? ${esc(tt("howTitle"))}</button><a class="dl" href="${esc(hl.url)}" download draggable="false" title="${esc(hl.name)} · ${mb(hl.size)}">↓<span class="sz"> ${mb(hl.size)}</span></a></div>
-    <details class="blk txt howto" id="how"><summary>${tt("howTitle")}</summary><ol>${[1, 2, 3, 4, 5].map(n => `<li>${tt("how" + n)}</li>`).join("")}</ol><p>${tt("howMac")}<br>${tt("howIos")}</p></details>` : "";
-  grid.innerHTML = stats + chips + strip + `<div class="bento">${blocks.map(block).join("")}</div>`;
-  fitBento();
-  const how = grid.querySelector(".howto"), hq = document.getElementById("hq");
-  if (how) { how.ontoggle = () => { localStorage.setItem("howSeen", "1"); fitBento(); }; if (hq) hq.onclick = () => { how.open = !how.open; }; }
-  if (window.EDIT) window.EDIT.decorate();
+    <button type="button" class="hq" id="hq">? ${esc(X[6])}</button><a class="dl" href="${esc(hl.url)}" download draggable="false" title="${esc(hl.name)} · ${mb(hl.size)}">↓<span class="sz"> ${mb(hl.size)}</span></a></div>
+    <details class="howto" id="how"><summary>${tt("howTitle")}</summary><ol>${[1, 2, 3, 4, 5].map(n => `<li>${tt("how" + n)}</li>`).join("")}</ol><p>${tt("howMac")}<br>${tt("howIos")}</p></details>` : "";
+  grid.innerHTML = chips + strip + `<div class="bento ${view}">${list.map(tile).join("")}</div><p class="empty" id="empty" hidden>${esc(X[7])}</p>`;
+  const how = document.getElementById("how"), hq = document.getElementById("hq"); if (how && hq) hq.onclick = () => { how.open = !how.open; };
+  const qi = document.getElementById("q");
+  const applyQ = () => { window.__Q = qi.value; const v = qi.value.trim().toLowerCase(); let n = 0;
+    grid.querySelectorAll(".bento .ct").forEach(b => { const hide = v && !b.dataset.n.includes(v); b.hidden = !!hide; if (!hide) n++; }); document.getElementById("empty").hidden = n > 0; };
+  qi.oninput = applyQ; applyQ();
+  document.getElementById("sortbtn").onclick = () => { localStorage.setItem("sortMode", sortMode === "az" ? "new" : "az"); draw(); };
+  document.getElementById("viewbtn").onclick = () => { localStorage.setItem("view", view === "grid" ? "list" : "grid"); draw(); };
 }
-// square-ish cells: row height follows column width (h is in half-rows)
-function fitBento() {
-  const el = document.querySelector(".bento"); if (!el) return;
-  const gap = 10, selPf = decodeURIComponent(location.hash.slice(1)).split("+")[0];
-  el.style.removeProperty("--cols");
-  let cols = parseInt(getComputedStyle(el).getPropertyValue("--cols")) || 6, minRow = 40, rowK = 1;
-  // one platform page (#apk / #html / #mac): choose as many columns as needed so every app fits on one screen
-  if (window.innerWidth >= 500) {
-    const K = 1.35;
-    const bl = [...el.querySelectorAll(".blk:not(.filtered):not(.howto)")].map(b => { const m = /span min\((\d+)/.exec(b.style.gridColumn) || [0, 1], r = /span (\d+)/.exec(b.style.gridRow) || [0, 2]; return { w: +m[1], h: +r[1] }; });
-    const how = el.querySelector(".howto:not(.filtered)"), howH = how ? how.scrollHeight + gap : 0;
-    const avail = window.innerHeight - (el.getBoundingClientRect().top + scrollY) - 56 - howH;
-    const rowsFor = c => { // monotonic auto-flow placement, like CSS grid
-      const occ = new Set(); let r = 0, cc = 0, maxr = 0;
-      for (const b of bl) { const w = Math.min(b.w, c);
-        for (;;) { if (cc + w > c) { cc = 0; r++; continue; }
-          let free = true; for (let i = 0; i < b.h && free; i++) for (let j = 0; j < w; j++) if (occ.has((r + i) * 64 + cc + j)) { free = false; break; }
-          if (free) break; cc++; }
-        for (let i = 0; i < b.h; i++) for (let j = 0; j < w; j++) occ.add((r + i) * 64 + cc + j);
-        maxr = Math.max(maxr, r + b.h); cc += w; }
-      return maxr; };
-    // tiles never get narrower than 92px or shorter than ~104px: if it does not fit one screen, the page scrolls
-    const maxCols = Math.max(cols, Math.floor((el.clientWidth + gap) / (92 + gap)));
-    let pick = 0;
-    for (let c = cols; c <= maxCols; c++) { const cw0 = (el.clientWidth - gap * (c - 1)) / c, rw = Math.max(47, (cw0 - gap) / 2 * K);
-      if (rowsFor(c) * (rw + gap) <= avail) { pick = c; break; } }
-    cols = pick || maxCols; el.style.setProperty("--cols", cols); minRow = 47; rowK = K;
-  }
-  const cw = (el.clientWidth - gap * (cols - 1)) / cols;
-  const row = Math.max(minRow, (cw - gap) / 2 * rowK);
-  el.style.setProperty("--row", row + "px");
-  // the install help grows with its text: give it as many grid rows as it needs
-  // the Hangar block grows when its text doesn't fit (narrow phones, long names)
-  el.querySelectorAll(".blk.app.pinned").forEach(b => {
-    const base = +(b.dataset.h ||= (/span (\d+)/.exec(b.style.gridRow) || [0, 3])[1]); b.style.gridRow = `span ${base}`;
-    const tl = b.querySelector(".tlink"); if (tl.scrollHeight > tl.clientHeight + 1) b.style.gridRow = `span ${Math.max(base, Math.ceil((tl.scrollHeight + 44 + gap) / (row + gap)))}`;
-  });
-  el.querySelectorAll(".howto").forEach(h => { h.style.gridRow = "span 1"; h.style.gridRow = `span ${Math.max(1, Math.ceil((h.scrollHeight + gap) / (row + gap)))}`; });
-}
-window.addEventListener("resize", fitBento);
 langSwitch(() => draw());
 window.addEventListener("hashchange", () => draw());
 draw(null, t("loading"), false);

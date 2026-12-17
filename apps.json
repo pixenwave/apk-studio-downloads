@@ -1286,6 +1286,24 @@
           "nl": "nieuw: twee decks, crossfader, eq, filter, tempo en sync, kaoss-pad"
         }
       }
+    },
+    "scanroulette": {
+      "name": "Scan Roulette",
+      "match": "^ScanRoulette-",
+      "short": {
+        "nl": "Een roulette voor je flatbedscanner: draai voor een scanografie-recept, scaneffecten en een mix, en scan. Met een Scan Timer voor time-lapses (cyanotypie, thermisch papier, petrischalen) met GIF en contactvel. Vereist sane-backends (brew install sane-backends).",
+        "en": "A roulette for your flatbed scanner: spin for a scanography recipe, scan effects and a mix, then scan. Plus a Scan Timer for time-lapses (cyanotype, thermal paper, petri dishes) with GIF and contact sheet output. Needs sane-backends (brew install sane-backends)."
+      },
+      "group": "media"
+    },
+    "scanner": {
+      "name": "Scanner",
+      "match": "^Scanner-",
+      "short": {
+        "nl": "Scant met een usb-flatbedscanner op een Apple-silicon-Mac via de open SANE-drivers (gemaakt voor de Canon CanoScan LiDE 110, waar Canon geen M1-driver voor heeft): voorbeeld van het glas, kader slepen, kleur of grijs, resolutie en formaat. Vereist sane-backends (brew install sane-backends).",
+        "en": "Scans with a USB flatbed scanner on an Apple-silicon Mac through the open-source SANE drivers (made for the Canon CanoScan LiDE 110, which has no M1 driver from Canon): preview the glass, drag a box, choose colour or grey, resolution and format. Needs sane-backends (brew install sane-backends)."
+      },
+      "group": "media"
     }
   },
   "groups": {

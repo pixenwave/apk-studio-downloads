@@ -341,3 +341,5 @@ body.general h1.site .plogo img { width:28px; height:28px; display:block; }
 #grid .hstrip .dl { margin-left:0; }
 #grid .hstrip .hq { margin-left:0; }
 @media (max-width:600px) { #grid .hstrip { width:100%; flex-wrap:wrap; } #grid .hstrip .tlink { flex:1 1 220px; } }
+
+#grid .bento.grid .ct.newcat { box-shadow:-8px 0 0 -7px var(--accent); }

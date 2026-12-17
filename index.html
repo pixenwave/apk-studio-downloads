@@ -52,14 +52,14 @@ function draw(apps, status, isErr) {
   const I18N = { nl: ["Zoek apps", "Raster", "Lijst", "A–Z", "Nieuwste", "nieuw", "Hoe installeer ik dit?", "Niets gevonden", "Download"], en: ["Search apps", "Grid", "List", "A–Z", "Newest", "new", "How to install", "Nothing found", "Download"],
     de: ["Apps suchen", "Raster", "Liste", "A–Z", "Neueste", "neu", "Installieren?", "Nichts gefunden", "Laden"], fr: ["Chercher des apps", "Grille", "Liste", "A–Z", "Récentes", "nouveau", "Comment installer", "Aucun résultat", "Télécharger"], es: ["Buscar apps", "Cuadrícula", "Lista", "A–Z", "Recientes", "nuevo", "Cómo instalar", "Sin resultados", "Descargar"] };
   const X = I18N[lang] || I18N.en;
-  const view = localStorage.getItem("view") === "list" ? "list" : "grid", sortMode = localStorage.getItem("sortMode") === "new" ? "new" : "az";
+  const view = localStorage.getItem("view") === "list" ? "list" : "grid", sortMode = ["az", "new"].includes(localStorage.getItem("sortMode")) ? localStorage.getItem("sortMode") : "type", TYPE_L = { en: "By type", nl: "Op type", de: "Nach Art", fr: "Par type", es: "Por tipo" }, sortLabel = { type: TYPE_L[lang] || TYPE_L.en, az: X[3], new: X[4] };
   const EMO = { suites: "🧰", archive: "🗄️", player: "🎧", glitch: "⚡", compose: "✂️", toys: "🎨", media: "🎞️", image: "🖼️", play: "🎮", life: "📓", audio: "🎧", _other: "✨" };
   const emo = k => EMO[k] || (/game|play/.test(k) ? "🎮" : /audio|sound|music/.test(k) ? "🎧" : /image|photo|pic/.test(k) ? "🖼️" : "🔹");
   const q = window.__Q || "";
   const tabs = `<nav class="tabs">${[["", tt("allApps"), apps.length], ...PF.map(k => [k, tt("pf" + k), pfCount(k)])].filter(x => x[2]).map(([k, n, cnt]) =>
     `<a href="${href(k, selGrp)}" class="${k === selPf ? "on" : ""}" draggable="false">${n}<i>${cnt}</i></a>`).join("")}</nav>`;
   const ctl = `<div class="ctl"><input id="q" type="search" placeholder="${esc(X[0])}" aria-label="${esc(X[0])}" value="${esc(q)}" autocomplete="off">
-    <button type="button" class="seg" id="sortbtn" title="${esc(X[3] + " / " + X[4])}">${sortMode === "az" ? X[3] : X[4]}</button>
+    <button type="button" class="seg" id="sortbtn" title="${esc(sortLabel.type + " / " + X[3] + " / " + X[4])}">${esc(sortLabel[sortMode])}</button>
     <button type="button" class="seg" id="viewbtn" title="${esc(X[1] + " / " + X[2])}">${view === "grid" ? "▦ " + X[1] : "☰ " + X[2]}</button></div>`;
   const cats = usedGroups.length > 1 ? `<nav class="chips grp"><a href="${href(selPf, "")}" class="${!selGrp ? "on" : ""}" draggable="false">${tt("typeAll")}</a>${usedGroups.map(gr =>
     `<a href="${href(selPf, gr.key)}" class="${gr.key === selGrp ? "on" : ""}" ${gr.other ? "" : `data-gedit="${gr.key}"`} draggable="false"><em>${emo(gr.key)}</em> ${gr.other ? tt("otherGroup") : esc(txt(gr.name))}<i>${inPf.filter(g => !g.pinned && grpOf(g) === gr.key).length}</i></a>`).join("")}</nav>` : "";
@@ -68,7 +68,8 @@ function draw(apps, status, isErr) {
   // ---- tiles: one uniform grid, categories are filters only ----
   const byName = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base", numeric: true });
   const newest = g => (g.plats || [g]).reduce((m, p) => p.files[0].date > m ? p.files[0].date : m, "");
-  const cmp = sortMode === "new" ? (a, b) => (newest(b) > newest(a) ? 1 : newest(b) < newest(a) ? -1 : 0) || byName(a, b) : byName;
+  const gOrd = g => { const i = groups.findIndex(gr => gr.key === grpOf(g)); return i < 0 ? 999 : i; };
+  const byNew = (a, b) => (newest(b) > newest(a) ? 1 : newest(b) < newest(a) ? -1 : 0) || byName(a, b), cmp = sortMode === "type" ? (a, b) => gOrd(a) - gOrd(b) || byNew(a, b) : sortMode === "new" ? (a, b) => (newest(b) > newest(a) ? 1 : newest(b) < newest(a) ? -1 : 0) || byName(a, b) : byName;
   const solo = apps.filter(g => g.pinned && g.platform === "apk");
   const mergedBy = new Map(), prim = [];
   apps.filter(g => !solo.includes(g) && (!selPf || g.platform === selPf)).sort((x, y) => PF.indexOf(x.platform) - PF.indexOf(y.platform)).forEach(g => {
@@ -95,13 +96,13 @@ function draw(apps, status, isErr) {
   const strip = hg ? `<div class="hstrip" data-slug="${hg.slug}"><a class="tlink" href="/${hg.slug}" draggable="false"><img class="icon" src="/icons/${hg.base || hg.slug}.svg" alt="" draggable="false" data-name="Pixenwave Hangar" onerror="fbIcon(this)"><span class="tx"><span class="name">Pixenwave Hangar</span><span class="short">${tt("hgL1")}</span><span class="short2">${tt("hgL2")}</span></span></a>
     <button type="button" class="hq" id="hq">? ${esc(X[6])}</button><a class="dl" href="${esc(hl.url)}" download draggable="false" title="${esc(hl.name)} · ${mb(hl.size)}">↓<span class="sz"> ${mb(hl.size)}</span></a></div>
     <details class="howto" id="how"><summary>${tt("howTitle")}</summary><p class="perks">✓ ${tt("hgPerks")}</p><ol>${[1, 2, 3, 4, 5].map(n => `<li>${tt("how" + n)}</li>`).join("")}</ol><p>${tt("howMac")}<br>${tt("howIos")}</p></details>` : "";
-  grid.innerHTML = chips + strip + `<div class="bento ${view}">${list.map(tile).join("")}</div><p class="empty" id="empty" hidden>${esc(X[7])}</p>`;
+  grid.innerHTML = chips + strip + `<div class="bento ${view}">${list.map((g, i) => { const h = tile(g); return sortMode === "type" && i && gOrd(g) !== gOrd(list[i - 1]) ? h.replace('class="blk app ct', 'class="blk app ct newcat') : h; }).join("")}</div><p class="empty" id="empty" hidden>${esc(X[7])}</p>`;
   const how = document.getElementById("how"), hq = document.getElementById("hq"); if (how && hq) hq.onclick = () => { how.open = !how.open; };
   const qi = document.getElementById("q");
   const applyQ = () => { window.__Q = qi.value; const v = qi.value.trim().toLowerCase(); let n = 0;
     grid.querySelectorAll(".bento .ct").forEach(b => { const hide = v && !b.dataset.n.includes(v); b.hidden = !!hide; if (!hide) n++; }); document.getElementById("empty").hidden = n > 0; };
   qi.oninput = applyQ; applyQ();
-  document.getElementById("sortbtn").onclick = () => { localStorage.setItem("sortMode", sortMode === "az" ? "new" : "az"); draw(); };
+  document.getElementById("sortbtn").onclick = () => { localStorage.setItem("sortMode", { type: "az", az: "new", new: "type" }[sortMode]); draw(); };
   document.getElementById("viewbtn").onclick = () => { localStorage.setItem("view", view === "grid" ? "list" : "grid"); draw(); };
 }
 langSwitch(() => draw());

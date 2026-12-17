@@ -17,6 +17,9 @@
 <main id="grid"></main>
 <div id="msg" class="foot"></div>
 <script src="/common.js"></script>
+<script>window.fbIcon = img => { img.onerror = null; const nm = img.dataset.name || "?", w = nm.replace(/[^\p{L}\p{N} ]/gu, "").trim().split(/\s+/), ini = ((w[0] || "?")[0] + (w.length > 1 ? w[1][0] : "")).toUpperCase();
+  let h = 0; for (const ch of nm) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const sp = document.createElement("span"); sp.className = img.className + " fb"; sp.textContent = ini; sp.style.background = `hsl(${h % 360},55%,38%)`; img.replaceWith(sp); };</script>
 <script>if (window.GENERAL) document.body.classList.add("general");</script>
 <script>if (localStorage.getItem("adminOn") && !localStorage.getItem("editOff")) document.write('<script src="/edit.js"><\/script>');</script>
 <script>
@@ -102,7 +105,7 @@ function draw(apps, status, isErr) {
       return f.web ? `<a class="pfl pf-${p.platform}" href="${esc(f.url)}" target="_blank" rel="noopener" draggable="false" title="${nm} · ${esc(t("open"))}">${ico(p)}</a>`
         : `<a class="pfl pf-${p.platform}" href="${esc(f.url)}" download draggable="false" title="${nm} · ${esc(f.name)} · ${mb(f.size)}">${ico(p)}</a>`; };
     return `<div class="blk app${g.pinned ? " pinned" : ""}${visible.has(g.slug) ? "" : " filtered"}${gone}" data-bid="${g.slug}" data-slug="${g.slug}" style="${span}">
-      <a class="tlink" href="/${g.slug}" draggable="false"><img class="icon" src="/icons/${g.base || g.slug}.svg" alt="" draggable="false" onerror="this.style.visibility='hidden'">
+      <a class="tlink" href="/${g.slug}" draggable="false" title="${esc(g.name)}"><img class="icon" src="/icons/${g.base || g.slug}.svg" alt="" draggable="false" data-name="${esc(g.name)}" onerror="fbIcon(this)">
         <span class="tx"><span class="name" data-edit="${g.slug}|name">${esc(g.name)}</span>
         ${txt(g.short) ? `<span class="short">${esc(txt(g.short))}</span>` : ""}
         ${g.defines && g.defines.apps ? `<span class="defines" title="${esc(g.defines.apps.join(" · "))}"><b>${esc(t("defines").replace("{n}", g.defines.apps.length))}</b><span>${esc(t("inCollection"))}</span></span>` : ""}
@@ -113,7 +116,7 @@ function draw(apps, status, isErr) {
   const stats = "";
   const hg = solo.find(shows);
   const hl = hg && hg.files[0];
-  const strip = hg ? `<div class="hstrip" data-slug="${hg.slug}"><a class="tlink" href="/${hg.slug}" draggable="false"><img class="icon" src="/icons/${hg.base || hg.slug}.svg" alt="" draggable="false" onerror="this.style.visibility='hidden'"><span class="tx"><span class="name">Pixenwave Hangar</span><span class="short">${tt("allInOne")}</span></span></a>
+  const strip = hg ? `<div class="hstrip" data-slug="${hg.slug}"><a class="tlink" href="/${hg.slug}" draggable="false"><img class="icon" src="/icons/${hg.base || hg.slug}.svg" alt="" draggable="false" data-name="Pixenwave Hangar" onerror="fbIcon(this)"><span class="tx"><span class="name">Pixenwave Hangar</span><span class="short">${tt("allInOne")}</span></span></a>
     <button type="button" class="hq" id="hq">? ${esc(tt("howTitle"))}</button><a class="dl" href="${esc(hl.url)}" download draggable="false" title="${esc(hl.name)} · ${mb(hl.size)}">↓<span class="sz"> ${mb(hl.size)}</span></a></div>
     <details class="blk txt howto" id="how"><summary>${tt("howTitle")}</summary><ol>${[1, 2, 3, 4, 5].map(n => `<li>${tt("how" + n)}</li>`).join("")}</ol><p>${tt("howMac")}<br>${tt("howIos")}</p></details>` : "";
   grid.innerHTML = stats + chips + strip + `<div class="bento">${blocks.map(block).join("")}</div>`;
@@ -143,13 +146,15 @@ function fitBento() {
         for (let i = 0; i < b.h; i++) for (let j = 0; j < w; j++) occ.add((r + i) * 64 + cc + j);
         maxr = Math.max(maxr, r + b.h); cc += w; }
       return maxr; };
+    // tiles never get narrower than 92px or shorter than ~104px: if it does not fit one screen, the page scrolls
+    const maxCols = Math.max(cols, Math.floor((el.clientWidth + gap) / (92 + gap)));
     let pick = 0;
-    for (let c = cols; c <= 40; c++) { const cw0 = (el.clientWidth - gap * (c - 1)) / c, rw = (cw0 - gap) / 2 * K; if (rw / K < 22) break;
+    for (let c = cols; c <= maxCols; c++) { const cw0 = (el.clientWidth - gap * (c - 1)) / c, rw = Math.max(47, (cw0 - gap) / 2 * K);
       if (rowsFor(c) * (rw + gap) <= avail) { pick = c; break; } }
-    if (pick) { cols = pick; el.style.setProperty("--cols", cols); minRow = 22; rowK = K; }
+    cols = pick || maxCols; el.style.setProperty("--cols", cols); minRow = 47; rowK = K;
   }
   const cw = (el.clientWidth - gap * (cols - 1)) / cols;
-  const row = Math.max(minRow, (cw - gap) / 2) * rowK;
+  const row = Math.max(minRow, (cw - gap) / 2 * rowK);
   el.style.setProperty("--row", row + "px");
   // the install help grows with its text: give it as many grid rows as it needs
   // the Hangar block grows when its text doesn't fit (narrow phones, long names)

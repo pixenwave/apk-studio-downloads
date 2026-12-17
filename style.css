@@ -252,3 +252,11 @@ body.general h1.site small { flex-basis:auto; display:inline-flex; align-items:c
 .howto { margin:0 0 8px; } .howto summary { display:none; }
 @media (max-width:600px) { .hstrip .hq { display:none; } .hstrip .short { display:none; } }
 .grlink { color:inherit; text-decoration:none; } .grlink:hover { color:var(--accent); }
+/* readable tiles: icon, name (up to 3 lines), dedicated badge row, no overlap */
+.blk.app:not(.pinned) { min-height:104px; }
+.blk.app:not(.pinned) .tlink { padding:8px 4px 24px; gap:4px; justify-content:center; }
+.blk.app:not(.pinned) .icon { width:min(50cqw, 34cqh); height:min(50cqw, 34cqh); }
+.blk.app:not(.pinned) .name { font-size:12px; font-weight:800; line-height:1.15; -webkit-line-clamp:3; overflow-wrap:anywhere; word-break:break-word; text-overflow:clip; }
+.blk.app:not(.pinned) .pfrow { height:18px; align-items:center; }
+.icon.fb { display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:clamp(11px, min(18cqw, 12cqh), 26px); letter-spacing:.02em; }
+.hstrip .icon.fb { font-size:20px; }

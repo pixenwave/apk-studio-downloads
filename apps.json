@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.2.25",
+        "version": "1.2.26",
         "apps": [
           "Playground",
           "Playverse",
@@ -102,7 +102,8 @@
           "Live Lens",
           "Cutout Roulette",
           "Softcopy",
-          "Dub Box"
+          "Dub Box",
+          "Dub Decks"
         ]
       },
       "about": {
@@ -274,6 +275,13 @@
           "de": "Dub Box",
           "fr": "Dub Box",
           "es": "Dub Box"
+        },
+        "1.2.26": {
+          "nl": "Dub Decks",
+          "en": "Dub Decks",
+          "de": "Dub Decks",
+          "fr": "Dub Decks",
+          "es": "Dub Decks"
         }
       }
     },
@@ -1261,6 +1269,21 @@
         "1.0.0": {
           "en": "new: dub siren, riddim machine, sample pads and kaoss pad with tape echo",
           "nl": "nieuw: dub-sirene, riddim-machine, samplepads en kaoss-pad met tape-echo"
+        }
+      }
+    },
+    "dubdecks": {
+      "name": "Dub Decks",
+      "match": "^DubDecks-",
+      "group": "media",
+      "short": {
+        "nl": "DJ-mixer met twee decks voor je eigen muziek: crossfader, 3-bands EQ met kills, filter, echo-send en tempo per deck, BPM-meting en sync, beat-loops, cue, Kaoss-pad op de mix, galm, opnemen als WAV en naar Telegram sturen. Drie oefenplaten ingebouwd.",
+        "en": "Two-deck DJ mixer for your own music: crossfader, 3-band EQ with kills, filter, echo send and tempo per deck, BPM detection and sync, beat loops, cue, a Kaoss pad on the mix, reverb, recording to WAV and send to Telegram. Three built-in practice records."
+      },
+      "changes": {
+        "1.0.0": {
+          "en": "new: two decks, crossfader, eq, filter, tempo and sync, kaoss pad",
+          "nl": "nieuw: twee decks, crossfader, eq, filter, tempo en sync, kaoss-pad"
         }
       }
     }

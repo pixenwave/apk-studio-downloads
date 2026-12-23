@@ -796,7 +796,13 @@
         "nl": "Post beelden met bijschrift op schema in een Telegram-chat of -kanaal, zonder bot: op de Mac door de Telegram-app te bedienen zoals iemand aan het toetsenbord, op Android via je eigen Telegram-app (Poster tikt op Verstuur, of jij vanuit een melding).",
         "en": "Posts pictures with captions to a Telegram chat or channel on a schedule, no bot: on the Mac by driving the Telegram app like a person at the keyboard, on Android through your own Telegram app (Poster taps Send, or you do from a notification)."
       },
-      "group": "player"
+      "group": "player",
+      "changes": {
+        "0.3": {
+          "en": "posts can no longer land in Saved Messages by accident; a new button uses the chat that is open in Telegram",
+          "nl": "berichten kunnen niet meer per ongeluk in Opgeslagen berichten belanden; een nieuwe knop gebruikt de chat die open staat in Telegram"
+        }
+      }
     },
     "radroul": {
       "name": "RADROUL",
@@ -970,11 +976,11 @@
       "group": "archive"
     },
     "pixenwavetouch": {
-      "name": "RosyFields Touchscreen and Drawpad M1 drivers",
+      "name": "RosyFields Touchscreen driver",
       "match": "^PixenwaveTouch-",
       "short": {
-        "en": "Mac touchscreen driver for Apple silicon, as a normal app: touch like a tablet with one-finger scrolling and momentum, or use the screen as a trackpad, a mouse or for finger and stylus painting. Also drives the Wacom Bamboo.",
-        "nl": "Mac-touchscreendriver voor Apple silicon, als gewone app: aanraken als op een tablet met scrollen met één vinger en vaart, of het scherm gebruiken als trackpad, muis of om te schilderen met vinger of stylus. Stuurt ook de Wacom Bamboo aan."
+        "en": "A Mac touchscreen driver for Apple silicon, as a normal app. Touch like a tablet (one-finger scrolling with momentum), use the screen as a trackpad or a mouse, or paint with a finger or stylus. Made for the Lenovo ThinkVision 28.",
+        "nl": "Een Mac-touchscreendriver voor Apple silicon, als gewone app. Aanraken als op een tablet (scrollen met één vinger, met vaart), het scherm als trackpad of muis gebruiken, of schilderen met je vinger of een stylus. Gemaakt voor de Lenovo ThinkVision 28."
       },
       "group": "player",
       "changes": {
@@ -989,6 +995,10 @@
         "1.2.2": {
           "en": "Less input lag: background page check, lighter smoothing, no disk writes while touching",
           "nl": "Minder invoervertraging: paginacontrole op de achtergrond, lichter gladstrijken, geen schijfwerk tijdens aanraken"
+        },
+        "1.5.2": {
+          "en": "new name; the Wacom Bamboo moved to its own app, Drawpad M1; Automatic picks the screen the touchscreen belongs to; more input settings",
+          "nl": "nieuwe naam; de Wacom Bamboo is verhuisd naar een eigen app, Drawpad M1; Automatisch kiest het scherm van het touchscreen; meer invoerinstellingen"
         }
       }
     },
@@ -1028,6 +1038,10 @@
         "1.0.0": {
           "en": "new: video player with 19 live pixel filters, also on web pages and YouTube",
           "nl": "nieuw: videospeler met 19 live pixelfilters, ook op webpagina's en YouTube"
+        },
+        "1.0.1": {
+          "en": "menus fit small screens: the tool panel takes at most about a third, buttons are more compact and Hide stays pinned",
+          "nl": "menu's passen op kleine schermen: het paneel neemt hooguit ongeveer een derde in, knoppen zijn compacter en Verberg blijft staan"
         }
       }
     },
@@ -1058,6 +1072,10 @@
         "1.0.0": {
           "en": "new: wet ink on 10 kinds of paper, drips when you tilt",
           "nl": "nieuw: natte inkt op 10 soorten papier, druipt als je kantelt"
+        },
+        "1.0.1": {
+          "en": "menus fit small screens: the tool panel takes at most about a third, buttons are more compact and Hide stays pinned",
+          "nl": "menu's passen op kleine schermen: het paneel neemt hooguit ongeveer een derde in, knoppen zijn compacter en Verberg blijft staan"
         }
       }
     },
@@ -1131,6 +1149,10 @@
         "1.0.0": {
           "en": "new: calligraphy with seven nibs and eleven effects",
           "nl": "nieuw: kalligrafie met zeven pennen en elf effecten"
+        },
+        "1.0.1": {
+          "en": "menus fit small screens: the tool panel takes at most about a third, buttons are more compact and Hide stays pinned",
+          "nl": "menu's passen op kleine schermen: het paneel neemt hooguit ongeveer een derde in, knoppen zijn compacter en Verberg blijft staan"
         }
       }
     },
@@ -1345,6 +1367,33 @@
         "en": "A generative homage to Lloyd Newell (OD NIWR) and the Free the Pixels spirit: every spin frees the pixels of 1 to 3 of your own images."
       },
       "group": "glitch"
+    },
+    "drawpadm1wacom": {
+      "name": "Drawpad M1 (Wacom)",
+      "match": "^DrawpadM1Wacom-",
+      "short": {
+        "nl": "Een Mac-driver voor de pen en het touchvlak van de Wacom Bamboo (CTH-470) op Apple silicon, als gewone app: druk, gumkant, zijknoppen, drukcurve, een profiel per app, en de pen volgt het scherm waar je muis staat.",
+        "en": "A Mac driver for the Wacom Bamboo (CTH-470) pen and touch pad on Apple silicon, as a normal app: pressure, eraser end, side buttons, pressure curve, a profile per app, and the pen follows the screen your mouse is on."
+      },
+      "group": "player"
+    },
+    "bottombar": {
+      "name": "Bottom Bar",
+      "match": "^BottomBar-",
+      "short": {
+        "nl": "Een aanraakbalk onder aan het scherm voor je browser (Brave, Chrome, Edge, Safari): terug, vooruit, herladen, adresbalk, tabs, zoom en scrollen, binnen duimbereik op een hoog aanraakscherm. Hij pakt nooit de focus van de browser af.",
+        "en": "A touch toolbar at the bottom of the screen for your browser (Brave, Chrome, Edge, Safari): back, forward, reload, address bar, tabs, zoom and scroll, within thumb reach on a tall touchscreen. It never takes focus away from the browser."
+      },
+      "group": "player"
+    },
+    "matrixroulette": {
+      "name": "Matrix Roulette",
+      "match": "^MatrixRoulette-",
+      "short": {
+        "nl": "Kunst voor een 64x16 iPixel-ledmatrix via Bluetooth: tekenen, schrijven en animeren pixel voor pixel, kiezen uit een bibliotheek met borden, animaties en graffiti, afspeellijsten vanaf het paneel, en beelden, een webpagina, je scherm of een camera tonen.",
+        "en": "Art for a 64x16 iPixel LED matrix over Bluetooth: draw, write and animate pixel for pixel, pick from a library of signs, animations and graffiti, run playlists from the panel, and show pictures, a web page, your screen or a camera."
+      },
+      "group": "toys"
     }
   },
   "groups": {

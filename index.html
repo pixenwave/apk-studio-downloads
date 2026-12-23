@@ -87,8 +87,10 @@ function draw(apps, status, isErr) {
   const fresh = Date.now() - 3 * 864e5;
   const tile = g => { const plats = (g.plats || [g]).slice().sort((x, y) => PF.indexOf(x.platform) - PF.indexOf(y.platform)), sh = txt(g.short), gone = HIDE.has(g.slug) ? " gone" : "";
     const isNew = new Date(newest(g)).getTime() > fresh;
+    // HTML apps open live straight from their tile (admins keep the app page, to edit its texts)
+    const live = !window.EDIT && plats[0].files[0].web ? plats[0].files[0].url : "";
     return `<div class="blk app ct${gone}" data-bid="${g.slug}" data-slug="${g.slug}" data-n="${esc(g.name.toLowerCase())}">
-      <a class="tlink" href="/${g.slug}" draggable="false" title="${esc(g.name)}"><span class="ic"><img class="icon" src="/icons/${g.base || g.slug}.svg" alt="" draggable="false" data-name="${esc(g.name)}" onerror="fbIcon(this)">${isNew ? `<u class="newdot" title="${esc(X[5])}"></u>` : ""}</span>
+      <a class="tlink" href="${esc(live || "/" + g.slug)}" draggable="false" title="${esc(g.name)}"><span class="ic"><img class="icon" src="/icons/${g.base || g.slug}.svg" alt="" draggable="false" data-name="${esc(g.name)}" onerror="fbIcon(this)">${isNew ? `<u class="newdot" title="${esc(X[5])}"></u>` : ""}</span>
         <span class="tx"><span class="name" data-edit="${g.slug}|name">${esc(g.name)}</span>${sh ? `<span class="short">${esc(sh)}</span>` : ""}</span></a>
       <span class="pfrow">${plats.map(pfl).join("")}</span></div>`; };
   const list = prim.filter(shows).sort(cmp);

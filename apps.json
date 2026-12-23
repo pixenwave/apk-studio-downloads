@@ -2108,6 +2108,16 @@
         "nl": "Klein kunst-speeltje voor in de browser, uit de HTML Art Tools."
       }
     },
+    "art-studio-2023": {
+      "name": "Studio 2023 Roulette",
+      "url": "https://pixenwave.vercel.app/art/studio-2023.html",
+      "group": "toys",
+      "date": "2023-12-29",
+      "short": {
+        "en": "All 20 art toys from December 2023 in one: switch them on or off, spin, auto-draw and share.",
+        "nl": "Alle 20 kunst-speeltjes van december 2023 in één: zet ze aan of uit, draai, laat tekenen en deel."
+      }
+    },
     "kashyjiffy": {
       "name": "KashyJiffy",
       "url": "https://pixenwave.vercel.app/web/kashyjiffy/",

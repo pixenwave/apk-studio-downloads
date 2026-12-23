@@ -21,8 +21,7 @@
 // Slug from /appname (Vercel rewrite) or app.html?app=appname (local testing)
 const slug = (new URLSearchParams(location.search).get("app") ||
   location.pathname.replace(/^\/|\/$|\.html$/g, "")).toLowerCase();
-// Apps that also have a browser version on Claude Roulette Lite (~/SloppyPixelRadio/Web)
-const WEB = { archiveroulette: "archive-roulette" };
+// Link text on Android/Mac pages of apps that also have a browser version
 const WEBTXT = { nl: "Probeer de HTML-webversie van deze app", en: "Try the HTML web version of this app", de: "Probiere die HTML-Webversion dieser App", fr: "Essaie la version web HTML de cette app", es: "Prueba la versión web HTML de esta app" };
 let last = null;
 function draw(apps, status, isErr) {
@@ -38,18 +37,21 @@ function draw(apps, status, isErr) {
   document.title = g.name + " · " + t("siteTitle");
   document.getElementById("title").textContent = g.name;
   document.getElementById("title").dataset.edit = g.slug + "|name";
-  const ic = document.getElementById("icon"); ic.onerror = () => { if (/\.svg$/.test(ic.src)) ic.src = ic.src.replace(/\.svg$/, ".png"); else ic.hidden = true; }; ic.onload = () => ic.hidden = false; ic.src = "/icons/" + g.slug + ".svg";
+  const ic = document.getElementById("icon"); ic.onerror = () => { if (/\.svg$/.test(ic.src)) ic.src = ic.src.replace(/\.svg$/, ".png"); else ic.hidden = true; }; ic.onload = () => ic.hidden = false; ic.src = "/icons/" + (g.base || g.slug) + ".svg";
   const l = g.files[0], older = g.files.slice(1);
   const v = f => f.version ? "v" + esc(f.version) : esc(f.name);
   const change = f => txt(g.changes[f.version]);
+  // HTML apps run in the browser: an Open button, no download, version line or release notes
+  const web = l.web, webApp = !web && apps.find(a => a.platform === "html" && a.base === g.base);
   page.innerHTML = `
     ${txt(g.short) || window.EDIT ? `<p class="about" style="margin:6px 0 0" data-edit="${g.slug}|short|${lang}">${esc(txt(g.short))}</p>` : ""}
-    <div class="meta">${v(l)} · ${onlineText(l.date)}</div>
-    <p style="margin:12px 0"><a class="dl" href="${esc(l.url)}" download>↓ ${tt("download")} ${v(l)} · ${mb(l.size)}</a></p>
-    ${WEB[g.slug] ? `<p style="margin:0 0 12px"><a href="/web/${WEB[g.slug]}/">🌐 ${WEBTXT[lang] || WEBTXT.en}</a></p>` : ""}
+    ${web ? "" : `<div class="meta">${v(l)} · ${onlineText(l.date)}</div>`}
+    <p style="margin:12px 0">${web ? `<a class="dl" href="${esc(l.url)}">↗ ${tt("open")}</a>`
+      : `<a class="dl" href="${esc(l.url)}" download>↓ ${tt("download")} ${v(l)} · ${mb(l.size)}</a>`}</p>
+    ${webApp ? `<p style="margin:0 0 12px"><a href="${esc(webApp.files[0].url)}">🌐 ${WEBTXT[lang] || WEBTXT.en}</a></p>` : ""}
     ${txt(g.about) || window.EDIT ? `<h2>${tt("about")}</h2><p class="about" data-edit="${g.slug}|about|${lang}">${esc(txt(g.about))}</p>` : ""}
     <div id="shots" class="shots"></div>
-    ${change(l) || window.EDIT ? `<h2>${tt("whatsNew")} (${v(l)})</h2><p class="changes" data-edit="${g.slug}|changes:${l.version}|${lang}">${esc(change(l))}</p>` : ""}
+    ${!web && (change(l) || window.EDIT) ? `<h2>${tt("whatsNew")} (${v(l)})</h2><p class="changes" data-edit="${g.slug}|changes:${l.version}|${lang}">${esc(change(l))}</p>` : ""}
     ${older.length ? `<details style="margin-top:20px"><summary>${tt("older")} (${older.length})</summary><ul class="vlist">${older.map(f =>
       `<li><div class="vrow"><a href="${esc(f.url)}" download>${v(f)}</a><span>${onlineText(f.date)} · ${mb(f.size)}</span></div>
        ${change(f) ? `<p>${esc(change(f))}</p>` : ""}</li>`).join("")}</ul></details>` : ""}`;

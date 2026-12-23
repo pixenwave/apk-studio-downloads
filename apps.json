@@ -1123,6 +1123,10 @@
         "1.4.0": {
           "en": "Five new games: Backgammon, Mastermind, Go, Chess and Draughts. Pool: pull a spring and let go to shoot. Patience: only winnable deals, a warning at a dead end, Undo counts as a turn and Auto is a switch",
           "nl": "Vijf nieuwe spellen: backgammon, mastermind, go, schaken en dammen. Pool: trek aan de veer en laat los om te stoten. Patience: alleen winbare potjes, een melding als je vastzit, ongedaan maken telt als een zet en Auto is een schakelaar"
+        },
+        "1.4.1": {
+          "en": "All twelve games have newly drawn icons on the home screen, in one style",
+          "nl": "Alle twaalf spellen hebben nieuw getekende icoontjes op het beginscherm, in één stijl"
         }
       }
     },

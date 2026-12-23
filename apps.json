@@ -439,6 +439,13 @@
           "de": "erste Version",
           "fr": "première version",
           "es": "primera versión"
+        },
+        "1.2.0": {
+          "nl": "Schets: zwevende kleurkiezer, gereedschap in groepen, pendruk, dobbelsteen, tintschuif en een rustende handpalm tekent niet meer",
+          "en": "Sketch: floating colour picker, grouped tools, pen pressure, dice, hue slider and a resting palm no longer draws",
+          "de": "Skizze: schwebender Farbwähler, gruppierte Werkzeuge, Stiftdruck, Würfel, Farbtonregler und die ruhende Hand zeichnet nicht mehr",
+          "fr": "Croquis : sélecteur de couleurs flottant, outils groupés, pression du stylet, dé, curseur de teinte et la paume posée ne dessine plus",
+          "es": "Boceto: selector de color flotante, herramientas agrupadas, presión del lápiz, dado, control de tono y la mano apoyada ya no dibuja"
         }
       }
     },
@@ -460,6 +467,13 @@
           "de": "erste Version",
           "fr": "première version",
           "es": "primera versión"
+        },
+        "1.2.0": {
+          "nl": "Pixelblok: zwevende kleurkiezer, gereedschap in groepen, pendruk, dobbelen, tintschuif en plaatjes openen",
+          "en": "Pixel Pad: floating colour picker, grouped tools, pen pressure, dice, hue slider and opening pictures",
+          "de": "Pixelblock: schwebender Farbwähler, gruppierte Werkzeuge, Stiftdruck, Würfel, Farbtonregler und Bilder öffnen",
+          "fr": "Pixel Pad : sélecteur de couleurs flottant, outils groupés, pression du stylet, dé, curseur de teinte et ouverture d’images",
+          "es": "Pixel Pad: selector de color flotante, herramientas agrupadas, presión del lápiz, dado, control de tono y abrir imágenes"
         }
       }
     },
@@ -904,6 +918,10 @@
         "1.0.0": {
           "nl": "eerste versie",
           "en": "first release"
+        },
+        "1.2.0": {
+          "nl": "nieuw: zwevende kleurkiezer, gereedschap in groepen, pendruk, dobbelen, tintschuif en plaatjes openen om op te tekenen",
+          "en": "new: floating colour picker, grouped tools, pen pressure, dice, hue slider and opening pictures to draw on"
         }
       }
     },
@@ -1418,8 +1436,8 @@
       "match": "^Blackbook-",
       "group": "compose",
       "short": {
-        "nl": "Inkwell en Nib in één tekenboek voor de S Pen: natte inkt op 16 papiersoorten en 244 kwasten, van kalligrafiepennen, gespleten en verloopkwasten tot oude letters, graffiti, chroom, digitaal en led-stippen, met een kwastenroulette, stickers, je eigen plaatjes en met één tik naar Telegram.",
-        "en": "Inkwell and Nib in one drawing book for the S Pen: wet ink on 16 papers and 244 brushes, from calligraphy pens, split and gradient brushes to old lettering, graffiti, chrome, digital and LED dots, with a brush roulette, stickers, your own pictures and one-tap sending to Telegram."
+        "nl": "Inkwell en Nib in één tekenboek voor de S Pen: natte inkt op 16 papiersoorten en meer dan 800 kwasten, van kalligrafiepennen, gespleten en verloopkwasten tot oude letters, graffiti, chroom, vlechtwerk, highlights, digitaal en led-stippen, met een kwastenroulette, stickers, je eigen plaatjes en met één tik naar Telegram.",
+        "en": "Inkwell and Nib in one drawing book for the S Pen: wet ink on 16 papers and over 800 brushes, from calligraphy pens, split and gradient brushes to old lettering, graffiti, chrome, weaves, highlights, digital and LED dots, with a brush roulette, stickers, your own pictures and one-tap sending to Telegram."
       },
       "changes": {
         "1.0.0": {
@@ -1429,6 +1447,10 @@
         "1.1.0": {
           "en": "new: 244 brushes with a searchable library and brush roulette, stickers, and one tap to Telegram for the artwork or the whole screen",
           "nl": "nieuw: 244 kwasten met een doorzoekbare bibliotheek en kwastenroulette, stickers, en met één tik je werk of het hele scherm naar Telegram"
+        },
+        "1.2.0": {
+          "en": "new: own-look buttons, weave and highlight brushes, more graffiti, mixed chrome and gradients, and your art as a still image",
+          "nl": "nieuw: eigen knoppen, vlecht- en highlightkwasten, meer graffiti, gemengd chroom en verlopen, en je werk als los plaatje"
         }
       }
     }

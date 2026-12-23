@@ -1131,13 +1131,17 @@
       "match": "^Mashcade-",
       "group": "play",
       "short": {
-        "nl": "Vier eigen crossover-arcadespellen: vallende blokken met een doolhofjacht, een worm met bommen, blokken stukkaatsen met vallende blokken en invaders met bubbels.",
-        "en": "Four original crossover arcade games: falling blocks meet a maze chase, a worm meets bombs, a brick breaker meets falling blocks and invaders meet bubbles."
+        "nl": "Vier eigen crossover-arcadespellen: een worm over een verborgen mijnenveld, een flipperkast vol aliens, blokken stukkaatsen met vallende blokken en invaders met bubbels.",
+        "en": "Four original crossover arcade games: a worm over a hidden minefield, a pinball table full of aliens, a brick breaker that meets falling blocks and invaders that meet bubbles."
       },
       "changes": {
         "1.0.0": {
           "en": "new: four mashed-up arcade games",
           "nl": "nieuw: vier gemixte arcadespellen"
+        },
+        "1.1.0": {
+          "en": "new: Sweeper Worm (minesweeper × crawler) and Flipper Fleet (pinball × invaders); Mole Masonry and Fuse Worm removed",
+          "nl": "nieuw: Sweeper Worm (mijnenveger × worm) en Flipper Fleet (flipperkast × invaders); Mole Masonry en Fuse Worm verwijderd"
         }
       }
     },

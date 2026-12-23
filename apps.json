@@ -1084,8 +1084,8 @@
       "match": "^PocketTable-",
       "group": "play",
       "short": {
-        "nl": "Zeven tafelspellen, offline en zonder reclame: sudoku, mijnenveger, nonogram, vijf dobbelstenen, patience, pool en stenen-rummy. Elk spel onthoudt waar je was.",
-        "en": "Seven table games, offline and without ads: Sudoku, Minesweeper, Nonogram, Five Dice, Patience, Pool and Tile Rummy. Every game keeps its place."
+        "nl": "Twaalf tafelspellen, offline en zonder reclame: sudoku, mijnenveger, nonogram, vijf dobbelstenen, patience, pool, stenen-rummy, backgammon, mastermind, go, schaken en dammen. Elk spel onthoudt waar je was.",
+        "en": "Twelve table games, offline and without ads: Sudoku, Minesweeper, Nonogram, Five Dice, Patience, Pool, Tile Rummy, Backgammon, Mastermind, Go, Chess and Draughts. Every game keeps its place."
       },
       "changes": {
         "1.0.0": {
@@ -1119,6 +1119,10 @@
         "1.3.2": {
           "en": "Pool (9-ball): smarter Suggest: built from real pocket lines, always potting when possible, most balls first, best cue-ball position next; with ball in hand it also picks where to put the cue ball",
           "nl": "Pool (9-ball): slimmere Suggest: gebouwd op echte pocketlijnen, pot altijd een bal als het kan, de meeste ballen eerst, daarna de beste plek voor het wit; bij ball in hand kiest hij ook waar het wit komt"
+        },
+        "1.4.0": {
+          "en": "Five new games: Backgammon, Mastermind, Go, Chess and Draughts. Pool: pull a spring and let go to shoot. Patience: only winnable deals, a warning at a dead end, Undo counts as a turn and Auto is a switch",
+          "nl": "Vijf nieuwe spellen: backgammon, mastermind, go, schaken en dammen. Pool: trek aan de veer en laat los om te stoten. Patience: alleen winbare potjes, een melding als je vastzit, ongedaan maken telt als een zet en Auto is een schakelaar"
         }
       }
     },

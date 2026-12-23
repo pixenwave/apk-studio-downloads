@@ -129,13 +129,6 @@
           "fr": "nuage d'apps · Surprise · grille · liste · tout mettre à jour",
           "es": "nube de apps · Sorpresa · cuadrícula · lista · actualizar todo"
         },
-        "1.2.4": {
-          "nl": "SloppyPixelRadio Poster (Android)",
-          "en": "SloppyPixelRadio Poster (Android)",
-          "de": "SloppyPixelRadio Poster (Android)",
-          "fr": "SloppyPixelRadio Poster (Android)",
-          "es": "SloppyPixelRadio Poster (Android)"
-        },
         "1.2.5": {
           "nl": "RADROUL",
           "en": "RADROUL",
@@ -788,21 +781,6 @@
         "en": "Square noise images computed straight from numbers: 13 methods, every seed gives one fixed image. With the 116 original samples. (Formerly Rekenruis.)"
       },
       "group": "glitch"
-    },
-    "sloppypixelradioposter": {
-      "name": "SloppyPixelRadio Poster",
-      "match": "^SloppyPixelRadioPoster-",
-      "short": {
-        "nl": "Post beelden met bijschrift op schema in een Telegram-chat of -kanaal, zonder bot: op de Mac door de Telegram-app te bedienen zoals iemand aan het toetsenbord, op Android via je eigen Telegram-app (Poster tikt op Verstuur, of jij vanuit een melding).",
-        "en": "Posts pictures with captions to a Telegram chat or channel on a schedule, no bot: on the Mac by driving the Telegram app like a person at the keyboard, on Android through your own Telegram app (Poster taps Send, or you do from a notification)."
-      },
-      "group": "player",
-      "changes": {
-        "0.3": {
-          "en": "posts can no longer land in Saved Messages by accident; a new button uses the chat that is open in Telegram",
-          "nl": "berichten kunnen niet meer per ongeluk in Opgeslagen berichten belanden; een nieuwe knop gebruikt de chat die open staat in Telegram"
-        }
-      }
     },
     "radroul": {
       "name": "RADROUL",

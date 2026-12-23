@@ -1414,13 +1414,17 @@
       "match": "^Blackbook-",
       "group": "compose",
       "short": {
-        "nl": "Inkwell en Nib in één tekenboek voor de S Pen: natte inkt op 16 papiersoorten, 77 kalligrafiepennen, chroom- en graffitikwasten, een verfemmer die vult met de textuur van je kwast, tekenen op je eigen plaatjes en dobbelstenen voor kleur, dikte, hoek en stijl.",
-        "en": "Inkwell and Nib in one drawing book for the S Pen: wet ink on 16 papers, 77 calligraphy pens, chrome and graffiti brushes, a paint bucket that fills with the brush's texture, drawing on your own pictures, and dice for colour, size, angle and style."
+        "nl": "Inkwell en Nib in één tekenboek voor de S Pen: natte inkt op 16 papiersoorten en 244 kwasten, van kalligrafiepennen, gespleten en verloopkwasten tot oude letters, graffiti, chroom, digitaal en led-stippen, met een kwastenroulette, stickers, je eigen plaatjes en met één tik naar Telegram.",
+        "en": "Inkwell and Nib in one drawing book for the S Pen: wet ink on 16 papers and 244 brushes, from calligraphy pens, split and gradient brushes to old lettering, graffiti, chrome, digital and LED dots, with a brush roulette, stickers, your own pictures and one-tap sending to Telegram."
       },
       "changes": {
         "1.0.0": {
           "en": "new: Inkwell and Nib in one app, with chrome and graffiti brushes, a textured paint bucket and drawing on your own pictures",
           "nl": "nieuw: Inkwell en Nib in één app, met chroom- en graffitikwasten, een verfemmer met textuur en tekenen op eigen plaatjes"
+        },
+        "1.1.0": {
+          "en": "new: 244 brushes with a searchable library and brush roulette, stickers, and one tap to Telegram for the artwork or the whole screen",
+          "nl": "nieuw: 244 kwasten met een doorzoekbare bibliotheek en kwastenroulette, stickers, en met één tik je werk of het hele scherm naar Telegram"
         }
       }
     }

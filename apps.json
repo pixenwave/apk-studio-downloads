@@ -1155,8 +1155,8 @@
       "match": "^Mashcade-",
       "group": "play",
       "short": {
-        "nl": "Vier eigen crossover-arcadespellen: een worm over een verborgen mijnenveld, een flipperkast vol aliens, blokken stukkaatsen met vallende blokken en invaders met bubbels.",
-        "en": "Four original crossover arcade games: a worm over a hidden minefield, a pinball table full of aliens, a brick breaker that meets falling blocks and invaders that meet bubbles."
+        "nl": "Acht eigen arcade-mashes: een worm over een mijnenveld, een flipperkast vol aliens, match-3 met een slang, een kraanlander, een pong-kernbewaker, een oversteekspel met vallende blokken, blokken stukkaatsen en bubbel-invaders.",
+        "en": "Eight original arcade mash-ups: a worm over a minefield, a pinball table full of aliens, match-3 with a snake, a crane lander, a pong core guard, a frog crossing game with falling blocks, a brick breaker and bubble invaders."
       },
       "changes": {
         "1.0.0": {
@@ -1166,6 +1166,10 @@
         "1.1.0": {
           "en": "new: Sweeper Worm (minesweeper × crawler) and Flipper Fleet (pinball × invaders); Mole Masonry and Fuse Worm removed",
           "nl": "nieuw: Sweeper Worm (mijnenveger × worm) en Flipper Fleet (flipperkast × invaders); Mole Masonry en Fuse Worm verwijderd"
+        },
+        "1.2.0": {
+          "en": "new: Gem Serpent, Crane Lander, Core Guard and Block Hopper (eight games now)",
+          "nl": "nieuw: Gem Serpent, Crane Lander, Core Guard en Block Hopper (nu acht spellen)"
         }
       }
     },

@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.3.1",
+        "version": "1.3.2",
         "apps": [
           "Playground",
           "Playverse",
@@ -101,7 +101,8 @@
           "Cutout Roulette",
           "Softcopy",
           "Dub Box",
-          "Dub Decks"
+          "Dub Decks",
+          "Blackbook"
         ]
       },
       "about": {
@@ -287,6 +288,13 @@
           "de": "App-Symbole werden nicht mehr abgeschnitten",
           "fr": "les icônes des apps ne sont plus coupées",
           "es": "los iconos de las apps ya no salen cortados"
+        },
+        "1.3.2": {
+          "nl": "Blackbook",
+          "en": "Blackbook",
+          "de": "Blackbook",
+          "fr": "Blackbook",
+          "es": "Blackbook"
         }
       }
     },
@@ -1400,6 +1408,21 @@
         "en": "Art for a 64x16 iPixel LED matrix over Bluetooth: draw, write and animate pixel for pixel, pick from a library of signs, animations and graffiti, run playlists from the panel, and show pictures, a web page, your screen or a camera."
       },
       "group": "toys"
+    },
+    "blackbook": {
+      "name": "Blackbook",
+      "match": "^Blackbook-",
+      "group": "compose",
+      "short": {
+        "nl": "Inkwell en Nib in één tekenboek voor de S Pen: natte inkt op 16 papiersoorten, 77 kalligrafiepennen, chroom- en graffitikwasten, een verfemmer die vult met de textuur van je kwast, tekenen op je eigen plaatjes en dobbelstenen voor kleur, dikte, hoek en stijl.",
+        "en": "Inkwell and Nib in one drawing book for the S Pen: wet ink on 16 papers, 77 calligraphy pens, chrome and graffiti brushes, a paint bucket that fills with the brush's texture, drawing on your own pictures, and dice for colour, size, angle and style."
+      },
+      "changes": {
+        "1.0.0": {
+          "en": "new: Inkwell and Nib in one app, with chrome and graffiti brushes, a textured paint bucket and drawing on your own pictures",
+          "nl": "nieuw: Inkwell en Nib in één app, met chroom- en graffitikwasten, een verfemmer met textuur en tekenen op eigen plaatjes"
+        }
+      }
     }
   },
   "groups": {

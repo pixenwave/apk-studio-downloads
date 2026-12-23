@@ -1125,6 +1125,10 @@
         "1.4.1": {
           "en": "All twelve games have newly drawn icons on the home screen, in one style",
           "nl": "Alle twaalf spellen hebben nieuw getekende icoontjes op het beginscherm, in één stijl"
+        },
+        "1.5.0": {
+          "en": "From playtesting: Tile Rummy lights up what you can do and shows the winner, Pool aims with a tap and has a push spring, Sudoku greys out finished numbers",
+          "nl": "Na het spelen: stenen-rummy licht op wat je kunt doen en toont de winnaar, pool richt je met een tik en heeft een duwveer, sudoku maakt volle cijfers grijs"
         }
       }
     },

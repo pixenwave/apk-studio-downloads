@@ -1478,6 +1478,15 @@
         "en": "Makes pictures lighter and, when you want, smaller or bigger, all in one window: repack JPEG and PNG without changing a pixel, squeeze to a quality or a maximum file size, reduce PNG colours, write HEIC or AVIF and resize with the techniques of Upscale Roulette. Your originals stay untouched unless you choose to replace them."
       },
       "group": "archive"
+    },
+    "spacequilt": {
+      "name": "Space Quilt – File and Folder Sizes Visualized",
+      "match": "^SpaceQuilt-",
+      "short": {
+        "nl": "Zie waar je schijfruimte is gebleven: een treemap van elk bestand en elke map op grootte, voor elke schijf of map, met bestandstypes, lijsten, Toon in Finder en Naar Prullenmand. De index wordt bewaard, dus de volgende keer gaat het snel. Het onderdeel Dubbelen vindt bestanden met precies dezelfde inhoud in meerdere mappen en schijven, toont ze per groep en per map en verplaatst de extra kopieën naar de Prullenmand, waarbij altijd één exemplaar blijft.",
+        "en": "See where your disk space went: a treemap of every file and folder by size, for any disk or folder, with file types, lists, Reveal in Finder and Move to Trash. It saves its index, so the next look is quick. The Duplicates section finds files with exactly the same contents across several folders and disks, shows them per group and per folder, and moves the extra copies to the Trash while one copy always stays."
+      },
+      "group": "archive"
     }
   },
   "groups": {

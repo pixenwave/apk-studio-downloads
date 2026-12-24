@@ -959,10 +959,16 @@
       "name": "scrollOP",
       "match": "^scrollOP-",
       "short": {
-        "nl": "Op-art uit je eigen beeld: lijnen die meebuigen met het licht en dikker worden in het donker, zes patronen, 17 sliders, live scrollen en GIF-lussen.",
-        "en": "Op-art from your own image: lines that bend with the light and thicken in the dark, six patterns, 17 sliders, live scrolling and GIF loops."
+        "nl": "Op-art uit je eigen beeld: lijnen die meebuigen met het licht en dikker worden in het donker, zes patronen, 15 sliders, live scrollen en GIF-lussen.",
+        "en": "Op-art from your own image: lines that bend with the light and thicken in the dark, six patterns, 15 sliders, live scrolling and GIF loops."
       },
-      "group": "glitch"
+      "group": "glitch",
+      "changes": {
+        "1.0.0": {
+          "en": "new on Android: the op-art filter of the Mac app, with Spin from your photos or a folder, live scrolling and seamless GIF loops",
+          "nl": "nieuw op Android: het op-artfilter van de Mac-app, met Draai uit je foto's of een map, live scrollen en naadloze GIF-lussen"
+        }
+      }
     },
     "collageroulettebaobapp": {
       "name": "Collage Roulette BAOBAPP",

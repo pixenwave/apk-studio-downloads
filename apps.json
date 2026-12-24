@@ -1469,6 +1469,15 @@
         "nl": "Kunst voor een 64x16 iPixel-ledmatrix via Bluetooth: tekenen, schrijven en animeren pixel voor pixel, kiezen uit een bibliotheek met borden, animaties en graffiti, afspeellijsten vanaf het paneel, en beelden, een webpagina, je scherm of een camera tonen.",
         "en": "Art for a 64x16 iPixel LED matrix over Bluetooth: draw, write and animate pixel for pixel, pick from a library of signs, animations and graffiti, run playlists from the panel, and show pictures, a web page, your screen or a camera."
       }
+    },
+    "squashandstretch": {
+      "name": "Squash and Stretch",
+      "match": "^SquashAndStretch-",
+      "short": {
+        "nl": "Maakt beelden lichter en, als je wilt, kleiner of groter, alles in één venster: JPEG en PNG opnieuw inpakken zonder een pixel te veranderen, persen tot een kwaliteit of maximale bestandsgrootte, PNG-kleuren verminderen, HEIC of AVIF schrijven en schalen met de technieken van Upscale Roulette. Je originelen blijven ongemoeid tenzij je ze wilt vervangen.",
+        "en": "Makes pictures lighter and, when you want, smaller or bigger, all in one window: repack JPEG and PNG without changing a pixel, squeeze to a quality or a maximum file size, reduce PNG colours, write HEIC or AVIF and resize with the techniques of Upscale Roulette. Your originals stay untouched unless you choose to replace them."
+      },
+      "group": "archive"
     }
   },
   "groups": {

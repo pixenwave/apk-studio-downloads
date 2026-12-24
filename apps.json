@@ -1400,10 +1400,16 @@
       "name": "Scanner",
       "match": "^Scanner-",
       "short": {
-        "nl": "Scant met een usb-flatbedscanner op een Apple-silicon-Mac via de open SANE-drivers (gemaakt voor de Canon CanoScan LiDE 110, waar Canon geen M1-driver voor heeft): voorbeeld van het glas, kader slepen, kleur of grijs, resolutie en formaat. Vereist sane-backends (brew install sane-backends).",
-        "en": "Scans with a USB flatbed scanner on an Apple-silicon Mac through the open-source SANE drivers (made for the Canon CanoScan LiDE 110, which has no M1 driver from Canon): preview the glass, drag a box, choose colour or grey, resolution and format. Needs sane-backends (brew install sane-backends)."
+        "nl": "Scant op een Apple-silicon-Mac met een wifi-scanner of -printer via AirScan (geprobeerd met een HP Photosmart 5520, niets extra te installeren) of met een usb-flatbedscanner via de open SANE-drivers (gemaakt voor de Canon CanoScan LiDE 110, waar Canon geen M1-driver voor heeft; vereist brew install sane-backends): voorbeeld van het glas, kader slepen, kleur of grijs, resolutie en formaat.",
+        "en": "Scans on an Apple-silicon Mac with a Wi-Fi scanner or printer over AirScan (tried with an HP Photosmart 5520, nothing extra to install) or with a USB flatbed scanner through the open-source SANE drivers (made for the Canon CanoScan LiDE 110, which has no M1 driver from Canon; needs brew install sane-backends): preview the glass, drag a box, choose colour or grey, resolution and format."
       },
-      "group": "archive"
+      "group": "archive",
+      "changes": {
+        "1.2": {
+          "en": "new: Wi-Fi scanners (AirScan) and Add scanner…; fixed scanning right after a preview on the Canon",
+          "nl": "nieuw: wifi-scanners (AirScan) en Scanner toevoegen…; scannen direct na een voorbeeld werkt nu op de Canon"
+        }
+      }
     },
     "freethepixelsroulette": {
       "name": "Free the Pixels! Roulette",
@@ -1427,10 +1433,16 @@
       "name": "Bottom Bar",
       "match": "^BottomBar-",
       "short": {
-        "nl": "Een aanraakbalk onder aan het scherm voor je browser (Brave, Chrome, Edge, Safari): terug, vooruit, herladen, adresbalk, tabs, zoom en scrollen, binnen duimbereik op een hoog aanraakscherm. Hij pakt nooit de focus van de browser af.",
-        "en": "A touch toolbar at the bottom of the screen for your browser (Brave, Chrome, Edge, Safari): back, forward, reload, address bar, tabs, zoom and scroll, within thumb reach on a tall touchscreen. It never takes focus away from the browser."
+        "nl": "Een aanraakbalk voor je browser onder aan een Mac-touchscreen, met de touchscreendriver ingebouwd: terug, vooruit, herladen, adresbalk, tabs, zoom en scrollen binnen duimbereik, en het scherm werkt als een tablet (scrollen met één vinger, met vaart), trackpad, muis of tekenvlak. Gemaakt voor de Lenovo ThinkVision 28.",
+        "en": "A touch toolbar for your browser at the bottom of a Mac touchscreen, with the touchscreen driver built in: back, forward, reload, address bar, tabs, zoom and scroll within thumb reach, and the screen works like a tablet (one-finger scrolling with momentum), a trackpad, a mouse or a drawing surface. Made for the Lenovo ThinkVision 28."
       },
-      "group": "player"
+      "group": "player",
+      "changes": {
+        "2.4": {
+          "en": "new: the touchscreen driver is built in, so touch and toolbar are one app",
+          "nl": "nieuw: de touchscreendriver is ingebouwd, dus aanraken en balk zijn één app"
+        }
+      }
     },
     "matrixroulette": {
       "name": "Matrix Roulette",
@@ -1444,6 +1456,10 @@
         "1.0.0": {
           "en": "new: Matrix Roulette for Samsung tablets with an S Pen",
           "nl": "nieuw: Matrix Roulette voor Samsung-tablets met S Pen"
+        },
+        "0.16": {
+          "en": "new: colour picker, pen pressure, dice and hue slider; the Library is split into Signs, Pictures, Wildstyle and My templates",
+          "nl": "nieuw: kleurkiezer, pendruk, dobbelsteen en tintschuif; de Bibliotheek is verdeeld in Borden, Plaatjes, Wildstyle en Mijn sjablonen"
         }
       }
     },

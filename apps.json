@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.3.2",
+        "version": "1.3.3",
         "apps": [
           "Playground",
           "Playverse",
@@ -102,7 +102,8 @@
           "Softcopy",
           "Dub Box",
           "Dub Decks",
-          "Blackbook"
+          "Blackbook",
+          "Matrix Roulette"
         ]
       },
       "about": {
@@ -295,6 +296,13 @@
           "de": "Blackbook",
           "fr": "Blackbook",
           "es": "Blackbook"
+        },
+        "1.3.3": {
+          "nl": "Matrix Roulette",
+          "en": "Matrix Roulette",
+          "de": "Matrix Roulette",
+          "fr": "Matrix Roulette",
+          "es": "Matrix Roulette"
         }
       }
     },
@@ -1430,10 +1438,16 @@
       "name": "Matrix Roulette",
       "match": "^MatrixRoulette-",
       "short": {
-        "nl": "Kunst voor een 64x16 iPixel-ledmatrix via Bluetooth: tekenen, schrijven en animeren pixel voor pixel, kiezen uit een bibliotheek met borden, animaties en graffiti, afspeellijsten vanaf het paneel, en beelden, een webpagina, je scherm of een camera tonen.",
-        "en": "Art for a 64x16 iPixel LED matrix over Bluetooth: draw, write and animate pixel for pixel, pick from a library of signs, animations and graffiti, run playlists from the panel, and show pictures, a web page, your screen or a camera."
+        "nl": "Kunst voor een 64x16 iPixel-ledmatrix via Bluetooth, voor Samsung-tablets met S Pen: teken met pendruk, schrijf, kies borden en graffiti, toon plaatjes en geluid en speel afspeellijsten vanaf het paneel.",
+        "en": "Art for a 64x16 iPixel LED matrix over Bluetooth, made for Samsung tablets with an S Pen: draw with pen pressure, write, pick signs and graffiti, show pictures and sound, and run playlists from the panel."
       },
-      "group": "toys"
+      "group": "toys",
+      "changes": {
+        "1.0.0": {
+          "en": "new: Matrix Roulette for Samsung tablets with an S Pen",
+          "nl": "nieuw: Matrix Roulette voor Samsung-tablets met S Pen"
+        }
+      }
     },
     "blackbook": {
       "name": "Blackbook",
@@ -1456,6 +1470,12 @@
           "en": "new: own-look buttons, weave and highlight brushes, more graffiti, mixed chrome and gradients, and your art as a still image",
           "nl": "nieuw: eigen knoppen, vlecht- en highlightkwasten, meer graffiti, gemengd chroom en verlopen, en je werk als los plaatje"
         }
+      }
+    },
+    "matrixroulette-mac": {
+      "short": {
+        "nl": "Kunst voor een 64x16 iPixel-ledmatrix via Bluetooth: tekenen, schrijven en animeren pixel voor pixel, kiezen uit een bibliotheek met borden, animaties en graffiti, afspeellijsten vanaf het paneel, en beelden, een webpagina, je scherm of een camera tonen.",
+        "en": "Art for a 64x16 iPixel LED matrix over Bluetooth: draw, write and animate pixel for pixel, pick from a library of signs, animations and graffiti, run playlists from the panel, and show pictures, a web page, your screen or a camera."
       }
     }
   },

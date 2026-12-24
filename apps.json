@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.3.4",
+        "version": "1.3.5",
         "apps": [
           "Playground",
           "Playverse",
@@ -73,7 +73,6 @@
           "Movements",
           "FilePlayer 2",
           "Crop Studio",
-          "Crop Studio Next",
           "ArchiveRoulette",
           "Claude Roulette IRL",
           "ApprianPickett",
@@ -310,6 +309,13 @@
           "de": "Hinweis, wenn Hangar selbst ein Update hat · liest alle Releases",
           "fr": "fenêtre quand Hangar a lui-même une mise à jour · lit toutes les releases",
           "es": "aviso cuando Hangar tiene una actualización · lee todas las releases"
+        },
+        "1.3.5": {
+          "nl": "Crop Studio Next is met pensioen · het originele Crop Studio blijft",
+          "en": "Crop Studio Next retired · the original Crop Studio stays",
+          "de": "Crop Studio Next ist eingestellt · das originale Crop Studio bleibt",
+          "fr": "Crop Studio Next est retiré · le Crop Studio original reste",
+          "es": "Crop Studio Next se retira · el Crop Studio original se queda"
         }
       }
     },
@@ -358,27 +364,6 @@
         "de": "Der originale FilePlayer 2.",
         "fr": "Le FilePlayer 2 original.",
         "es": "El FilePlayer 2 original."
-      }
-    },
-    "cropstudio-next": {
-      "name": "Crop Studio Next",
-      "match": "^CropStudio-v2\\.([7-9]|\\d\\d)",
-      "group": "compose",
-      "short": {
-        "nl": "Bijsnijden, draaien, exporteren.",
-        "en": "Crop, rotate, export.",
-        "de": "Zuschneiden, drehen, exportieren.",
-        "fr": "Recadrer, pivoter, exporter.",
-        "es": "Recortar, girar, exportar."
-      },
-      "changes": {
-        "2.8.0": {
-          "nl": "Telegram-knop · screenshot delen",
-          "en": "Telegram button · share screenshot",
-          "de": "Telegram-Button · Screenshot teilen",
-          "fr": "bouton Telegram · partager capture",
-          "es": "botón Telegram · compartir captura"
-        }
       }
     },
     "cropstudio": {
@@ -1594,7 +1579,6 @@
       "movements2",
       "playground",
       "playverse",
-      "cropstudio-next",
       "apprianpickett",
       "neoncade",
       "anvil",
@@ -1662,10 +1646,6 @@
         2
       ],
       "playverse": [
-        1,
-        2
-      ],
-      "cropstudio-next": [
         1,
         2
       ],

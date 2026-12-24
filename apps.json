@@ -1493,6 +1493,15 @@
         "en": "See where your disk space went: a treemap of every file and folder by size, for any disk or folder, with file types, lists, Reveal in Finder and Move to Trash. It saves its index, so the next look is quick. The Duplicates section finds files with exactly the same contents across several folders and disks, shows them per group and per folder, and moves the extra copies to the Trash while one copy always stays."
       },
       "group": "archive"
+    },
+    "pocketdrive": {
+      "name": "Pocket Drive",
+      "match": "^PocketDrive-",
+      "short": {
+        "nl": "Laat een Android-telefoon of -tablet als schijf op je Mac zien, via de usb-kabel. Niets te installeren op de telefoon en niets dat om je wachtwoord vraagt: aansluiten, ontgrendelen en kiezen voor bestandsoverdracht. De telefoon verschijnt in het appvenster en als schijf in Finder, zodat je bestanden in beide richtingen kunt slepen of vanuit elke app kunt openen. Kopiëren naar de telefoon, hernoemen en verwijderen staan uit tot je ze toestaat, per telefoon. Kopiëren vervangt nooit iets: een naam die al bestaat wordt \"naam (1)\", \"naam (2)\", en een kopie die niet compleet aankomt wordt weggegooid.",
+        "en": "Shows an Android phone or tablet as a drive on your Mac over the USB cable. Nothing to install on the phone and nothing that asks for your password: plug it in, unlock it and choose File transfer. The phone appears in the app window and as a drive in Finder, so you can drag files both ways or open them from any app. Copying to the phone, renaming and deleting stay off until you allow them, per phone. Copying never replaces anything: a name that is taken becomes \"name (1)\", \"name (2)\", and a copy that arrives incomplete is thrown away."
+      },
+      "group": "archive"
     }
   },
   "groups": {

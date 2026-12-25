@@ -61,7 +61,7 @@
       "name": "all pixenwave android apps Automatically update all apps with hangar.apk",
       "match": "^Hangar-",
       "defines": {
-        "version": "1.4.1",
+        "version": "1.4.2",
         "apps": [
           "Playground",
           "Playverse",
@@ -105,7 +105,8 @@
           "Matrix Roulette",
           "scrollOP",
           "Easel",
-          "Adversarial Patches"
+          "Adversarial Patches",
+          "drawOP"
         ]
       },
       "about": {
@@ -333,6 +334,13 @@
           "de": "Adversarial Patches neu · neues Symbol für Bug Lab",
           "fr": "Adversarial Patches ajouté · nouvelle icône pour Bug Lab",
           "es": "Adversarial Patches añadido · nuevo icono para Bug Lab"
+        },
+        "1.4.2": {
+          "nl": "drawOP erbij",
+          "en": "drawOP added",
+          "de": "drawOP neu",
+          "fr": "drawOP ajouté",
+          "es": "drawOP añadido"
         }
       }
     },

@@ -984,6 +984,10 @@
         "1.0.0": {
           "en": "new on Android: the op-art filter of the Mac app, with Spin from your photos or a folder, live scrolling and seamless GIF loops",
           "nl": "nieuw op Android: het op-artfilter van de Mac-app, met Draai uit je foto's of een map, live scrollen en naadloze GIF-lussen"
+        },
+        "1.1.0": {
+          "en": "GIFs keep fine lines sharp: new GIF size setting (Automatic, 720, 1080, 1600 or 2400 px) with the file size shown",
+          "nl": "GIF's houden fijne lijnen scherp: nieuwe instelling voor de GIF-grootte (Automatisch, 720, 1080, 1600 of 2400 px), met de bestandsgrootte erbij"
         }
       }
     },

@@ -1563,7 +1563,17 @@
         "nl": "Maakt van een Android-tablet of -telefoon een extra scherm, spiegel of tekentablet voor een Mac, met aanraking en pen (druk, kanteling, zweven, zijknop) terug naar de Mac. Via de USB-kabel of je eigen wifi, versleuteld, zonder server en zonder account. De Mac-app en de Android-app heten allebei Easel.",
         "en": "Turns an Android tablet or phone into an extra display, a mirror or a drawing tablet for a Mac, with touch and pen (pressure, tilt, hover, side button) going back to the Mac. Over the USB cable or your own Wi-Fi, encrypted, with no server and no account. The Mac app and the Android app are both called Easel."
       },
-      "group": "player"
+      "group": "player",
+      "changes": {
+        "0.5.0": {
+          "en": "the volume buttons change the Mac's volume while the device shows the Mac (with Easel 0.6 on the Mac); one card per Mac on the start screen",
+          "nl": "de volumeknoppen regelen het volume van de Mac zolang het apparaat de Mac toont (met Easel 0.6 op de Mac); één kaart per Mac op het startscherm"
+        },
+        "0.6": {
+          "en": "the volume buttons of your Android devices change the Mac's volume; each device can have its own display settings; closing the window keeps Easel in the menu bar",
+          "nl": "de volumeknoppen van je Android-apparaten regelen het volume van de Mac; elk apparaat kan eigen scherminstellingen krijgen; bij het sluiten van het venster blijft Easel in de menubalk"
+        }
+      }
     },
     "adversarialpatches": {
       "name": "Adversarial Patches",

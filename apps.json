@@ -1216,8 +1216,8 @@
       "match": "^BugLab-",
       "group": "play",
       "short": {
-        "nl": "36 insecten in 3D en als platte prent. Knijp om te zoomen, haal ze uit elkaar of bouw je eigen beest uit hun onderdelen.",
-        "en": "36 insects in 3D and as flat plates. Pinch to zoom, take them apart, or build your own bug from their parts."
+        "nl": "36 insecten in 3D, elk op een eigen kleurplaat. Zoom in tot op de facetogen, haal ze uit elkaar of bouw je eigen beest uit hun onderdelen.",
+        "en": "36 insects in 3D, each on its own colour plate. Zoom in to the eye facets, take them apart, or build your own bug from their parts."
       },
       "changes": {
         "1.0.0": {
@@ -1235,6 +1235,10 @@
         "1.3.0": {
           "en": "deeper zoom, sharper detail and much quieter names",
           "nl": "veel verder inzoomen, scherpere details en rustigere namen"
+        },
+        "2.0.0": {
+          "en": "completely new design, and all 36 insects modelled again",
+          "nl": "helemaal nieuw ontwerp, en alle 36 insecten opnieuw gemodelleerd"
         }
       }
     },

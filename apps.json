@@ -1176,6 +1176,10 @@
         "1.2.0": {
           "en": "new: Gem Serpent, Crane Lander, Core Guard and Block Hopper (eight games now)",
           "nl": "nieuw: Gem Serpent, Crane Lander, Core Guard en Block Hopper (nu acht spellen)"
+        },
+        "1.3.0": {
+          "en": "Sweeper Worm is half as fast, goes where you tap, loses one tail ball to a mine and can defuse mines with flags. Flipper Fleet has big flippers on both sides, several balls that are never lost, bomb crates, exploding invaders and more colour",
+          "nl": "Sweeper Worm is half zo snel, gaat waar je tikt, verliest bij een mijn één staartbal en kan mijnen ontmantelen met vlaggen. Flipper Fleet heeft grote flippers aan beide kanten, meerdere ballen die nooit verloren gaan, bomkisten, ontploffende invaders en meer kleur"
         }
       }
     },

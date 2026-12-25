@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="192" height="192">
+<rect x="18" y="18" width="72" height="72" rx="16" fill="#F5F5F0"/>
+<path fill="none" stroke="#0C0C0C" stroke-width="1.41" stroke-linecap="round" stroke-linejoin="round" d="M31,33 C45,33 45,31.2 54,31.2 C63,31.2 63,33 77,33"/>
+<path fill="none" stroke="#0C0C0C" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" d="M31,40 C45,40 45,36.9 54,36.9 C63,36.9 63,40 77,40"/>
+<path fill="none" stroke="#0C0C0C" stroke-width="3.04" stroke-linecap="round" stroke-linejoin="round" d="M31,47 C45,47 45,41.7 54,41.7 C63,41.7 63,47 77,47"/>
+<path fill="none" stroke="#0C0C0C" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" d="M31,54 C45,54 45,54 54,54 C63,54 63,54 77,54"/>
+<path fill="none" stroke="#0C0C0C" stroke-width="3.04" stroke-linecap="round" stroke-linejoin="round" d="M31,61 C45,61 45,66.3 54,66.3 C63,66.3 63,61 77,61"/>
+<path fill="none" stroke="#0C0C0C" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round" d="M31,68 C45,68 45,71.1 54,71.1 C63,71.1 63,68 77,68"/>
+<path fill="none" stroke="#0C0C0C" stroke-width="1.41" stroke-linecap="round" stroke-linejoin="round" d="M31,75 C45,75 45,76.8 54,76.8 C63,76.8 63,75 77,75"/>
+</svg>

@@ -1571,6 +1571,21 @@
           "nl": "nieuw op Android: een kunstproject dat adversarial patches laat groeien op je eigen foto's, met vijf stijlen, zes vormen, een keuze uit alle 1000 labels, Draai en een transparante PNG van de patch"
         }
       }
+    },
+    "drawop": {
+      "name": "drawOP",
+      "match": "^drawOP-",
+      "group": "compose",
+      "short": {
+        "nl": "Teken met de S Pen en je tekening wordt scrollOP-lijnkunst: lijnen die meebuigen met je streken en dik worden waar je tekent. Vier XY-vlakken, schermvullend, met één tik naar Telegram.",
+        "en": "Draw with the S Pen and your drawing becomes scrollOP line art: lines that bend round your strokes and grow thick where you draw. Four XY pads, full screen, one tap to Telegram."
+      },
+      "changes": {
+        "1.0.0": {
+          "en": "new: a drawing app based on scrollOP's lines, for the S Pen, with four XY pads and one-tap sending to Telegram",
+          "nl": "nieuw: een teken-app op basis van de lijnen van scrollOP, voor de S Pen, met vier XY-vlakken en met één tik naar Telegram"
+        }
+      }
     }
   },
   "groups": {

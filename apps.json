@@ -1522,6 +1522,15 @@
         "en": "Shows an Android phone or tablet as a drive on your Mac over the USB cable. Nothing to install on the phone and nothing that asks for your password: plug it in, unlock it and choose File transfer. The phone appears in the app window and as a drive in Finder, so you can drag files both ways or open them from any app. Copying to the phone, renaming and deleting stay off until you allow them, per phone. Copying never replaces anything: a name that is taken becomes \"name (1)\", \"name (2)\", and a copy that arrives incomplete is thrown away."
       },
       "group": "archive"
+    },
+    "easel": {
+      "name": "Easel",
+      "match": "^Easel-",
+      "short": {
+        "nl": "Maakt van een Android-tablet of -telefoon een extra scherm, spiegel of tekentablet voor een Mac, met aanraking en pen (druk, kanteling, zweven, zijknop) terug naar de Mac. Via de USB-kabel of je eigen wifi, versleuteld, zonder server en zonder account. De Mac-app en de Android-app heten allebei Easel.",
+        "en": "Turns an Android tablet or phone into an extra display, a mirror or a drawing tablet for a Mac, with touch and pen (pressure, tilt, hover, side button) going back to the Mac. Over the USB cable or your own Wi-Fi, encrypted, with no server and no account. The Mac app and the Android app are both called Easel."
+      },
+      "group": "player"
     }
   },
   "groups": {

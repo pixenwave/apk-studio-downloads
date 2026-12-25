@@ -1540,6 +1540,21 @@
         "en": "Turns an Android tablet or phone into an extra display, a mirror or a drawing tablet for a Mac, with touch and pen (pressure, tilt, hover, side button) going back to the Mac. Over the USB cable or your own Wi-Fi, encrypted, with no server and no account. The Mac app and the Android app are both called Easel."
       },
       "group": "player"
+    },
+    "adversarialpatches": {
+      "name": "Adversarial Patches",
+      "match": "^AdversarialPatches-",
+      "group": "glitch",
+      "short": {
+        "nl": "Kunstproject: leer een psychedelische patch een beeldclassifier te misleiden. Kies een foto en een label, druk op Trainen en zie het patroon groeien tot de AI een toaster ziet.",
+        "en": "Art project: teach a psychedelic patch to fool an image classifier. Pick a photo and a label, press Train and watch the pattern grow until the AI sees a toaster."
+      },
+      "changes": {
+        "1.0.0": {
+          "en": "new on Android: an art project that grows adversarial patches on your own photos, with five styles, six shapes, a chooser for all 1000 labels, Spin and a transparent PNG of the patch",
+          "nl": "nieuw op Android: een kunstproject dat adversarial patches laat groeien op je eigen foto's, met vijf stijlen, zes vormen, een keuze uit alle 1000 labels, Draai en een transparante PNG van de patch"
+        }
+      }
     }
   },
   "groups": {

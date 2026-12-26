@@ -1263,6 +1263,10 @@
         "2.0.1": {
           "en": "much smoother, and no longer gets stuck after Names or taking apart",
           "nl": "veel vloeiender, en loopt niet meer vast bij Names of het uit elkaar halen"
+        },
+        "2.0.2": {
+          "en": "smoother turning, a faster wall, and sharp while moving on 60 Hz screens",
+          "nl": "draait vloeiender, de muur reageert sneller, en op een 60 Hz-scherm blijft bewegend beeld scherp"
         }
       }
     },

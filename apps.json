@@ -1259,6 +1259,10 @@
         "2.0.0": {
           "en": "completely new design, and all 36 insects modelled again",
           "nl": "helemaal nieuw ontwerp, en alle 36 insecten opnieuw gemodelleerd"
+        },
+        "2.0.1": {
+          "en": "much smoother, and no longer gets stuck after Names or taking apart",
+          "nl": "veel vloeiender, en loopt niet meer vast bij Names of het uit elkaar halen"
         }
       }
     },

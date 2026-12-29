@@ -115,14 +115,26 @@ function buildApps(releases, meta) {
       if (w.hidden || !w.url) continue;
       const s = slug + "-html";
       apps.set(s, { slug: s, base: w.icon || slug, platform: "html", name: w.name || prettyApp(slug), about: w.about, short: w.short,
-        group: w.group, pinned: false, changes: w.changes || {}, files: [{ name: w.url, version: w.version || "", url: w.url, size: 0, date: w.date || "2026-01-01", web: true }] });
+        group: w.group, pinned: false, changes: w.changes || {}, key: slug, set: w.set || "", keywords: w.keywords || "",
+        files: [{ name: w.url, version: w.version || "", url: w.url, size: 0, date: w.date || "", web: true }] });
     }
   const list = [...apps.values()];
+  dateWebApps(list);
   for (const g of list) g.files.sort((p, q) => cmpVer(q.version, p.version) || new Date(q.date) - new Date(p.date));
   // same version uploaded twice (several releases) -> show it once, newest upload wins
   for (const g of list) g.files = g.files.filter((f, i, a) => !f.version || a.findIndex(x => x.version === f.version) === i);
   window.LAST_APPS = list;
   return list.sort((p, q) => (q.pinned - p.pinned) || new Date(q.files[0].date) - new Date(p.files[0].date));
+}
+
+// HTML apps without a date of their own take the newest upload of the same app on Mac/Android (built from the same source).
+// A tabbed set (w.set names the entry that holds the tabs) takes the newest date of the pages in it.
+function dateWebApps(list) {
+  const web = list.filter(g => g.platform === "html");
+  const newestOf = gs => gs.reduce((m, g) => g.files.reduce((n, f) => (f.date > n ? f.date : n), m), "");
+  for (const g of web) if (!g.files[0].date) g.files[0].date = newestOf(list.filter(x => x.platform !== "html" && x.base === g.base));
+  for (const g of web) { const inside = web.filter(x => x.set === g.key); if (inside.length) g.files[0].date = newestOf([g, ...inside]); }
+  for (const g of web) if (!g.files[0].date) g.files[0].date = "2026-01-01";
 }
 
 async function fetchReleases() {
@@ -155,7 +167,7 @@ async function fetchMeta() {
 
 // Loads data (cache first, then live) and calls draw(apps, statusText, isError)
 async function loadData(draw) {
-  const KEY = "apk-cache-v2";
+  const KEY = "apk-cache-v3";
   const cached = JSON.parse(localStorage.getItem(KEY) || "null");
   const stamp = apps => apps && apps.length ? `${t("lastUpdate")}: ${span(apps.reduce((m, g) => g.files[0].date > m ? g.files[0].date : m, "")) || t("justNow")} ${t("ago")}`.trim() : "";
   if (cached) { const a = buildApps(cached.rel, cached.meta); draw(a, stamp(a), false); }

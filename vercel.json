@@ -12,6 +12,8 @@
     { "source": "/web/:slug((?!shared$)[a-z0-9-]+)", "destination": "/web/:slug/" },
     { "source": "/radio/", "destination": "/radio", "permanent": false },
     { "source": "/updates/", "destination": "/updates", "permanent": false },
+    { "source": "/htmlarttools", "destination": "/collection#html", "permanent": false },
+    { "source": "/htmlarttools/", "destination": "/collection#html", "permanent": false },
     { "source": "/web/archief-raster/", "destination": "/web/archive-grid/" },
     { "source": "/web/archief-tijdlijn/", "destination": "/web/archive-timeline/" },
     { "source": "/web/archief-collage/", "destination": "/web/archive-collage/" },

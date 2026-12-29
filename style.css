@@ -272,8 +272,8 @@ body.general h1.site .plogo img { width:28px; height:28px; display:block; }
 #grid .tabs a i { font-style:normal; font-size:11px; opacity:.6; margin-left:6px; }
 #grid .tabs a:hover { background:#ffffff0c; }
 #grid .tabs a.on { background:var(--accent); color:var(--accent-text); }
-#grid .ctl { display:flex; gap:6px; align-items:center; flex:1 1 280px; justify-content:flex-end; }
-#grid #q { flex:1 1 180px; max-width:420px; min-width:120px; background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:9px 12px; font:inherit; font-size:14px; }
+#grid .ctl { display:flex; gap:6px; align-items:center; flex:1 1 280px; min-width:0; justify-content:flex-end; }
+#grid #q { flex:1 1 180px; max-width:420px; min-width:0; width:120px; background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:9px 12px; font:inherit; font-size:14px; }
 #grid #q:focus { outline:2px solid var(--accent); border-color:transparent; }
 #grid .seg { flex:none; background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:9px 11px; font:600 13px/1 inherit; font-family:inherit; cursor:pointer; white-space:nowrap; }
 #grid .seg:hover { border-color:var(--accent); }
@@ -347,5 +347,5 @@ body.general h1.site .plogo img { width:28px; height:28px; display:block; }
 #grid .panel { position:relative; padding:10px; border-radius:20px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); }
 #grid .panel[hidden] { display:none; }
 #grid .panel .bento { margin-top:0; }
-#grid .panel .pe { position:absolute; top:6px; left:12px; font-size:11px; opacity:.6; line-height:1; pointer-events:none; }
-#grid .panel .pe:not(:empty) + .bento { padding-top:12px; }
+#grid .panel .ph { display:flex; align-items:center; gap:7px; margin:0 4px 8px; font-size:13px; font-weight:800; line-height:1.2; color:var(--muted); }
+#grid .panel .ph em { font-style:normal; }

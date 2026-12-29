@@ -1827,7 +1827,7 @@
     "claude-roulette": {
       "name": "Claude Roulette IRL",
       "url": "https://pixenwave.vercel.app/web/claude-roulette/",
-      "group": "compose",
+      "group": "suites",
       "short": {
         "en": "Claude Roulette IRL, een woordgrap op cloud: een wolk van al je eigen gereedschappen.",
         "nl": "Claude Roulette IRL, een woordgrap op cloud: een wolk van al je eigen gereedschappen."
@@ -1946,88 +1946,96 @@
     },
     "glitch": {
       "name": "Glitch Roulette",
-      "url": "https://pixenwave.vercel.app/web/glitch/",
+      "url": "https://pixenwave.vercel.app/sets/glitch",
       "group": "glitch",
       "short": {
-        "en": "Het rad kiest een willekeurig beeld uit je mappen; daarna stapel je glitches met sliders.",
-        "nl": "Het rad kiest een willekeurig beeld uit je mappen; daarna stapel je glitches met sliders."
+        "en": "All glitch tools in one page, one tab each: Roulette, Shift, Sort, Data, Bit Rot, Channel, Raster, Signal and two generators.",
+        "nl": "Alle glitchtools op één pagina, elk in een eigen tab: Roulette, Shift, Sort, Data, Bit Rot, Channel, Raster, Signal en twee generators."
       },
-      "icon": "glitchroulette"
+      "icon": "glitchroulette",
+      "keywords": "glitch shift sort data bit rot channel raster signal generator"
     },
     "glitch-shift": {
       "name": "Glitch Shift",
-      "url": "https://pixenwave.vercel.app/web/glitch-shift/",
+      "url": "https://pixenwave.vercel.app/sets/glitch#glitch-shift",
       "group": "glitch",
       "short": {
         "en": "Glitches die pixels verschuiven: slices, blokken, golven, stride en spiegel.",
         "nl": "Glitches die pixels verschuiven: slices, blokken, golven, stride en spiegel."
       },
-      "icon": "glitchshift"
+      "icon": "glitchshift",
+      "set": "glitch"
     },
     "glitch-sort": {
       "name": "Glitch Sort",
-      "url": "https://pixenwave.vercel.app/web/glitch-sort/",
+      "url": "https://pixenwave.vercel.app/sets/glitch#glitch-sort",
       "group": "glitch",
       "short": {
         "en": "Pixels sorteren en slepen: Pixel Sort, Sort Vlakken en Pixel Drag.",
         "nl": "Pixels sorteren en slepen: Pixel Sort, Sort Vlakken en Pixel Drag."
       },
-      "icon": "glitchsort"
+      "icon": "glitchsort",
+      "set": "glitch"
     },
     "glitch-data": {
       "name": "Glitch Data",
-      "url": "https://pixenwave.vercel.app/web/glitch-data/",
+      "url": "https://pixenwave.vercel.app/sets/glitch#glitch-data",
       "group": "glitch",
       "short": {
         "en": "Echte datacorruptie: Datamosh met kapotte JPEG-bytes, JPEG Crush en Bit Rot.",
         "nl": "Echte datacorruptie: Datamosh met kapotte JPEG-bytes, JPEG Crush en Bit Rot."
       },
-      "icon": "glitchdata"
+      "icon": "glitchdata",
+      "set": "glitch"
     },
     "bit-rot": {
       "name": "Bit Rot",
-      "url": "https://pixenwave.vercel.app/web/bit-rot/",
+      "url": "https://pixenwave.vercel.app/sets/glitch#bit-rot",
       "group": "glitch",
       "short": {
         "en": "Een eigen app voor Bit Rot uit Glitch Data: rauwe pixelbytes rotten weg met bitflips, gekopieerde stukken en herhaalde patronen, met alle sliders.",
         "nl": "Een eigen app voor Bit Rot uit Glitch Data: rauwe pixelbytes rotten weg met bitflips, gekopieerde stukken en herhaalde patronen, met alle sliders."
       },
-      "icon": "bitrot"
+      "icon": "bitrot",
+      "set": "glitch"
     },
     "glitch-channel": {
       "name": "Glitch Channel",
-      "url": "https://pixenwave.vercel.app/web/glitch-channel/",
+      "url": "https://pixenwave.vercel.app/sets/glitch#glitch-channel",
       "group": "glitch",
       "short": {
         "en": "Spelen met kleurkanalen: RGB Shift, Kanaalwissel, Inversiebanden, Bitwise en Valse kleur.",
         "nl": "Spelen met kleurkanalen: RGB Shift, Kanaalwissel, Inversiebanden, Bitwise en Valse kleur."
       },
-      "icon": "glitchkanaal"
+      "icon": "glitchkanaal",
+      "set": "glitch"
     },
     "glitch-raster": {
       "name": "Glitch Raster",
-      "url": "https://pixenwave.vercel.app/web/glitch-raster/",
+      "url": "https://pixenwave.vercel.app/sets/glitch#glitch-raster",
       "group": "glitch",
       "short": {
         "en": "Minder kleuren, grovere pixels: Bitcrush, Mosaic en Dither (Bayer, Floyd–Steinberg, Atkinson, Game Boy, CGA, duotoon).",
         "nl": "Minder kleuren, grovere pixels: Bitcrush, Mosaic en Dither (Bayer, Floyd–Steinberg, Atkinson, Game Boy, CGA, duotoon)."
       },
-      "icon": "glitchraster"
+      "icon": "glitchraster",
+      "set": "glitch"
     },
     "glitch-signal": {
       "name": "Glitch Signal",
-      "url": "https://pixenwave.vercel.app/web/glitch-signal/",
+      "url": "https://pixenwave.vercel.app/sets/glitch#glitch-signal",
       "group": "glitch",
       "short": {
         "en": "Kapot tv-signaal over je archief: VHS, CRT, scanlines, feedback en ruis.",
         "nl": "Kapot tv-signaal over je archief: VHS, CRT, scanlines, feedback en ruis."
       },
-      "icon": "glitchsignaal"
+      "icon": "glitchsignaal",
+      "set": "glitch"
     },
     "noise": {
       "name": "Computational Noise Roulette",
       "url": "https://pixenwave.vercel.app/web/noise/",
-      "group": "toys",
+      "group": "glitch",
       "short": {
         "en": "Purely computed noise, no archive images.",
         "nl": "Purely computed noise, no archive images."
@@ -2056,123 +2064,135 @@
     },
     "archive-grid": {
       "name": "Archive Grid",
-      "url": "https://pixenwave.vercel.app/web/archive-grid/",
+      "url": "https://pixenwave.vercel.app/sets/archive#archive-grid",
       "group": "archive",
       "short": {
         "en": "Je hele beeldarchief in één groot, snel raster.",
         "nl": "Je hele beeldarchief in één groot, snel raster."
       },
-      "icon": "archiefraster"
+      "icon": "archiefraster",
+      "set": "archive-tools"
     },
     "archive-timeline": {
       "name": "Archive Timeline",
-      "url": "https://pixenwave.vercel.app/web/archive-timeline/",
+      "url": "https://pixenwave.vercel.app/sets/archive#archive-timeline",
       "group": "archive",
       "short": {
         "en": "Je archief als tijdlijn: een sectie per jaar met een vaste jaarkop, en een jaarliniaal links om meteen naar een jaar te springen.",
         "nl": "Je archief als tijdlijn: een sectie per jaar met een vaste jaarkop, en een jaarliniaal links om meteen naar een jaar te springen."
       },
-      "icon": "archieftijdlijn"
+      "icon": "archieftijdlijn",
+      "set": "archive-tools"
     },
     "archive-collage": {
       "name": "Archive Collage",
-      "url": "https://pixenwave.vercel.app/web/archive-collage/",
+      "url": "https://pixenwave.vercel.app/sets/archive#archive-collage",
       "group": "archive",
       "short": {
         "en": "Een donkere mozaïekwand van je archief in willekeurige volgorde.",
         "nl": "Een donkere mozaïekwand van je archief in willekeurige volgorde."
       },
-      "icon": "archiefcollage"
+      "icon": "archiefcollage",
+      "set": "archive-tools"
     },
     "archive-folders": {
       "name": "Archive Folders",
-      "url": "https://pixenwave.vercel.app/web/archive-folders/",
+      "url": "https://pixenwave.vercel.app/sets/archive#archive-folders",
       "group": "archive",
       "short": {
         "en": "Blader door je archief zoals het op schijf staat: mappenboom met aantallen, een raster en een inspector met groot beeld en details.",
         "nl": "Blader door je archief zoals het op schijf staat: mappenboom met aantallen, een raster en een inspector met groot beeld en details."
       },
-      "icon": "archiefmappen"
+      "icon": "archiefmappen",
+      "set": "archive-tools"
     },
     "archive-stats": {
       "name": "Archive Stats",
-      "url": "https://pixenwave.vercel.app/web/archive-stats/",
+      "url": "https://pixenwave.vercel.app/sets/archive#archive-stats",
       "group": "archive",
       "short": {
         "en": "Numbers and diagrams about your image archive, straight from the shared index: images and size per year folder, folders, file types, growth,…",
         "nl": "Numbers and diagrams about your image archive, straight from the shared index: images and size per year folder, folders, file types, growth,…"
       },
-      "icon": "archivestats"
+      "icon": "archivestats",
+      "set": "archive-tools"
     },
     "archive-roulette": {
       "name": "Archive Roulette",
-      "url": "https://pixenwave.vercel.app/web/archive-roulette/",
+      "url": "https://pixenwave.vercel.app/sets/archive#archive-roulette",
       "group": "archive",
       "icon": "archiveroulette",
       "short": {
         "en": "Spin your image archive: a wheel picks the picture.",
         "nl": "Draai aan je beeldarchief: het rad kiest het beeld."
-      }
+      },
+      "set": "archive-tools"
     },
     "art-frozen-particle-painting-1": {
       "name": "Frozen Particle Painting I",
-      "url": "https://pixenwave.vercel.app/art/frozen-particle-painting-1.html",
+      "url": "https://pixenwave.vercel.app/sets/frozen-particles#frozen-particle-painting-1",
       "group": "toys",
       "date": "2023-12-30",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
         "nl": "Klein kunst-speeltje voor in de browser, uit de HTML Art Tools."
-      }
+      },
+      "set": "frozen-particles"
     },
     "art-frozen-particle-painting-2": {
       "name": "Frozen Particle Painting II",
-      "url": "https://pixenwave.vercel.app/art/frozen-particle-painting-2.html",
+      "url": "https://pixenwave.vercel.app/sets/frozen-particles#frozen-particle-painting-2",
       "group": "toys",
       "date": "2023-12-30",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
         "nl": "Klein kunst-speeltje voor in de browser, uit de HTML Art Tools."
-      }
+      },
+      "set": "frozen-particles"
     },
     "art-frozen-particle-painting-3": {
       "name": "Frozen Particle Painting III",
-      "url": "https://pixenwave.vercel.app/art/frozen-particle-painting-3.html",
+      "url": "https://pixenwave.vercel.app/sets/frozen-particles#frozen-particle-painting-3",
       "group": "toys",
       "date": "2023-12-30",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
         "nl": "Klein kunst-speeltje voor in de browser, uit de HTML Art Tools."
-      }
+      },
+      "set": "frozen-particles"
     },
     "art-frozen-particle-painting-4": {
       "name": "Frozen Particle Painting IV",
-      "url": "https://pixenwave.vercel.app/art/frozen-particle-painting-4.html",
+      "url": "https://pixenwave.vercel.app/sets/frozen-particles#frozen-particle-painting-4",
       "group": "toys",
       "date": "2023-12-29",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
         "nl": "Klein kunst-speeltje voor in de browser, uit de HTML Art Tools."
-      }
+      },
+      "set": "frozen-particles"
     },
     "art-frozen-particle-painting-5": {
       "name": "Frozen Particle Painting V",
-      "url": "https://pixenwave.vercel.app/art/frozen-particle-painting-5.html",
+      "url": "https://pixenwave.vercel.app/sets/frozen-particles#frozen-particle-painting-5",
       "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
         "nl": "Klein kunst-speeltje voor in de browser, uit de HTML Art Tools."
-      }
+      },
+      "set": "frozen-particles"
     },
     "art-frozen-particle-painting-6": {
       "name": "Frozen Particle Painting VI",
-      "url": "https://pixenwave.vercel.app/art/frozen-particle-painting-6.html",
+      "url": "https://pixenwave.vercel.app/sets/frozen-particles#frozen-particle-painting-6",
       "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
         "nl": "Klein kunst-speeltje voor in de browser, uit de HTML Art Tools."
-      }
+      },
+      "set": "frozen-particles"
     },
     "art-generative-abstract-art-1": {
       "name": "Generative Abstract Art I",
@@ -2196,23 +2216,25 @@
     },
     "art-glitch-generator-wide": {
       "name": "Glitch Generator (wide range)",
-      "url": "https://pixenwave.vercel.app/art/glitch-generator-wide.html",
+      "url": "https://pixenwave.vercel.app/sets/glitch#glitch-generator-wide",
       "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
         "nl": "Klein kunst-speeltje voor in de browser, uit de HTML Art Tools."
-      }
+      },
+      "set": "glitch"
     },
     "art-glitch-generator": {
       "name": "Glitch Generator",
-      "url": "https://pixenwave.vercel.app/art/glitch-generator.html",
+      "url": "https://pixenwave.vercel.app/sets/glitch#glitch-generator",
       "group": "toys",
       "date": "2024-01-24",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
         "nl": "Klein kunst-speeltje voor in de browser, uit de HTML Art Tools."
-      }
+      },
+      "set": "glitch"
     },
     "art-interactive-art-generator": {
       "name": "Interactive Art Generator",
@@ -2256,63 +2278,69 @@
     },
     "art-magnetic-fields-controls": {
       "name": "Magnetic Fields with Controls",
-      "url": "https://pixenwave.vercel.app/art/magnetic-fields-controls.html",
+      "url": "https://pixenwave.vercel.app/sets/magnetic#magnetic-fields-controls",
       "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
         "nl": "Klein kunst-speeltje voor in de browser, uit de HTML Art Tools."
-      }
+      },
+      "set": "magnetic"
     },
     "art-magnetic-fields-oscillating-trails": {
       "name": "Magnetic Fields: Oscillating Trails",
-      "url": "https://pixenwave.vercel.app/art/magnetic-fields-oscillating-trails.html",
+      "url": "https://pixenwave.vercel.app/sets/magnetic#magnetic-fields-oscillating-trails",
       "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
         "nl": "Klein kunst-speeltje voor in de browser, uit de HTML Art Tools."
-      }
+      },
+      "set": "magnetic"
     },
     "art-magnetic-fields-persistent-trails": {
       "name": "Magnetic Fields: Persistent Trails",
-      "url": "https://pixenwave.vercel.app/art/magnetic-fields-persistent-trails.html",
+      "url": "https://pixenwave.vercel.app/sets/magnetic#magnetic-fields-persistent-trails",
       "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
         "nl": "Klein kunst-speeltje voor in de browser, uit de HTML Art Tools."
-      }
+      },
+      "set": "magnetic"
     },
     "art-magnetic-particles-1": {
       "name": "Magnetic Particles I",
-      "url": "https://pixenwave.vercel.app/art/magnetic-particles-1.html",
+      "url": "https://pixenwave.vercel.app/sets/magnetic#magnetic-particles-1",
       "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
         "nl": "Klein kunst-speeltje voor in de browser, uit de HTML Art Tools."
-      }
+      },
+      "set": "magnetic"
     },
     "art-magnetic-particles-2": {
       "name": "Magnetic Particles II",
-      "url": "https://pixenwave.vercel.app/art/magnetic-particles-2.html",
+      "url": "https://pixenwave.vercel.app/sets/magnetic#magnetic-particles-2",
       "group": "toys",
       "date": "2023-12-30",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
         "nl": "Klein kunst-speeltje voor in de browser, uit de HTML Art Tools."
-      }
+      },
+      "set": "magnetic"
     },
     "art-magnetic-particles-3": {
       "name": "Magnetic Particles III",
-      "url": "https://pixenwave.vercel.app/art/magnetic-particles-3.html",
+      "url": "https://pixenwave.vercel.app/sets/magnetic#magnetic-particles-3",
       "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
         "nl": "Klein kunst-speeltje voor in de browser, uit de HTML Art Tools."
-      }
+      },
+      "set": "magnetic"
     },
     "art-particle-explosion": {
       "name": "Particle Explosion",
@@ -2346,23 +2374,25 @@
     },
     "art-swirly-fields-irregular-motion": {
       "name": "Swirly Fields: Irregular Motion",
-      "url": "https://pixenwave.vercel.app/art/swirly-fields-irregular-motion.html",
+      "url": "https://pixenwave.vercel.app/sets/swirly-fields#swirly-fields-irregular-motion",
       "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
         "nl": "Klein kunst-speeltje voor in de browser, uit de HTML Art Tools."
-      }
+      },
+      "set": "swirly-fields"
     },
     "art-swirly-fields-oscillating-trails": {
       "name": "Swirly Fields: Oscillating Trails",
-      "url": "https://pixenwave.vercel.app/art/swirly-fields-oscillating-trails.html",
+      "url": "https://pixenwave.vercel.app/sets/swirly-fields#swirly-fields-oscillating-trails",
       "group": "toys",
       "date": "2026-11-05",
       "short": {
         "en": "Small browser art toy from the HTML Art Tools collection.",
         "nl": "Klein kunst-speeltje voor in de browser, uit de HTML Art Tools."
-      }
+      },
+      "set": "swirly-fields"
     },
     "art-vj-pulse": {
       "name": "VJ Pulse: Live Visual System",
@@ -2395,6 +2425,50 @@
       "icon": "kashyjiffy",
       "version": "0.1",
       "date": "2026-12-16"
+    },
+    "frozen-particles": {
+      "name": "Frozen Particle Paintings",
+      "url": "https://pixenwave.vercel.app/sets/frozen-particles",
+      "group": "toys",
+      "icon": "set-frozen-particles",
+      "short": {
+        "en": "Six frozen particle paintings in one page, one tab each.",
+        "nl": "Zes bevroren deeltjesschilderijen op één pagina, elk in een eigen tab."
+      },
+      "keywords": "frozen particle painting"
+    },
+    "magnetic": {
+      "name": "Magnetic Fields & Particles",
+      "url": "https://pixenwave.vercel.app/sets/magnetic",
+      "group": "toys",
+      "icon": "set-magnetic",
+      "short": {
+        "en": "Three magnetic fields and three magnetic particle pieces, one tab each.",
+        "nl": "Drie magnetische velden en drie magnetische deeltjesstukken, elk in een eigen tab."
+      },
+      "keywords": "magnetic fields particles trails"
+    },
+    "swirly-fields": {
+      "name": "Swirly Fields",
+      "url": "https://pixenwave.vercel.app/sets/swirly-fields",
+      "group": "toys",
+      "icon": "set-swirly-fields",
+      "short": {
+        "en": "Irregular motion and oscillating trails, one tab each.",
+        "nl": "Onregelmatige beweging en trillende sporen, elk in een eigen tab."
+      },
+      "keywords": "swirly fields irregular oscillating trails"
+    },
+    "archive-tools": {
+      "name": "Archive Tools",
+      "url": "https://pixenwave.vercel.app/sets/archive",
+      "group": "archive",
+      "icon": "set-archive",
+      "short": {
+        "en": "Your image archive six ways: Roulette, Grid, Timeline, Collage, Folders and Stats, one tab each.",
+        "nl": "Je beeldarchief op zes manieren: Roulette, Grid, Tijdlijn, Collage, Mappen en Statistiek, elk in een eigen tab."
+      },
+      "keywords": "archive roulette grid timeline collage folders stats"
     }
   }
 }

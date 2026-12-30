@@ -1546,11 +1546,11 @@
       }
     },
     "squashandstretch": {
-      "name": "Squash and Stretch",
-      "match": "^SquashAndStretch-",
+      "name": "Upscale and Compress",
+      "match": "^(SquashAndStretch|UpscaleAndCompress)-",
       "short": {
-        "nl": "Maakt beelden lichter en, als je wilt, kleiner of groter, alles in één venster: JPEG en PNG opnieuw inpakken zonder een pixel te veranderen, persen tot een kwaliteit of maximale bestandsgrootte, PNG-kleuren verminderen, HEIC of AVIF schrijven en schalen met de technieken van Upscale Roulette. Je originelen blijven ongemoeid tenzij je ze wilt vervangen.",
-        "en": "Makes pictures lighter and, when you want, smaller or bigger, all in one window: repack JPEG and PNG without changing a pixel, squeeze to a quality or a maximum file size, reduce PNG colours, write HEIC or AVIF and resize with the techniques of Upscale Roulette. Your originals stay untouched unless you choose to replace them."
+        "nl": "Maakt beelden groter en bestanden kleiner, in twee tabbladen van één venster. Opschalen maakt beelden groter met de technieken van Upscale Roulette: Lanczos, MetalFX, pixelart-schalers en meer. Comprimeren maakt bestanden lichter: JPEG en PNG opnieuw inpakken zonder een pixel te veranderen, persen tot een kwaliteit of maximale bestandsgrootte, PNG-kleuren verminderen, HEIC of AVIF schrijven, of beelden kleiner maken. Elk tabblad houdt zijn eigen instellingen en de opties die je zelden nodig hebt klappen weg. Je originelen blijven ongemoeid tenzij je ze wilt vervangen.",
+        "en": "Makes pictures bigger and files smaller, in two tabs of one window. Upscale makes pictures bigger with the techniques of Upscale Roulette: Lanczos, MetalFX, pixel-art scalers and more. Compress makes files lighter: repack JPEG and PNG without changing a pixel, squeeze to a quality or a maximum file size, reduce PNG colours, write HEIC or AVIF, or make pictures smaller. Each tab keeps its own settings, and the options you rarely need fold away. Your originals stay untouched unless you choose to replace them."
       },
       "group": "archive"
     },

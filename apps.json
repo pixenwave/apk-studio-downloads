@@ -1555,7 +1555,7 @@
       "group": "archive"
     },
     "spacequilt": {
-      "name": "Space Quilt – File and Folder Sizes Visualized",
+      "name": "Disk Space Map – File and Folder Sizes Visualized",
       "match": "^SpaceQuilt-",
       "short": {
         "nl": "Zie waar je schijfruimte is gebleven: een treemap van elk bestand en elke map op grootte, voor elke schijf of map, met bestandstypes, lijsten, Toon in Finder en Naar Prullenmand. De index wordt bewaard, dus de volgende keer gaat het snel. Het onderdeel Dubbelen vindt bestanden met precies dezelfde inhoud in meerdere mappen en schijven, toont ze per groep en per map en verplaatst de extra kopieën naar de Prullenmand, waarbij altijd één exemplaar blijft.",

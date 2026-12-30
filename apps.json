@@ -1000,6 +1000,10 @@
         "1.2.0": {
           "en": "New Draw mode: draw in black or white on your picture or on a blank canvas, with a brush size slider (its last notch fills the canvas), S Pen pressure and tilt sensitivity, undo and redo; the op-art lines follow your drawing",
           "nl": "Nieuwe tekenmodus: teken in zwart of wit op je beeld of op een leeg doek, met een penseelgrootte-schuif (de laatste stand vult het doek), S Pen-gevoeligheid voor druk en hoek, ongedaan maken en opnieuw; de op-art lijnen volgen je tekening"
+        },
+        "1.2.1": {
+          "en": "Draw mode now shows only the op-art lines, like any picture: your drawing stays hidden and the lines follow your pen while you draw; Show drawing peeks at the drawing itself",
+          "nl": "De tekenmodus toont nu alleen de op-art lijnen, zoals bij elk beeld: je tekening blijft verborgen en de lijnen volgen je pen terwijl je tekent; Tekening tonen laat de tekening zelf zien"
         }
       }
     },

@@ -1555,8 +1555,8 @@
       "group": "archive"
     },
     "spacequilt": {
-      "name": "Disk Space Map – File and Folder Sizes Visualized",
-      "match": "^SpaceQuilt-",
+      "name": "SpaceInventory – File and Folder Sizes Visualized",
+      "match": "^(SpaceQuilt|SpaceInventory)-",
       "short": {
         "nl": "Zie waar je schijfruimte is gebleven: een treemap van elk bestand en elke map op grootte, voor elke schijf of map, met bestandstypes, lijsten, Toon in Finder en Naar Prullenmand. De index wordt bewaard, dus de volgende keer gaat het snel. Het onderdeel Dubbelen vindt bestanden met precies dezelfde inhoud in meerdere mappen en schijven, toont ze per groep en per map en verplaatst de extra kopieën naar de Prullenmand, waarbij altijd één exemplaar blijft.",
         "en": "See where your disk space went: a treemap of every file and folder by size, for any disk or folder, with file types, lists, Reveal in Finder and Move to Trash. It saves its index, so the next look is quick. The Duplicates section finds files with exactly the same contents across several folders and disks, shows them per group and per folder, and moves the extra copies to the Trash while one copy always stays."

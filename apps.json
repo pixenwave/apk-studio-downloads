@@ -1588,6 +1588,14 @@
         "0.6": {
           "en": "the volume buttons of your Android devices change the Mac's volume; each device can have its own display settings; closing the window keeps Easel in the menu bar",
           "nl": "de volumeknoppen van je Android-apparaten regelen het volume van de Mac; elk apparaat kan eigen scherminstellingen krijgen; bij het sluiten van het venster blijft Easel in de menubalk"
+        },
+        "0.7.1": {
+          "en": "connects by itself when you open it; a phone can let its screen switch off after five minutes without use on the Mac (with Easel 0.9 on the Mac)",
+          "nl": "verbindt vanzelf als je de app opent; een telefoon kan zijn scherm uitzetten na vijf minuten zonder gebruik op de Mac (met Easel 0.9 op de Mac)"
+        },
+        "0.9": {
+          "en": "a phone can let its screen switch off after five minutes without the mouse, the keyboard, a finger or a volume button (with Easel 0.7.1 on the phone)",
+          "nl": "een telefoon kan zijn scherm uitzetten na vijf minuten zonder muis, toetsenbord, vinger of volumeknop (met Easel 0.7.1 op de telefoon)"
         }
       }
     },

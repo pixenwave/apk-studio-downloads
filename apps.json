@@ -1521,8 +1521,8 @@
       "match": "^Blackbook-",
       "group": "compose",
       "short": {
-        "nl": "Inkwell en Nib in één tekenboek voor de S Pen: natte inkt op 16 papiersoorten en meer dan 800 kwasten, van kalligrafiepennen, gespleten en verloopkwasten tot oude letters, graffiti, chroom, vlechtwerk, highlights, digitaal en led-stippen, met een kwastenroulette, stickers, je eigen plaatjes en met één tik naar Telegram.",
-        "en": "Inkwell and Nib in one drawing book for the S Pen: wet ink on 16 papers and over 800 brushes, from calligraphy pens, split and gradient brushes to old lettering, graffiti, chrome, weaves, highlights, digital and LED dots, with a brush roulette, stickers, your own pictures and one-tap sending to Telegram."
+        "nl": "Inkwell en Nib in één tekenboek voor de S Pen: natte inkt op 16 papiersoorten en meer dan 370 kwasten, van kalligrafiepennen, gespleten en verloopkwasten tot oude letters, graffiti, chroom, vlechtwerk, highlights, digitaal en led-stippen, met een kwastenroulette, stickers, je eigen plaatjes en met één tik naar Telegram.",
+        "en": "Inkwell and Nib in one drawing book for the S Pen: wet ink on 16 papers and over 370 brushes, from calligraphy pens, split and gradient brushes to old lettering, graffiti, chrome, weaves, highlights, digital and LED dots, with a brush roulette, stickers, your own pictures and one-tap sending to Telegram."
       },
       "changes": {
         "1.0.0": {
@@ -1536,6 +1536,10 @@
         "1.2.0": {
           "en": "new: own-look buttons, weave and highlight brushes, more graffiti, mixed chrome and gradients, and your art as a still image",
           "nl": "nieuw: eigen knoppen, vlecht- en highlightkwasten, meer graffiti, gemengd chroom en verlopen, en je werk als los plaatje"
+        },
+        "1.3.0": {
+          "en": "new 3D chrome brushes that follow your colour, a brush preview under the hovering pen, a three-brush roulette, and fixes for weave, sand pour, edge light and QR blocks",
+          "nl": "nieuwe 3D-chroomkwasten in je eigen kleur, een kwastvoorbeeld onder de zwevende pen, een roulette met drie kwasten, en weave, zand, randlicht en QR-blokken gerepareerd"
         }
       }
     },
